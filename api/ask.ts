@@ -1,0 +1,78 @@
+// POST /api/ask  — AI 질문 (OpenAI) + 기록/사용량 제한 (Supabase)
+// 비밀 키는 환경변수에서만 읽어요. 브라우저에는 절대 보내지 않아요.
+import type { VercelRequest, VercelResponse } from '@vercel/node';
+import OpenAI from 'openai';
+import { createClient, type SupabaseClient } from '@supabase/supabase-js';
+import { createHash } from 'node:crypto';
+import { SYSTEM_PROMPT, buildContext, startOfTodayKST, validate } from '../src/lib/prompt.js';
+
+const DAILY_LIMIT = Number(process.env.DAILY_LIMIT ?? 30);
+
+function db(): SupabaseClient | null {
+  const url = process.env.SUPABASE_URL;
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!url || !key) return null; // Supabase 없이도 질문은 동작
+  return createClient(url, key, { auth: { persistSession: false } });
+}
+
+function ipHash(req: VercelRequest): string {
+  const fwd = req.headers['x-forwarded-for'];
+  const ip = (Array.isArray(fwd) ? fwd[0] : fwd)?.split(',')[0].trim() || req.socket?.remoteAddress || 'unknown';
+  const salt = process.env.IP_SALT ?? 'git-navigator';
+  return createHash('sha256').update(salt + ip).digest('hex').slice(0, 32);
+}
+
+export default async function handler(req: VercelRequest, res: VercelResponse) {
+  if (req.method !== 'POST') return res.status(405).json({ error: 'POST만 돼요.' });
+
+  const input = validate(req.body ?? {});
+  if (!input.ok) return res.status(400).json({ error: input.error });
+
+  if (!process.env.OPENAI_API_KEY) {
+    return res.status(500).json({ error: '서버에 OpenAI 키가 설정되지 않았어요.' });
+  }
+
+  const supabase = db();
+  const hash = ipHash(req);
+
+  // 하루 질문 수 제한
+  if (supabase) {
+    const { count, error } = await supabase
+      .from('ask_logs')
+      .select('id', { count: 'exact', head: true })
+      .eq('ip_hash', hash)
+      .gte('created_at', startOfTodayKST().toISOString());
+    if (!error && (count ?? 0) >= DAILY_LIMIT) {
+      return res.status(429).json({ error: `오늘 질문 ${DAILY_LIMIT}번을 다 썼어요. 내일 다시 물어봐 주세요!` });
+    }
+  }
+
+  let answer: string;
+  try {
+    const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
+    const r = await openai.responses.create({
+      model: process.env.OPENAI_MODEL || 'gpt-5.4-mini',
+      instructions: SYSTEM_PROMPT,
+      input: `[지금 보고 있는 화면]\n${buildContext(input.scenarioId, input.stepIndex)}\n\n[질문]\n${input.question}`,
+      max_output_tokens: 1200,
+    });
+    answer = r.output_text?.trim() || '답을 만들지 못했어요. 다시 물어봐 주세요.';
+  } catch (e) {
+    console.error('openai error', (e as Error).message);
+    return res.status(502).json({ error: 'AI가 지금 답하기 어려워요. 잠시 후 다시 시도해 주세요.' });
+  }
+
+  // 기록 저장 (실패해도 답은 보여 줌)
+  if (supabase) {
+    const { error } = await supabase.from('ask_logs').insert({
+      ip_hash: hash,
+      scenario_id: input.scenarioId ?? null,
+      step_index: input.stepIndex ?? null,
+      question: input.question,
+      answer,
+    });
+    if (error) console.error('supabase insert error', error.message);
+  }
+
+  return res.status(200).json({ answer });
+}

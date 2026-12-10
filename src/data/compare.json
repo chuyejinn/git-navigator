@@ -1,0 +1,104 @@
+[
+  {
+    "id": "commit-vs-push",
+    "left": "커밋 (commit)",
+    "right": "푸시 (push)",
+    "star": true,
+    "rows": [
+      { "label": "어디에 저장?", "left": "내 컴퓨터", "right": "GitHub (인터넷)" },
+      { "label": "비유", "left": "내 폴더에 \"보고서_v3\" 저장", "right": "그 파일을 조 공유 드라이브에 올리기" },
+      { "label": "인터넷 필요?", "left": "❌", "right": "✅" },
+      { "label": "남이 볼 수 있나?", "left": "❌", "right": "✅" },
+      { "label": "얼마나 자주?", "left": "자주 (작은 단위마다)", "right": "작업 단위가 끝날 때, 하루 끝날 때" }
+    ],
+    "summary": "커밋은 내 컴퓨터에 저장, 푸시는 그걸 GitHub에 올리기. 커밋만 하면 조원들은 내 최신 버전을 못 봐요.",
+    "quiz": { "q": "커밋만 해도 팀원이 내 코드를 볼 수 있다.", "answer": false, "why": "커밋은 내 노트북에만 저장돼요. 팀원이 보려면 push 해야 해요." }
+  },
+  {
+    "id": "add-vs-commit",
+    "left": "add",
+    "right": "커밋 (commit)",
+    "rows": [
+      { "label": "하는 일", "left": "저장할 파일 고르기", "right": "고른 것을 진짜 저장" },
+      { "label": "비유", "left": "이번 버전에 넣을 페이지 고르기", "right": "골라 둔 페이지를 v3로 저장" },
+      { "label": "기록에 남나?", "left": "❌ (아직 고르기만 함)", "right": "✅" }
+    ],
+    "summary": "add로 고르고, commit으로 저장. 고르기만 하고 저장 안 하면 기록이 안 남아요.",
+    "quiz": { "q": "git add만 해도 버전이 저장된다.", "answer": false, "why": "add는 고르기만 해요. commit을 해야 버전이 저장돼요." }
+  },
+  {
+    "id": "branch-vs-merge",
+    "left": "브랜치 (branch)",
+    "right": "머지 (merge)",
+    "star": true,
+    "rows": [
+      { "label": "하는 일", "left": "길을 나눈다", "right": "길을 합친다" },
+      { "label": "비유", "left": "최종본을 복사해서 내 파트만 따로 쓰기", "right": "다 쓴 내 파트를 최종본에 합치기" },
+      { "label": "왜?", "left": "최종본(main)을 망가뜨리지 않으려고", "right": "다 된 작업을 최종본에 반영하려고" },
+      { "label": "순서", "left": "먼저", "right": "나중에" }
+    ],
+    "summary": "브랜치로 나눠서 안전하게 작업하고, 머지로 합쳐요.",
+    "quiz": { "q": "브랜치에서 작업하면 main도 바로 바뀐다.", "answer": false, "why": "브랜치는 복사본이라 main은 그대로예요. 머지해야 main에 들어가요." }
+  },
+  {
+    "id": "pull-vs-push",
+    "left": "풀 (pull)",
+    "right": "푸시 (push)",
+    "rows": [
+      { "label": "방향", "left": "GitHub → 내 컴퓨터", "right": "내 컴퓨터 → GitHub" },
+      { "label": "비유", "left": "공유 드라이브 최신본 받기", "right": "내 버전 공유 드라이브에 올리기" },
+      { "label": "언제?", "left": "작업 시작 전", "right": "작업 끝난 후" }
+    ],
+    "summary": "쓰기 전엔 최신본 받고(pull), 다 쓰면 올려요(push).",
+    "quiz": { "q": "아침에 작업을 시작할 때는 push를 먼저 한다.", "answer": false, "why": "시작할 땐 pull로 남이 올린 최신본부터 받아요." }
+  },
+  {
+    "id": "clone-vs-pull",
+    "left": "클론 (clone)",
+    "right": "풀 (pull)",
+    "rows": [
+      { "label": "언제?", "left": "처음 딱 한 번", "right": "그 후 매번" },
+      { "label": "받는 것", "left": "저장소 전체", "right": "새로 바뀐 부분만" },
+      { "label": "비유", "left": "처음 조에 들어가 공유 폴더 통째로 받기", "right": "공유 폴더에서 새로 바뀐 것만 받기" }
+    ],
+    "summary": "처음엔 clone, 그다음부턴 pull.",
+    "quiz": { "q": "매일 아침 git clone으로 최신 코드를 받는다.", "answer": false, "why": "clone은 처음 한 번만. 매일은 pull이에요." }
+  },
+  {
+    "id": "git-vs-github",
+    "left": "Git",
+    "right": "GitHub",
+    "rows": [
+      { "label": "정체", "left": "내 컴퓨터의 버전 기록 프로그램", "right": "Git 저장소를 올려 두는 웹사이트" },
+      { "label": "비유", "left": "내 노트북의 \"버전 저장\" 기능", "right": "조원과 같이 쓰는 공유 드라이브" },
+      { "label": "인터넷 없이?", "left": "✅ 가능", "right": "❌" }
+    ],
+    "summary": "Git은 기록하는 도구, GitHub은 그 기록을 올려 두고 함께 보는 곳이에요.",
+    "quiz": { "q": "Git은 GitHub 없이도 쓸 수 있다.", "answer": true, "why": "Git은 내 컴퓨터 프로그램이라 혼자서도 버전 기록이 돼요." }
+  },
+  {
+    "id": "pr-vs-merge",
+    "left": "PR (Pull Request)",
+    "right": "머지 (merge)",
+    "rows": [
+      { "label": "정체", "left": "\"합쳐도 될까요?\" 요청", "right": "실제로 합치는 행동" },
+      { "label": "비유", "left": "조장에게 \"제 파트 확인해 주세요\"", "right": "조장이 확인 후 최종본에 합치기" },
+      { "label": "순서", "left": "PR → 리뷰 → 승인", "right": "→ 그다음 머지" }
+    ],
+    "summary": "PR은 검사 요청, 머지는 합치기. 실무에선 PR 없이 main에 바로 합치지 않아요.",
+    "quiz": { "q": "PR을 만들면 바로 main에 합쳐진다.", "answer": false, "why": "PR은 요청일 뿐이에요. 리뷰와 승인 뒤에 Merge 버튼을 눌러야 합쳐져요." }
+  },
+  {
+    "id": "revert-vs-reset",
+    "left": "revert",
+    "right": "reset",
+    "danger": true,
+    "rows": [
+      { "label": "하는 일", "left": "\"되돌리는 새 커밋\"을 추가", "right": "기록 자체를 지움" },
+      { "label": "비유", "left": "\"v4: v3 내용 취소\" 새 버전 저장", "right": "v3 파일을 아예 삭제" },
+      { "label": "이미 push한 커밋에?", "left": "✅ 안전", "right": "⚠️ 팀원 기록과 꼬임" }
+    ],
+    "summary": "이미 올렸으면 revert, 아직 안 올렸으면 reset도 가능.",
+    "quiz": { "q": "이미 push한 커밋은 reset으로 지우는 게 안전하다.", "answer": false, "why": "push한 뒤 reset하면 팀원 기록과 달라져요. revert로 취소 기록을 남기세요." }
+  }
+]
