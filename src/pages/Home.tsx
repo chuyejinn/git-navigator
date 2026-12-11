@@ -1,41 +1,96 @@
-import PlaceMap from '../components/PlaceMap';
-import { compares, scenarios } from '../lib/data';
-import type { Saved } from '../lib/progress';
-import { quizScore } from '../lib/progress';
+import { useState } from 'react';
+import AskAI from '../components/AskAI';
+import CopyButton from '../components/CopyButton';
+import { findGoal, goals, type HomeGoal } from '../lib/search';
 
-const menu = [
-  { href: 'map', title: '큰 그림', desc: '내 코드가 지금 어디에 있는지 4개의 장소로 봐요.' },
-  { href: 'compare', title: '헷갈리는 용어 비교', desc: '커밋과 푸시, 브랜치와 머지처럼 비슷한 말을 나란히 놓고 퀴즈로 확인해요.' },
-  { href: 'scenarios', title: '상황별 길찾기', desc: '하고 싶은 일을 고르면 따라 칠 명령어를 한 단계씩 알려 줘요.' },
-  { href: 'guide/team-flow', title: '실무 하루 흐름', desc: '회사에서 하루 동안 Git을 쓰는 순서를 그대로 따라 해요.' },
-  { href: 'tips', title: '실무 규칙', desc: '언제 커밋하고 언제 푸시하는지, 커밋 메시지, 하면 안 되는 것.' },
-  { href: 'help', title: '도움말', desc: '자주 나는 에러를 찾아보고, 모르면 AI 선배에게 질문해요.' },
-];
+type Picked = { goal?: HomeGoal; via: 'search' | 'pick'; query?: string };
 
-export default function Home({ saved }: { saved: Saved }) {
-  const score = quizScore(saved, compares.length);
+export default function Home() {
+  const [query, setQuery] = useState('');
+  const [picked, setPicked] = useState<Picked>({ goal: goals[3], via: 'pick' });
+
+  const search = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!query.trim()) return;
+    setPicked({ goal: findGoal(query), via: 'search', query });
+  };
+
+  const g = picked.goal;
+  const href = g ? `#/guide/${g.scenarioId}${g.stepIndex !== undefined ? `/${g.stepIndex}` : ''}` : '#/help';
+
   return (
-    <>
-      <section className="hero">
-        <h1>Git을 조별과제처럼 배우는 길찾기</h1>
-        <p className="lead">
-          커밋은 내 폴더에 버전 저장, 푸시는 조 공유 드라이브에 올리기. 코드는 항상 이 네 곳 중 한 곳에 있어요.
-        </p>
-        <PlaceMap />
-        <p className="stats">
-          길찾기 {saved.done.length}/{scenarios.length}개 완료, 퀴즈 {score.correct}/{score.total}개 정답
-        </p>
-      </section>
-      <ol className="menu">
-        {menu.map((m) => (
-          <li key={m.href}>
-            <a href={'#/' + m.href}>
-              <strong>{m.title}</strong>
-              <span>{m.desc}</span>
-            </a>
-          </li>
+    <div className="home">
+      <h1>어디서 막혔나요?</h1>
+      <p className="lead">에러 메시지를 붙여넣거나, 아래에서 상황을 골라요.</p>
+
+      <form className="home-search" onSubmit={search} role="search">
+        <input
+          aria-label="하고 싶은 일이나 에러 메시지"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder="예: push 했더니 rejected 라고 떠요"
+        />
+        <button type="submit">길 찾기</button>
+      </form>
+
+      <div className="goal-chips">
+        {goals.map((x) => (
+          <button
+            key={x.id}
+            type="button"
+            className={g?.id === x.id && picked.via === 'pick' ? 'on' : ''}
+            aria-pressed={g?.id === x.id && picked.via === 'pick'}
+            onClick={() => setPicked({ goal: x, via: 'pick' })}
+          >
+            {x.label}
+          </button>
         ))}
-      </ol>
-    </>
+      </div>
+
+      <section className="result" aria-live="polite">
+        {g ? (
+          <>
+            <p className="result-lead">{picked.via === 'search' ? '찾은 길' : '고른 상황'}</p>
+            <h2>{g.title}</h2>
+            <p className="muted-text">{g.why}</p>
+            <div className="terminal">
+              <div className="terminal-bar">
+                <span>~/my-project</span>
+                <span>{g.lines.length}단계</span>
+              </div>
+              <ol>
+                {g.lines.map((l) => (
+                  <li key={l.cmd}>
+                    <div className="terminal-cmd">
+                      <code>
+                        <span className="prompt">$</span> {l.cmd}
+                      </code>
+                      <CopyButton text={l.cmd} />
+                    </div>
+                    <p># {l.note}</p>
+                  </li>
+                ))}
+              </ol>
+            </div>
+            <p className="analogy">
+              <b>조별과제로 치면</b> {g.analogy}
+            </p>
+            <div className="actions">
+              <a className="btn" href={href}>
+                이 길찾기 시작하기
+              </a>
+              <a href="#/help">그래도 모르겠으면 AI 선배에게 질문하기</a>
+            </div>
+          </>
+        ) : (
+          <>
+            <p className="result-lead">찾은 길</p>
+            <h2>맞는 길찾기를 못 찾았어요</h2>
+            <p className="muted-text">적은 내용 그대로 AI 선배에게 물어볼 수 있어요.</p>
+            <AskAI key={picked.query} startOpen initial={picked.query} />
+          </>
+        )}
+      </section>
+    </div>
   );
 }

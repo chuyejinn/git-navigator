@@ -2,11 +2,11 @@ import { useState } from 'react';
 import { ask } from '../lib/ask';
 import Answer from './Answer';
 
-type Props = { scenarioId?: string; stepIndex?: number; placeholder?: string; startOpen?: boolean };
+type Props = { scenarioId?: string; stepIndex?: number; placeholder?: string; startOpen?: boolean; initial?: string };
 
-export default function AskAI({ scenarioId, stepIndex, placeholder, startOpen }: Props) {
+export default function AskAI({ scenarioId, stepIndex, placeholder, startOpen, initial }: Props) {
   const [open, setOpen] = useState(!!startOpen);
-  const [q, setQ] = useState('');
+  const [q, setQ] = useState(initial ?? '');
   const [answer, setAnswer] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);

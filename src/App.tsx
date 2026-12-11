@@ -21,7 +21,7 @@ const nav = [
 ];
 
 export default function App() {
-  const [page, param] = useRoute();
+  const [page, param, param2] = useRoute();
   const [saved, setSaved] = useState<Saved>(() => load());
   const update = (s: Saved) => {
     setSaved(s);
@@ -36,8 +36,9 @@ export default function App() {
     case 'guide':
       body = (
         <Guide
-          key={param}
+          key={`${param}/${param2 ?? ''}`}
           id={param ?? ''}
+          startAt={param2 !== undefined ? Number(param2) : undefined}
           saved={saved}
           onStep={(id, n) => update(setStep(saved, id, n))}
           onDone={(id) => update(markDone(saved, id))}
@@ -47,7 +48,7 @@ export default function App() {
     case 'tips': body = <Tips />; break;
     case 'glossary': body = <Glossary />; break;
     case 'help': body = <Help />; break;
-    default: body = <Home saved={saved} />;
+    default: body = <Home />;
   }
 
   const current = page === 'guide' ? 'scenarios' : page ?? '';

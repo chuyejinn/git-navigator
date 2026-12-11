@@ -10,11 +10,15 @@ type Props = {
   saved: Saved;
   onStep: (id: string, step: number) => void;
   onDone: (id: string) => void;
+  startAt?: number;
 };
 
-export default function Guide({ id, saved, onStep, onDone }: Props) {
+export default function Guide({ id, saved, onStep, onDone, startAt }: Props) {
   const sc = scenarios.find((s) => s.id === id);
-  const [i, setI] = useState(() => Math.min(saved.steps[id] ?? 0, (sc?.steps.length ?? 1) - 1));
+  const [i, setI] = useState(() => {
+    const want = Number.isInteger(startAt) && startAt! >= 0 ? startAt! : saved.steps[id] ?? 0;
+    return Math.min(want, (sc?.steps.length ?? 1) - 1);
+  });
   const [finished, setFinished] = useState(false);
 
   if (!sc) return <p>길찾기를 찾을 수 없어요. <a href="#/scenarios">목록으로</a></p>;

@@ -103,7 +103,7 @@ alter table ask_logs enable row level security;  -- 브라우저에서 직접 �
 - 많이 막히는 단계 보기: Supabase 대시보드에서 `scenario_id, step_index`별 개수 조회
 
 ## 6. 화면 흐름
-Home(학습 메뉴) → 큰 그림 / 헷갈리는 쌍 / 상황 카드 → Guide(단계 1/N, 복사, "했어요", 이전, 에러 펼치기, AI에게 묻기) → 완료 화면
+Home(검색창 + 상황 버튼 + 터미널 미리보기, `src/data/home.json`) → 큰 그림 / 헷갈리는 쌍 / 상황 카드 → Guide(단계 1/N, 복사, "했어요", 이전, 에러 펼치기, AI에게 묻기) → 완료 화면
 상단 메뉴: 홈 / 용어 사전
 
 ## 7. 완료 기준 (월요일)
