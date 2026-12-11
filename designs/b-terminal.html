@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>시안 B · 터미널형</title>
+<style>
+  :root { --ink:#0b0d12; --navy:#0e1a36; --navy2:#1b2d5c; --muted:#62687a; --line:#dfe2e8; --soft:#f4f5f8; --red:#b3362b; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.65 "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; color:var(--ink); background:#fff; }
+  a { color:inherit; text-decoration:none; }
+  .top { display:flex; justify-content:space-between; align-items:center; padding:20px 40px; border-bottom:1px solid var(--ink); }
+  .logo { font-weight:800; font-size:16px; letter-spacing:-.02em; }
+  .logo span { color:var(--muted); font-weight:500; margin-left:8px; font-size:13px; }
+  .home { padding:72px 40px; max-width:1120px; margin:0 auto; }
+  h1 { font-size:44px; line-height:1.2; letter-spacing:-.03em; margin:0 0 16px; max-width:640px; }
+  .lead { color:var(--muted); font-size:17px; margin:0 0 56px; }
+  .grid { display:grid; grid-template-columns:repeat(4,1fr); border-top:1px solid var(--ink); border-left:1px solid var(--line); }
+  .card { border-right:1px solid var(--line); border-bottom:1px solid var(--line); padding:24px 20px 28px; min-height:190px; display:flex; flex-direction:column; transition:background .15s; }
+  .card:hover { background:var(--navy); color:#fff; }
+  .card:hover .s, .card:hover .meta { color:#aeb7cc; }
+  .card .meta { font:12px ui-monospace,Consolas,monospace; color:var(--muted); margin-bottom:24px; }
+  .card .t { font-weight:700; font-size:17px; line-height:1.35; margin-bottom:8px; }
+  .card .s { font-size:13px; color:var(--muted); margin-top:auto; }
+  .guide { display:grid; grid-template-columns:1fr 1fr; min-height:calc(100vh - 62px); }
+  .left { padding:48px 56px; display:flex; flex-direction:column; }
+  .crumb { font-size:13px; color:var(--muted); }
+  .crumb a:hover { color:var(--ink); }
+  .bar { height:3px; background:var(--soft); margin:20px 0 40px; }
+  .bar i { display:block; height:100%; background:var(--navy2); }
+  .no { font:13px ui-monospace,Consolas,monospace; color:var(--navy2); }
+  h2 { font-size:30px; letter-spacing:-.02em; line-height:1.3; margin:8px 0 20px; }
+  .left p { margin:0 0 12px; font-size:16px; }
+  .ana { margin-top:8px; padding:14px 16px; background:var(--soft); border-radius:4px; font-size:14px; }
+  .ana b { color:var(--navy2); margin-right:6px; }
+  .danger { margin-top:12px; padding:12px 16px; border:1px solid var(--red); color:var(--red); border-radius:4px; font-size:14px; }
+  .btns { margin-top:auto; padding-top:40px; display:flex; gap:8px; }
+  .btn { padding:12px 22px; border-radius:4px; border:1px solid var(--ink); font-size:15px; font-weight:600; }
+  .btn.pri { background:var(--ink); color:#fff; }
+  .btn.pri:hover { background:var(--navy2); border-color:var(--navy2); }
+  .term { background:var(--navy); color:#d6dcea; padding:48px 40px; font:14px/1.8 ui-monospace,Consolas,monospace; display:flex; flex-direction:column; }
+  .term .head { display:flex; justify-content:space-between; color:#7d89a6; font-size:12px; border-bottom:1px solid #26345c; padding-bottom:12px; margin-bottom:20px; }
+  .line { color:#6d7895; }
+  .line.cur { color:#fff; }
+  .line .p { color:#6d7895; margin-right:10px; }
+  .out { color:#9aa6c3; white-space:pre-wrap; margin:4px 0 16px 22px; font-size:13px; }
+  .copy { align-self:flex-start; margin:8px 0 0 22px; background:#fff; color:var(--navy); border:0; border-radius:3px; padding:6px 14px; font:600 12px inherit; cursor:pointer; }
+  .web { color:#c3cbe0; font-family:inherit; }
+  .err { margin-top:auto; border-top:1px solid #26345c; padding-top:16px; font-size:13px; }
+  .err b { color:#fff; font-weight:500; }
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="#">Git 네비게이터<span>초보를 위한 길찾기</span></a><a href="#" style="font-size:14px">AI에게 묻기</a></header>
+<div id="app"></div>
+<script type="module">
+import { start, esc, link } from './shared.js';
+start(({ scenarios, sc, i }) => {
+  if (!sc) return `<section class="home"><h1>지금 하고 싶은 일을 고르세요.</h1>
+    <p class="lead">명령어를 외울 필요 없어요. 고르면 한 줄씩 같이 쳐 볼게요.</p>
+    <div class="grid">${scenarios.map((s, n) => `<a class="card" href="${link(s)}">
+      <div class="meta">${String(n + 1).padStart(2, '0')} / ${s.level === 'solo' ? 'SOLO' : 'TEAM'} / ${s.steps.length} STEPS</div>
+      <div class="t">${esc(s.title)}</div><div class="s">${esc(s.summary)}</div></a>`).join('')}</div></section>`;
+  const st = sc.steps[i], last = i === sc.steps.length - 1;
+  const lines = sc.steps.slice(0, i + 1).map((x, j) => x.command
+    ? `<div class="line ${j === i ? 'cur' : ''}"><span class="p">$</span>${esc(x.command)}</div>${j === i && x.expect ? `<div class="out">${esc(x.expect)}</div>` : ''}`
+    : `<div class="line ${j === i ? 'cur' : ''}"><span class="p">#</span><span class="web">웹에서 할 일: ${esc(x.title)}</span></div>`).join('');
+  return `<section class="guide"><div class="left">
+    <div class="crumb"><a href="#">길찾기</a> / ${esc(sc.title)}</div>
+    <div class="bar"><i style="width:${((i + 1) / sc.steps.length) * 100}%"></i></div>
+    <div class="no">STEP ${i + 1} / ${sc.steps.length}</div>
+    <h2>${esc(st.title)}</h2><p>${esc(st.explain)}</p>
+    ${st.analogy ? `<div class="ana"><b>비유</b>${esc(st.analogy)}</div>` : ''}
+    ${st.danger ? `<div class="danger">${esc(st.dangerNote || '기록이 지워질 수 있는 명령어예요.')}</div>` : ''}
+    <div class="btns">${i > 0 ? `<a class="btn" href="${link(sc, i - 1)}">이전</a>` : ''}
+      <a class="btn pri" href="${last ? '#' : link(sc, i + 1)}">${last ? '다 했어요' : '했어요, 다음'}</a></div></div>
+    <div class="term"><div class="head"><span>terminal</span><span>${esc(sc.id)}</span></div>${lines}
+      ${st.command ? `<button class="copy" data-copy="${esc(st.command)}">복사</button>` : ''}
+      ${st.errors ? `<div class="err">자주 나는 에러${st.errors.map(e => `<p><b>${esc(e.message)}</b><br>${esc(e.fix)}</p>`).join('')}</div>` : ''}
+    </div></section>`;
+});
+</script>
+</body>
+</html>

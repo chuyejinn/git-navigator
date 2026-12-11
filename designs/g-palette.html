@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>시안 G · 검색창 중심</title>
+<link rel="stylesheet" href="base.css">
+<style>
+  /* 검색창과 결과가 한 상자로 붙어 있고, 단계 화면은 위 명령창 + 아래 두 칸이 같은 폭(960px)으로 정렬 */
+  body { background:var(--soft); }
+  .top { background:#fff; }
+  .home { min-height:calc(100vh - var(--top)); display:flex; flex-direction:column; align-items:center; padding:96px var(--pad); }
+  h1 { font-size:36px; line-height:44px; letter-spacing:-.03em; text-align:center; }
+  .lead { color:var(--muted); text-align:center; margin:8px 0 32px; }
+  .box { width:100%; max-width:640px; background:#fff; border:1px solid var(--ink); border-radius:6px; overflow:hidden; }
+  .box .input.big { border:0; border-bottom:1px solid var(--line); border-radius:0; }
+  .box .input.big:focus { box-shadow:none; }
+  .res { max-height:420px; overflow:auto; }
+  .item { display:grid; grid-template-columns:1fr auto; column-gap:16px; align-items:center; padding:12px 16px; border-bottom:1px solid var(--line); }
+  .item:last-of-type { border-bottom:0; }
+  .item:hover { background:var(--soft); }
+  .item:hover .t { color:var(--navy2); }
+  .t { font-weight:600; }
+  .s { font-size:13px; color:var(--muted); line-height:20px; }
+  .box .empty { padding:16px; }
+  .chips { margin-top:16px; }
+  .guide { max-width:960px; margin:0 auto; padding:40px var(--pad) 80px; display:flex; flex-direction:column; gap:24px; }
+  .crumb { display:flex; justify-content:space-between; align-items:center; font-size:13px; color:var(--muted); }
+  .term { border-radius:6px; padding:24px; min-height:200px; }
+  .term .copy { margin-top:12px; }
+  .two { display:grid; grid-template-columns:3fr 2fr; gap:24px; align-items:start; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:6px; padding:24px; display:flex; flex-direction:column; gap:16px; }
+  h2 { font-size:26px; line-height:36px; letter-spacing:-.02em; }
+  .card h3 { margin:0; font-size:13px; color:var(--muted); font-weight:600; }
+  .card .er b { color:var(--ink); }
+  .card .er span { color:var(--muted); }
+  .card .btns { justify-content:space-between; }
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="#">Git 네비게이터</a><nav><a>큰 그림</a><a>비교 퀴즈</a><a>용어</a><a>AI에게 묻기</a></nav></header>
+<div id="app"></div>
+<script type="module">
+import { start, esc, link, words, levelName, termLines, stepNotes, errorList, navBtns, installSearch } from './shared.js';
+installSearch();
+start(({ scenarios, sc, i }) => {
+  if (!sc) return `<section class="home"><h1>무엇을 하고 싶나요?</h1><p class="lead">쳐 보면 바로 아래에 길이 나와요.</p>
+    <div class="box"><input class="input big" data-search placeholder="예: GitHub에 올리고 싶어, git pull, 실수" aria-label="하고 싶은 일 검색" autofocus>
+      <div class="res">${scenarios.map(s => `<a class="item" data-r data-w="${esc(words(s))}" href="${link(s)}">
+        <span><div class="t">${esc(s.title)}</div><div class="s">${esc(s.summary)}</div></span>
+        <span class="meta">${s.level === 'solo' ? 'SOLO' : 'TEAM'} · ${s.steps.length}</span></a>`).join('')}
+        <div class="empty hide">맞는 길을 못 찾았어요. "AI에게 묻기"로 물어보세요.</div></div></div>
+    <div class="chips">자주 찾는 말<button data-q="올리기">올리기</button><button data-q="되돌리기">되돌리기</button><button data-q="브랜치">브랜치</button><button data-q="충돌">충돌</button></div></section>`;
+  const st = sc.steps[i];
+  return `<section class="guide"><div class="crumb"><a href="#">← 검색으로</a><span class="meta">${esc(sc.title)} · STEP ${i + 1} / ${sc.steps.length}</span></div>
+    <div class="bar"><i style="width:${((i + 1) / sc.steps.length) * 100}%"></i></div>
+    <div class="term"><div class="term-h"><span>terminal</span><span>${esc(sc.id)}</span></div>${termLines(sc, i)}
+      ${st.command ? `<button class="copy" data-copy="${esc(st.command)}">복사</button>` : ''}</div>
+    <div class="two"><div class="card"><h2>${esc(st.title)}</h2><p>${esc(st.explain)}</p>${stepNotes(st)}${navBtns(sc, i)}</div>
+      <div class="card"><h3>자주 나는 에러</h3>${errorList(st) || '<p class="s">이 단계는 대부분 문제없이 넘어가요.</p>'}</div></div></section>`;
+});
+</script>
+</body>
+</html>

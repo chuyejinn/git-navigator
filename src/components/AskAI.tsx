@@ -1,10 +1,15 @@
 import { useState } from 'react';
 import { ask } from '../lib/ask';
+import { repoSummary, validRepo, validUser, type Vars } from '../lib/github';
 import Answer from './Answer';
 
-type Props = { scenarioId?: string; stepIndex?: number; placeholder?: string; startOpen?: boolean; initial?: string };
+type Props = { scenarioId?: string; stepIndex?: number; placeholder?: string; startOpen?: boolean; initial?: string; vars?: Vars };
 
-export default function AskAI({ scenarioId, stepIndex, placeholder, startOpen, initial }: Props) {
+export default function AskAI({ scenarioId, stepIndex, placeholder, startOpen, initial, vars }: Props) {
+  const user = vars?.아이디?.trim() ?? '';
+  const repo = vars?.저장소?.trim() ?? '';
+  const canShare = validUser(user) && validRepo(repo);
+  const [share, setShare] = useState(true);
   const [open, setOpen] = useState(!!startOpen);
   const [q, setQ] = useState(initial ?? '');
   const [answer, setAnswer] = useState('');
@@ -18,7 +23,8 @@ export default function AskAI({ scenarioId, stepIndex, placeholder, startOpen, i
     setError('');
     setAnswer('');
     try {
-      setAnswer(await ask(q, scenarioId, stepIndex));
+      const context = canShare && share ? await repoSummary(user, repo) : null;
+      setAnswer(await ask(q, scenarioId, stepIndex, context ?? undefined));
     } catch (err) {
       setError((err as Error).message);
     } finally {
@@ -44,6 +50,12 @@ export default function AskAI({ scenarioId, stepIndex, placeholder, startOpen, i
         placeholder={placeholder ?? '궁금한 점이나 에러 메시지를 그대로 붙여넣어 보세요.'}
         rows={3}
       />
+      {canShare && (
+        <label className="ask-share">
+          <input type="checkbox" checked={share} onChange={(e) => setShare(e.target.checked)} />
+          내 저장소({user}/{repo})의 브랜치, 최근 커밋, 열린 PR도 같이 보내기
+        </label>
+      )}
       <div className="ask-row">
         <small>비밀번호나 토큰은 넣지 마세요.</small>
         <button type="submit" disabled={loading || !q.trim()}>

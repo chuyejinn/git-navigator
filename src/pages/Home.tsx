@@ -16,7 +16,7 @@ export default function Home() {
   };
 
   const g = picked.goal;
-  const href = g ? `#/guide/${g.scenarioId}${g.stepIndex !== undefined ? `/${g.stepIndex}` : ''}` : '#/help';
+  const href = g ? `#/guide/${g.scenarioId}${g.stepIndex !== undefined ? `/${g.stepIndex}` : ''}` : '#/ask';
 
   return (
     <div className="home">
@@ -79,7 +79,7 @@ export default function Home() {
               <a className="btn" href={href}>
                 이 길찾기 시작하기
               </a>
-              <a href="#/help">그래도 모르겠으면 AI 선배에게 질문하기</a>
+              <a href="#/ask">그래도 모르겠으면 AI 선배에게 질문하기</a>
             </div>
           </>
         ) : (

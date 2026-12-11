@@ -20,6 +20,11 @@ describe('AI 질문 프롬프트', () => {
     expect(validate({ question: 'a'.repeat(1001) }).ok).toBe(false);
     expect(validate({ question: '왜 rejected?', stepIndex: -1 })).toEqual({ ok: true, question: '왜 rejected?', scenarioId: undefined, stepIndex: undefined });
   });
+  it('저장소 요약은 문자열만, 길면 자름', () => {
+    expect(validate({ question: 'q', repo: 123 })).not.toHaveProperty('repo');
+    const v = validate({ question: 'q', repo: 'x'.repeat(5000) });
+    expect(v.ok && v.repo?.length).toBe(1500);
+  });
   it('하루 시작은 한국 시간 자정', () => {
     // 한국 12/10 00:30 = UTC 12/09 15:30
     const d = startOfTodayKST(new Date('2026-12-09T15:30:00Z'));

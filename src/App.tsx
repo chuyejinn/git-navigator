@@ -7,7 +7,7 @@ import Help from './pages/Help';
 import Home from './pages/Home';
 import Scenarios from './pages/Scenarios';
 import Tips from './pages/Tips';
-import { load, markDone, save, setQuiz, setStep, type Saved } from './lib/progress';
+import { load, markDone, save, setQuiz, setStep, setVar, type Saved } from './lib/progress';
 import { useRoute } from './lib/route';
 
 const nav = [
@@ -17,7 +17,7 @@ const nav = [
   ['scenarios', '길찾기'],
   ['tips', '실무 규칙'],
   ['glossary', '용어'],
-  ['help', '도움말'],
+  ['ask', 'AI 질문'],
 ];
 
 export default function App() {
@@ -42,16 +42,20 @@ export default function App() {
           saved={saved}
           onStep={(id, n) => update(setStep(saved, id, n))}
           onDone={(id) => update(markDone(saved, id))}
+          onVar={(k, v) => update(setVar(saved, k, v))}
         />
       );
       break;
     case 'tips': body = <Tips />; break;
     case 'glossary': body = <Glossary />; break;
-    case 'help': body = <Help />; break;
+    case 'ask':
+    case 'help': // 예전 주소(#/help)도 열리게
+      body = <Help vars={saved.vars} />;
+      break;
     default: body = <Home />;
   }
 
-  const current = page === 'guide' ? 'scenarios' : page ?? '';
+  const current = page === 'guide' ? 'scenarios' : page === 'help' ? 'ask' : page ?? '';
   return (
     <>
       <header>
@@ -67,7 +71,7 @@ export default function App() {
         </div>
       </header>
       <main>{body}</main>
-      <footer>막히면 <a href="#/help">도움말</a>에서 AI 선배에게 질문하세요.</footer>
+      <footer>막히면 <a href="#/ask">AI 질문</a>에서 선배에게 물어보세요.</footer>
     </>
   );
 }

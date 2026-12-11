@@ -1,3 +1,4 @@
+import Flow from '../components/Flow';
 import PlaceMap from '../components/PlaceMap';
 import { guides } from '../lib/data';
 
@@ -34,7 +35,11 @@ export default function BigPicture() {
           ))}
         </tbody>
       </table>
-      <p className="summary">고치고(작업 폴더), 고르고(add), 저장하고(commit), 올린다(push).</p>
+      <h2>한 줄로 외우기</h2>
+      <Flow
+        label="코드를 올리는 순서"
+        items={['**고치고** (작업 폴더)', '**고르고** (`git add`)', '**저장하고** (`git commit`)', '**올린다** (`git push`)']}
+      />
       <a className="btn" href="#/compare">
         헷갈리는 용어 비교하기
       </a>

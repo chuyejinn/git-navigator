@@ -7,9 +7,10 @@ export type Saved = {
   steps: Record<string, number>; // scenarioId -> 다음에 볼 단계 번호
   done: string[]; // 끝까지 마친 scenarioId
   quiz: Record<string, boolean>; // compareId -> 맞혔는지
+  vars: Record<string, string>; // 명령어 빈칸 값 (GitHub 아이디, 저장소 등, 선택)
 };
 
-const empty = (): Saved => ({ steps: {}, done: [], quiz: {} });
+const empty = (): Saved => ({ steps: {}, done: [], quiz: {}, vars: {} });
 
 export function load(store: Storage | undefined = globalThis.localStorage): Saved {
   try {
@@ -42,6 +43,10 @@ export function markDone(s: Saved, id: string): Saved {
 
 export function setQuiz(s: Saved, id: string, correct: boolean): Saved {
   return { ...s, quiz: { ...s.quiz, [id]: correct } };
+}
+
+export function setVar(s: Saved, key: string, value: string): Saved {
+  return { ...s, vars: { ...s.vars, [key]: value } };
 }
 
 export function quizScore(s: Saved, total: number) {

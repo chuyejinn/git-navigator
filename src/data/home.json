@@ -2,7 +2,7 @@
   {
     "id": "setup",
     "label": "처음 설정하기",
-    "keywords": ["설정", "config", "이름", "이메일", "author identity", "처음 설치"],
+    "keywords": ["설정", "config", "이름", "이메일", "author identity", "처음 설치", "터미널", "git bash", "command not found", "인식되지"],
     "scenarioId": "setup",
     "title": "Git 처음 설정하기",
     "why": "컴퓨터에 내 이름표를 붙여요. 딱 한 번만 하면 돼요.",
@@ -15,7 +15,7 @@
   {
     "id": "first-push",
     "label": "내 코드 처음 올리기",
-    "keywords": ["처음 올", "init", "새 저장소", "remote add", "업로드"],
+    "keywords": ["처음 올", "init", "새 저장소", "remote add", "업로드", "not a git repository", "remote origin already exists", "repository not found", "src refspec", "authentication failed", "password authentication"],
     "scenarioId": "first-push",
     "title": "내 코드를 GitHub에 처음 올리기",
     "why": "빈 저장소를 만들고 연결해서 올려요.",
@@ -30,7 +30,7 @@
   {
     "id": "push-rejected",
     "label": "push가 안 돼요",
-    "keywords": ["rejected", "fetch first", "non-fast-forward", "push 안", "push가 안", "푸시 안", "푸시가 안"],
+    "keywords": ["rejected", "fetch first", "non-fast-forward", "push 안", "push가 안", "푸시 안", "푸시가 안", "no upstream", "tracking information"],
     "scenarioId": "save-again",
     "stepIndex": 4,
     "title": "고친 코드 다시 올리기, 5단계",
@@ -44,7 +44,7 @@
   {
     "id": "save-again",
     "label": "고친 코드 다시 올리기",
-    "keywords": ["다시 올", "수정", "고친", "저장", "push", "푸시", "git add"],
+    "keywords": ["다시 올", "수정", "고친", "저장", "push", "푸시", "git add", "nothing to commit"],
     "scenarioId": "save-again",
     "title": "고친 코드 다시 올리기",
     "why": "제일 자주 하는 일이에요. 고르고, 저장하고, 올리기.",
@@ -58,7 +58,7 @@
   {
     "id": "conflict",
     "label": "충돌이 났어요",
-    "keywords": ["충돌", "conflict", "<<<<<<<", "both modified", "merge"],
+    "keywords": ["충돌", "conflict", "<<<<<<<", "both modified", "merge", "vim", ":wq"],
     "scenarioId": "conflict",
     "title": "충돌(conflict) 해결하기",
     "why": "둘이 같은 줄을 다르게 고쳤어요. 남길 내용을 골라요.",
@@ -72,7 +72,7 @@
   {
     "id": "undo",
     "label": "실수 되돌리기",
-    "keywords": ["취소", "되돌", "revert", "reset", "실수", "amend"],
+    "keywords": ["취소", "되돌", "revert", "reset", "실수", "amend", "bad revision", "unknown revision"],
     "scenarioId": "undo",
     "title": "실수한 커밋 되돌리기",
     "why": "이미 push 했다면 revert가 안전해요.",
@@ -85,7 +85,7 @@
   {
     "id": "get-code",
     "label": "코드 받아오기",
-    "keywords": ["clone", "클론", "pull", "받아", "내려받"],
+    "keywords": ["clone", "클론", "pull", "받아", "내려받", "would be overwritten", "divergent", "destination path"],
     "scenarioId": "get-code",
     "title": "GitHub 코드 내 컴퓨터로 받기",
     "why": "처음엔 clone으로 통째로, 그다음부턴 pull로 새로 바뀐 것만 받아요.",
@@ -98,7 +98,7 @@
   {
     "id": "branch",
     "label": "브랜치로 따로 작업하기",
-    "keywords": ["브랜치", "branch", "switch", "갈래", "pr", "pull request"],
+    "keywords": ["브랜치", "branch", "switch", "갈래", "pr", "pull request", "not fully merged", "already exists"],
     "scenarioId": "branch",
     "title": "브랜치 만들어서 따로 작업하기",
     "why": "최종본(main)을 건드리지 않고 내 파트만 따로 작업해요.",

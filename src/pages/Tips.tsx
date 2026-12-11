@@ -1,3 +1,4 @@
+import Flow from '../components/Flow';
 import { guides } from '../lib/data';
 
 export default function Tips() {
@@ -55,7 +56,8 @@ export default function Tips() {
           </div>
         ))}
       </dl>
-      <p className="summary">작게 자주 커밋, 다 되면 브랜치로 푸시, main은 PR로만.</p>
+      <h2>한 줄로 정리</h2>
+      <Flow label="실무 작업 순서" items={['**작게 자주** 커밋', '다 되면 **브랜치로** 푸시', '`main`에는 **PR로만** 합치기']} />
     </>
   );
 }

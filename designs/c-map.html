@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>시안 C · 지도형</title>
+<style>
+  :root { --ink:#101318; --navy:#1a2b57; --navy-soft:#eef1f8; --muted:#606676; --line:#e1e4ea; --soft:#f7f8fa; --red:#a8301f; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.65 "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; color:var(--ink); background:var(--soft); }
+  a { color:inherit; text-decoration:none; }
+  .top { background:#fff; border-bottom:1px solid var(--line); }
+  .top div { max-width:960px; margin:0 auto; padding:16px 24px; display:flex; justify-content:space-between; align-items:center; }
+  .logo { font-weight:700; }
+  .top nav { display:flex; gap:20px; font-size:14px; color:var(--muted); }
+  .wrap { max-width:960px; margin:0 auto; padding:40px 24px 80px; }
+  h1 { font-size:26px; letter-spacing:-.02em; margin:0 0 6px; }
+  .lead { color:var(--muted); margin:0 0 24px; }
+  .map { display:grid; grid-template-columns:1fr 64px 1fr 64px 1fr 64px 1fr; align-items:center; background:#fff; border:1px solid var(--line); border-radius:6px; padding:20px; margin-bottom:40px; }
+  .pl { border:1px solid var(--line); border-radius:4px; padding:12px; text-align:center; background:#fff; }
+  .pl b { display:block; font-size:14px; }
+  .pl small { color:var(--muted); font-size:11px; }
+  .pl.on { background:var(--navy); border-color:var(--navy); color:#fff; }
+  .pl.on small { color:#b9c3dc; }
+  .ar { text-align:center; font:11px ui-monospace,Consolas,monospace; color:var(--muted); position:relative; }
+  .ar::after { content:""; display:block; height:1px; background:var(--line); margin:4px 6px 0; }
+  .ar.on { color:var(--navy); font-weight:700; }
+  .ar.on::after { background:var(--navy); height:2px; }
+  h3 { font-size:13px; color:var(--muted); font-weight:600; margin:28px 0 10px; }
+  .list { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .item { background:#fff; border:1px solid var(--line); border-radius:6px; padding:16px 18px; display:flex; justify-content:space-between; gap:12px; }
+  .item:hover { border-color:var(--navy); }
+  .item .t { font-weight:600; }
+  .item .s { font-size:13px; color:var(--muted); }
+  .item .c { font-size:12px; color:var(--navy); white-space:nowrap; }
+  .guide { display:grid; grid-template-columns:240px 1fr; gap:24px; align-items:start; }
+  .steps { list-style:none; margin:0; padding:0; font-size:14px; position:sticky; top:16px; }
+  .steps a { display:flex; gap:10px; padding:8px 4px; color:var(--muted); }
+  .steps i { flex:none; width:22px; height:22px; border:1px solid var(--line); border-radius:50%; font:normal 11px/20px ui-monospace,monospace; text-align:center; background:#fff; }
+  .steps .done i { background:var(--ink); border-color:var(--ink); color:#fff; }
+  .steps .cur a { color:var(--ink); font-weight:600; }
+  .steps .cur i { border:2px solid var(--navy); line-height:18px; color:var(--navy); }
+  .panel { background:#fff; border:1px solid var(--line); border-radius:6px; padding:32px; }
+  .no { font-size:13px; color:var(--navy); font-weight:600; }
+  h2 { font-size:24px; margin:4px 0 16px; letter-spacing:-.02em; }
+  .cmd { display:flex; justify-content:space-between; align-items:center; background:var(--ink); color:#fff; border-radius:4px; padding:14px 16px; font:14px ui-monospace,Consolas,monospace; margin:16px 0; }
+  .cmd button { background:none; color:#fff; border:1px solid #4a4f5c; border-radius:3px; padding:4px 12px; font:12px inherit; cursor:pointer; }
+  .kv { display:grid; grid-template-columns:72px 1fr; gap:8px 12px; font-size:14px; border-top:1px solid var(--line); padding-top:16px; margin-top:16px; }
+  .kv dt { color:var(--muted); }
+  .kv dd { margin:0; white-space:pre-wrap; }
+  .danger { background:#fbf2f0; color:var(--red); border-radius:4px; padding:10px 14px; font-size:14px; margin:12px 0; }
+  .btns { display:flex; justify-content:space-between; margin-top:28px; }
+  .btn { padding:10px 20px; border-radius:4px; border:1px solid var(--line); background:#fff; font-weight:600; font-size:14px; }
+  .btn.pri { background:var(--navy); border-color:var(--navy); color:#fff; }
+</style>
+</head>
+<body>
+<header class="top"><div><a class="logo" href="#">Git 네비게이터</a><nav><a>큰 그림</a><a>비교 퀴즈</a><a>용어</a><a>AI에게 묻기</a></nav></div></header>
+<div class="wrap" id="app"></div>
+<script type="module">
+import { start, esc, link, places } from './shared.js';
+const map = on => '<div class="map">' + places.map((p, k) =>
+  (k ? `<div class="ar ${on === p.id ? 'on' : ''}">${esc(p.command)}</div>` : '') +
+  `<div class="pl ${on === p.id ? 'on' : ''}"><b>${esc(p.name)}</b><small>${esc(p.analogy)}</small></div>`).join('') + '</div>';
+start(({ scenarios, sc, i }) => {
+  if (!sc) return `<h1>코드는 이 4곳을 지나가요</h1><p class="lead">어디에 있는지 알면 명령어가 쉬워져요. 아래에서 하고 싶은 일을 고르세요.</p>
+    ${map()}${['solo', 'team'].map(lv => `<h3>${lv === 'solo' ? '혼자 쓸 때' : '팀으로 쓸 때'}</h3><div class="list">
+      ${scenarios.filter(s => s.level === lv).map(s => `<a class="item" href="${link(s)}"><span><div class="t">${esc(s.title)}</div><div class="s">${esc(s.summary)}</div></span>
+      <span class="c">${s.steps.length}단계</span></a>`).join('')}</div>`).join('')}`;
+  const st = sc.steps[i], last = i === sc.steps.length - 1;
+  return `<h1>${esc(sc.title)}</h1><p class="lead">${esc(sc.summary)}</p>${map(st.place)}
+    <div class="guide"><ol class="steps">${sc.steps.map((x, j) => `<li class="${j < i ? 'done' : j === i ? 'cur' : ''}"><a href="${link(sc, j)}"><i>${j + 1}</i>${esc(x.title)}</a></li>`).join('')}</ol>
+    <div class="panel"><div class="no">${i + 1}단계 / ${sc.steps.length}</div><h2>${esc(st.title)}</h2>
+      ${st.command ? `<div class="cmd"><code>${esc(st.command)}</code><button data-copy="${esc(st.command)}">복사</button></div>` : ''}
+      <p>${esc(st.explain)}</p>
+      ${st.danger ? `<div class="danger">${esc(st.dangerNote || '기록이 지워질 수 있는 명령어예요.')}</div>` : ''}
+      <dl class="kv">${st.analogy ? `<dt>비유</dt><dd>${esc(st.analogy)}</dd>` : ''}${st.expect ? `<dt>성공하면</dt><dd>${esc(st.expect)}</dd>` : ''}
+        ${(st.errors || []).map(e => `<dt>에러</dt><dd><b>${esc(e.message)}</b><br>${esc(e.fix)}</dd>`).join('')}</dl>
+      <div class="btns">${i > 0 ? `<a class="btn" href="${link(sc, i - 1)}">이전</a>` : '<a class="btn" href="#">목록</a>'}
+        <a class="btn pri" href="${last ? '#' : link(sc, i + 1)}">${last ? '완료' : '했어요, 다음'}</a></div></div></div>`;
+});
+</script>
+</body>
+</html>

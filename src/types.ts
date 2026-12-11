@@ -12,6 +12,9 @@ export type Step = {
   dangerNote?: string;
   place?: Place;
   web?: boolean; // 터미널이 아니라 GitHub 웹에서 하는 단계
+  pr?: string; // GitHub 웹 단계: 이 브랜치로 만든 PR 상태 보기
+  verify?: { command: string; see: string }; // 제대로 됐는지 확인하는 명령어와 볼 곳
+  check?: string; // push 단계: GitHub에 올라갔는지 확인할 브랜치 (빈 글자면 기본 브랜치)
   errors?: StepError[];
 };
 

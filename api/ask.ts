@@ -53,7 +53,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     const r = await openai.responses.create({
       model: process.env.OPENAI_MODEL || 'gpt-5.4-mini',
       instructions: SYSTEM_PROMPT,
-      input: `[지금 보고 있는 화면]\n${buildContext(input.scenarioId, input.stepIndex)}\n\n[질문]\n${input.question}`,
+      input: `[지금 보고 있는 화면]\n${buildContext(input.scenarioId, input.stepIndex)}\n\n${input.repo ? `[내 GitHub 저장소 상황]\n${input.repo}\n\n` : ''}[질문]\n${input.question}`,
       max_output_tokens: 1200,
     });
     answer = r.output_text?.trim() || '답을 만들지 못했어요. 다시 물어봐 주세요.';

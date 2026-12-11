@@ -35,7 +35,7 @@ export default function Glossary() {
           </section>
         );
       })}
-      {!list.length && <p>찾는 용어가 없어요. 도움말에서 AI 선배에게 물어보세요.</p>}
+      {!list.length && <p>찾는 용어가 없어요. AI 질문에서 선배에게 물어보세요.</p>}
     </>
   );
 }

@@ -1,3 +1,4 @@
+import { DEFAULTS } from '../src/lib/github';
 import { describe, expect, it } from 'vitest';
 import { compares, glossary, guides, scenarios } from '../src/lib/data';
 
@@ -31,5 +32,18 @@ describe('콘텐츠 데이터', () => {
   it('용어 사전, 장소 4개', () => {
     expect(glossary.length).toBeGreaterThan(10);
     expect(guides.places.map((p) => p.id)).toEqual(['work', 'stage', 'local', 'remote']);
+  });
+  it('명령어 빈칸은 아는 이름만 ({아이디} 등, src/lib/github.ts)', () => {
+    for (const s of scenarios) for (const st of s.steps)
+      for (const t of [st.command, st.expect, st.verify?.command])
+        for (const m of t?.match(/\{[^}\s]+\}/g) ?? []) expect(Object.keys(DEFAULTS), `${s.id}: ${m}`).toContain(m.slice(1, -1));
+  });
+  it('굵게(**)와 코드(`) 표시가 짝이 맞음', () => {
+    for (const s of scenarios) for (const st of s.steps)
+      for (const t of [st.explain, st.analogy, st.dangerNote, st.verify?.see, ...(st.errors ?? []).map((e) => e.fix)]) {
+        if (!t) continue;
+        expect((t.match(/\*\*/g) ?? []).length % 2, `${s.id}: ${t}`).toBe(0);
+        expect((t.match(/`/g) ?? []).length % 2, `${s.id}: ${t}`).toBe(0);
+      }
   });
 });

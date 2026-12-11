@@ -4,6 +4,7 @@ import glossary from '../data/glossary.json' with { type: 'json' };
 import type { Scenario, Term } from '../types';
 
 export const MAX_QUESTION = 1000;
+export const MAX_REPO = 1500; // src/lib/github.ts MAX_REPO_CONTEXT와 같게
 
 const analogyTable = (glossary as Term[])
   .filter((t) => t.level !== 'later')
@@ -43,10 +44,10 @@ export function buildContext(scenarioId?: string, stepIndex?: number): string {
     .join('\n');
 }
 
-export type AskInput = { question?: unknown; scenarioId?: unknown; stepIndex?: unknown };
+export type AskInput = { question?: unknown; scenarioId?: unknown; stepIndex?: unknown; repo?: unknown };
 
 export function validate(body: AskInput):
-  | { ok: true; question: string; scenarioId?: string; stepIndex?: number }
+  | { ok: true; question: string; scenarioId?: string; stepIndex?: number; repo?: string }
   | { ok: false; error: string } {
   const q = typeof body?.question === 'string' ? body.question.trim() : '';
   if (!q) return { ok: false, error: '질문을 적어 주세요.' };
@@ -56,7 +57,9 @@ export function validate(body: AskInput):
     typeof body.stepIndex === 'number' && Number.isInteger(body.stepIndex) && body.stepIndex >= 0
       ? body.stepIndex
       : undefined;
-  return { ok: true, question: q, scenarioId, stepIndex };
+  // 브라우저가 GitHub 공개 API로 만든 요약. 길면 잘라서 비용 보호
+  const repo = typeof body.repo === 'string' && body.repo.trim() ? body.repo.trim().slice(0, MAX_REPO) : undefined;
+  return { ok: true, question: q, scenarioId, stepIndex, ...(repo ? { repo } : {}) };
 }
 
 export function startOfTodayKST(now = new Date()): Date {

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>시안 F · 3단 작업대</title>
+<link rel="stylesheet" href="base.css">
+<style>
+  /* 세 열이 같은 위쪽 선(32px)에서 시작하고, 열 제목 줄 높이(24px)가 같아요 */
+  .wrap { display:grid; grid-template-columns:var(--side) 1fr 1fr; height:calc(100vh - var(--top)); }
+  .wrap.home { grid-template-columns:var(--side) 2fr 1fr; }
+  .wrap > * { padding:32px; overflow:auto; }
+  aside { border-right:1px solid var(--line); padding:32px 24px; }
+  .side a { gap:12px; }
+  .side .n { width:20px; font:12px var(--mono); color:var(--muted); }
+  .side a.done .n { color:var(--ink); }
+  .side a.on .n { color:var(--navy2); }
+  .col-h { display:flex; justify-content:space-between; align-items:center; height:24px; margin-bottom:24px; }
+  .col-h .meta { line-height:24px; }
+  .mid { display:flex; flex-direction:column; gap:16px; border-right:1px solid var(--line); }
+  h1 { font-size:32px; line-height:40px; letter-spacing:-.03em; }
+  h2 { font-size:26px; line-height:36px; letter-spacing:-.02em; }
+  .lead { color:var(--muted); }
+  .mid .btns { margin-top:auto; padding-top:24px; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .card { border:1px solid var(--line); border-radius:var(--r); padding:16px; display:flex; flex-direction:column; gap:4px; min-height:120px; }
+  .card:hover { border-color:var(--navy2); }
+  .card .t { font-weight:700; }
+  .card .s { font-size:13px; color:var(--muted); line-height:20px; }
+  .term { display:flex; flex-direction:column; }
+  .term .col-h { color:#7d89a6; border-bottom:1px solid #26345c; padding-bottom:12px; height:auto; }
+  .term .meta { color:#7d89a6; }
+  .errs { margin-top:auto; border-top:1px solid #26345c; padding-top:12px; font-size:13px; color:#9aa6c3; }
+  .tips { display:flex; flex-direction:column; gap:12px; font-size:13px; color:#9aa6c3; }
+  .tips b { color:#fff; font-weight:500; }
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="#">Git 네비게이터</a><nav><a>큰 그림</a><a>비교 퀴즈</a><a>용어</a><a>AI에게 묻기</a></nav></header>
+<div id="app"></div>
+<script type="module">
+import { start, esc, link, words, levelName, termLines, stepNotes, errorList, navBtns, installSearch, places } from './shared.js';
+installSearch();
+start(({ scenarios, sc, i }) => {
+  const search = `<input class="input" data-search placeholder="검색: push, 되돌리기" aria-label="상황 검색">`;
+  if (!sc) {
+    const side = search + ['solo', 'team'].map(lv => `<div class="list-h">${levelName(lv)}</div>` + scenarios.filter(s => s.level === lv)
+      .map(s => `<a data-w="${esc(words(s))}" href="${link(s)}">${esc(s.title)}</a>`).join('')).join('');
+    return `<div class="wrap home"><aside class="side">${side}</aside>
+      <section class="mid"><div class="col-h"><span class="meta">길찾기</span></div>
+        <h1>무엇을 하고 싶나요?</h1><p class="lead">왼쪽에서 검색하거나 아래에서 골라요.</p>
+        <div class="grid">${scenarios.map(s => `<a class="card" data-r data-w="${esc(words(s))}" href="${link(s)}"><span class="meta">${s.level === 'solo' ? 'SOLO' : 'TEAM'} · ${s.steps.length} STEPS</span>
+          <span class="t">${esc(s.title)}</span><span class="s">${esc(s.summary)}</span></a>`).join('')}</div>
+        <div class="empty hide">맞는 길을 못 찾았어요. "AI에게 묻기"로 물어보세요.</div></section>
+      <section class="term"><div class="col-h"><span class="meta">먼저 알아 두기</span></div>
+        <div class="tips">${places.map((p, k) => `<div><b>${k + 1}. ${esc(p.name)}</b> · ${esc(p.command)}<br>${esc(p.analogy)}</div>`).join('')}</div></section></div>`;
+  }
+  const st = sc.steps[i];
+  // 단계 화면의 왼쪽 목차는 "이 상황의 단계"로 바뀌어요
+  const side = `<a href="#" style="color:var(--ink)">← 전체 상황</a><div class="list-h">${esc(sc.title)}</div>` +
+    sc.steps.map((x, j) => `<a class="${j < i ? 'done' : j === i ? 'on' : ''}" href="${link(sc, j)}"><span class="n">${String(j + 1).padStart(2, '0')}</span>${esc(x.title)}</a>`).join('');
+  return `<div class="wrap"><aside class="side">${side}</aside>
+    <section class="mid"><div class="col-h"><span class="meta">STEP ${i + 1} / ${sc.steps.length}</span><span class="meta">${esc(levelName(sc.level))}</span></div>
+      <div class="bar"><i style="width:${((i + 1) / sc.steps.length) * 100}%"></i></div>
+      <h2>${esc(st.title)}</h2><p>${esc(st.explain)}</p>${stepNotes(st)}${navBtns(sc, i)}</section>
+    <section class="term"><div class="col-h"><span>terminal</span><span>${esc(sc.id)}</span></div>${termLines(sc, i)}
+      ${st.command ? `<div><button class="copy" data-copy="${esc(st.command)}">복사</button></div>` : ''}
+      ${st.errors ? `<div class="errs">자주 나는 에러${errorList(st)}</div>` : ''}</section></div>`;
+});
+</script>
+</body>
+</html>

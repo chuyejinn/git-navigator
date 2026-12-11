@@ -1,4 +1,4 @@
-# SPEC: Git 네비게이터 (v0.3)
+# SPEC: Git 네비게이터 (v0.4)
 
 PRD.md를 어떻게 만들지 정한 설계도.
 
@@ -74,7 +74,7 @@ type CompareCard = {
 8. 🏢 실무 체험: 하루 흐름 (GitHub Flow 10단계, CONTENT.md 5번)
 
 ## 5. AI 질문 (`POST /api/ask`)
-- 요청: `{ question, scenarioId?, stepIndex? }`
+- 요청: `{ question, scenarioId?, stepIndex?, repo? }`
 - 서버가 하는 일:
   1. 질문 길이 제한 (1,000자)
   2. 지금 단계 정보를 scenarios.json에서 찾아 함께 넣기
@@ -102,6 +102,20 @@ alter table ask_logs enable row level security;  -- 브라우저에서 직접 �
 - 환경변수: `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` (서버 함수에서만 사용)
 - 많이 막히는 단계 보기: Supabase 대시보드에서 `scenario_id, step_index`별 개수 조회
 
+## 5-2. GitHub 연동 (선택, FR-017)
+- 로그인 없음. 사용자가 GitHub 아이디만 입력 → localStorage 진행률 데이터에 함께 저장. 지우기 버튼 제공.
+- 브라우저에서 GitHub 공개 API를 직접 호출 (키가 없어서 숨길 것이 없음):
+  - 아이디 확인: `GET https://api.github.com/users/{아이디}`
+  - 저장소 목록: `GET /users/{아이디}/repos?sort=pushed`
+  - 올라갔는지 확인: `GET /repos/{아이디}/{저장소}/branches/{브랜치}`
+- 명령어 속 바꿔 넣을 자리는 scenarios.json에서 `{아이디}`, `{저장소}`, `{이름}`, `{이메일}`로 표시. 값이 없으면 예시 글자로 보여 주고, 화면에서는 노란 밑줄(채우면 초록)로 구분.
+- push 단계는 `check: "브랜치"`(빈 글자면 기본 브랜치)를 두면 "GitHub에 올라갔는지 확인" 버튼이 생김.
+- GitHub 웹 단계는 `pr: "브랜치"`를 두면 "내 PR 상태 보기" 버튼이 생김 (`/repos/{아이디}/{저장소}/pulls?head=아이디:브랜치`).
+- 단계의 `verify: { command, see }`는 "제대로 됐는지 확인하려면" 상자로 보임.
+- AI 질문 (FR-018): 아이디·저장소가 있으면 브라우저가 브랜치/최근 커밋/열린 PR 요약을 만들어 `/api/ask`에 `repo`(최대 1,500자)로 함께 보냄. 체크박스로 끌 수 있음. Supabase에는 저장하지 않음.
+- 제한: 로그인 없는 GitHub API는 IP당 시간당 60회. 넘으면 "잠시 뒤 다시" 안내 (기능은 계속 동작).
+- 비공개 저장소는 확인 불가 → "비공개면 GitHub 페이지에서 직접 확인" 안내.
+
 ## 6. 화면 흐름
 Home(검색창 + 상황 버튼 + 터미널 미리보기, `src/data/home.json`) → 큰 그림 / 헷갈리는 쌍 / 상황 카드 → Guide(단계 1/N, 복사, "했어요", 이전, 에러 펼치기, AI에게 묻기) → 완료 화면
 상단 메뉴: 홈 / 용어 사전
@@ -114,4 +128,5 @@ Home(검색창 + 상황 버튼 + 터미널 미리보기, `src/data/home.json`) �
 - [ ] 휴대폰 화면에서 깨지지 않음
 - [ ] AI 질문이 ask_logs에 저장되고, 31번째 질문은 막힘
 - [ ] Vercel 주소로 접속 가능
+- [ ] GitHub 아이디 없이도, 넣고도 첫 push 안내가 끝까지 동작
 - [ ] 친구 1명 이상 테스트

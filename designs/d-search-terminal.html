@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>시안 D · 검색 + 터미널</title>
+<link rel="stylesheet" href="base.css">
+<style>
+  /* 로고 글자 = 목차 글자 = x 32px. 본문 두 열은 같은 높이(40px)에서 시작 */
+  .wrap { display:grid; grid-template-columns:var(--side) 1fr; min-height:calc(100vh - var(--top)); }
+  aside { border-right:1px solid var(--line); padding:24px 24px; }
+  aside .input { margin:0 0 8px; }
+  .home { padding:40px 48px; max-width:880px; }
+  h1 { font-size:36px; line-height:44px; letter-spacing:-.03em; margin:8px 0 8px; }
+  .lead { color:var(--muted); margin-bottom:24px; }
+  .chips { margin:12px 0 40px; }
+  .rows { border-top:1px solid var(--ink); }
+  .row { display:grid; grid-template-columns:168px 1fr; column-gap:24px; padding:16px 0; border-bottom:1px solid var(--line); align-items:start; }
+  .row:hover .t { color:var(--navy2); text-decoration:underline; text-underline-offset:3px; }
+  .t { font-weight:700; }
+  .s { font-size:14px; color:var(--muted); }
+  .guide { display:grid; grid-template-columns:1fr 1fr; min-height:100%; }
+  .left { padding:40px 48px; display:flex; flex-direction:column; gap:16px; }
+  .crumb { font-size:13px; color:var(--muted); }
+  h2 { font-size:28px; line-height:36px; letter-spacing:-.02em; }
+  .left .btns { margin-top:auto; padding-top:24px; }
+  .term { padding:40px 32px; display:flex; flex-direction:column; }
+  .errs { margin-top:auto; border-top:1px solid #26345c; padding-top:12px; font-size:13px; color:#9aa6c3; }
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="#">Git 네비게이터</a><nav><a>큰 그림</a><a>비교 퀴즈</a><a>용어</a><a>AI에게 묻기</a></nav></header>
+<div id="app"></div>
+<script type="module">
+import { start, esc, link, words, levelName, termLines, stepNotes, errorList, navBtns, installSearch } from './shared.js';
+installSearch();
+start(({ scenarios, sc, i }) => {
+  const side = `<input class="input" data-search placeholder="검색: push, 되돌리기" aria-label="상황 검색">` +
+    ['solo', 'team'].map(lv => `<div class="list-h">${levelName(lv)}</div>` + scenarios.filter(s => s.level === lv)
+      .map(s => `<a data-w="${esc(words(s))}" class="${s === sc ? 'on' : ''}" href="${link(s)}">${esc(s.title)}</a>`).join('')).join('');
+  let main;
+  if (!sc) {
+    main = `<section class="home"><div class="meta">길찾기</div><h1>무엇을 하고 싶나요?</h1>
+      <p class="lead">하고 싶은 일이나 명령어를 쳐 보세요. 맞는 길을 찾아 줄게요.</p>
+      <input class="input big" data-search placeholder="예: GitHub에 올리고 싶어, git pull, 실수" aria-label="하고 싶은 일 검색" autofocus>
+      <div class="chips">자주 찾는 말<button data-q="올리기">올리기</button><button data-q="되돌리기">되돌리기</button><button data-q="브랜치">브랜치</button><button data-q="충돌">충돌</button></div>
+      <div class="rows">${scenarios.map((s, n) => `<a class="row" data-r data-w="${esc(words(s))}" href="${link(s)}">
+        <span class="meta">${String(n + 1).padStart(2, '0')} · ${s.level === 'solo' ? 'SOLO' : 'TEAM'} · ${s.steps.length} STEPS</span>
+        <span><div class="t">${esc(s.title)}</div><div class="s">${esc(s.summary)}</div></span></a>`).join('')}
+        <div class="empty hide">맞는 길을 못 찾았어요. 위의 "AI에게 묻기"로 물어보세요.</div></div></section>`;
+  } else {
+    const st = sc.steps[i];
+    main = `<section class="guide"><div class="left">
+      <div class="crumb"><a href="#">길찾기</a> / ${esc(sc.title)}</div>
+      <div class="bar"><i style="width:${((i + 1) / sc.steps.length) * 100}%"></i></div>
+      <div class="meta">STEP ${i + 1} / ${sc.steps.length}</div>
+      <h2>${esc(st.title)}</h2><p>${esc(st.explain)}</p>${stepNotes(st)}${navBtns(sc, i)}</div>
+      <div class="term"><div class="term-h"><span>terminal</span><span>${esc(sc.id)}</span></div>${termLines(sc, i)}
+        ${st.command ? `<div><button class="copy" data-copy="${esc(st.command)}">복사</button></div>` : ''}
+        ${st.errors ? `<div class="errs">자주 나는 에러${errorList(st)}</div>` : ''}</div></section>`;
+  }
+  return `<div class="wrap"><aside class="side">${side}</aside><main>${main}</main></div>`;
+});
+</script>
+</body>
+</html>

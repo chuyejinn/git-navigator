@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>시안 E · 한 줄 세로형</title>
+<link rel="stylesheet" href="base.css">
+<style>
+  /* 머리줄, 제목, 검색창, 목록, 명령창이 모두 같은 왼쪽 선(가운데 720px 칸)에 붙어요 */
+  .col { max-width:720px; margin:0 auto; padding:0 var(--pad); }
+  .top { padding:0; border:0; }
+  .head { border-bottom:1px solid var(--line); }
+  .page { padding:56px 0 96px; display:flex; flex-direction:column; gap:16px; }
+  h1 { font-size:40px; line-height:48px; letter-spacing:-.03em; }
+  .lead { color:var(--muted); margin-bottom:16px; }
+  .chips { margin-bottom:32px; }
+  .row { display:grid; grid-template-columns:1fr 96px; column-gap:24px; padding:16px 0; border-top:1px solid var(--line); align-items:center; }
+  .row:last-of-type { border-bottom:1px solid var(--line); }
+  .row:hover .t { color:var(--navy2); text-decoration:underline; text-underline-offset:3px; }
+  .row .meta { text-align:right; }
+  .t { font-weight:700; }
+  .s { font-size:14px; color:var(--muted); }
+  .grp { margin-top:24px; }
+  .crumb { display:flex; justify-content:space-between; font-size:13px; color:var(--muted); }
+  h2 { font-size:30px; line-height:40px; letter-spacing:-.02em; }
+  .term { padding:24px; border-radius:var(--r); }
+  .term .copy { margin-top:12px; }
+  details { border-top:1px solid var(--line); padding-top:16px; font-size:14px; }
+  summary { cursor:pointer; color:var(--navy2); font-weight:600; }
+  details .er b { color:var(--ink); }
+  details .er span { color:var(--muted); }
+  .page .btns { justify-content:space-between; padding-top:16px; }
+</style>
+</head>
+<body>
+<div class="head"><header class="top col"><a class="logo" href="#">Git 네비게이터</a><nav><a>큰 그림</a><a>용어</a><a>AI에게 묻기</a></nav></header></div>
+<div class="col" id="app"></div>
+<script type="module">
+import { start, esc, link, words, levelName, termLines, stepNotes, errorList, navBtns, installSearch } from './shared.js';
+installSearch();
+start(({ scenarios, sc, i }) => {
+  if (!sc) return `<section class="page"><h1>무엇을 하고 싶나요?</h1>
+    <p class="lead">하고 싶은 일이나 명령어를 쳐 보세요.</p>
+    <input class="input big" data-search placeholder="예: GitHub에 올리고 싶어, git pull, 실수" aria-label="하고 싶은 일 검색" autofocus>
+    <div class="chips">자주 찾는 말<button data-q="올리기">올리기</button><button data-q="되돌리기">되돌리기</button><button data-q="브랜치">브랜치</button><button data-q="충돌">충돌</button></div>
+    ${['solo', 'team'].map(lv => `<div class="grp"><div class="meta">${levelName(lv)}</div>${scenarios.filter(s => s.level === lv).map(s =>
+      `<a class="row" data-r data-w="${esc(words(s))}" href="${link(s)}"><span><div class="t">${esc(s.title)}</div><div class="s">${esc(s.summary)}</div></span>
+       <span class="meta">${s.steps.length} STEPS</span></a>`).join('')}</div>`).join('')}
+    <div class="empty hide">맞는 길을 못 찾았어요. "AI에게 묻기"로 물어보세요.</div></section>`;
+  const st = sc.steps[i];
+  return `<section class="page"><div class="crumb"><a href="#">← 목록</a><span>${esc(sc.title)}</span></div>
+    <div class="bar"><i style="width:${((i + 1) / sc.steps.length) * 100}%"></i></div>
+    <div class="meta">STEP ${i + 1} / ${sc.steps.length}</div><h2>${esc(st.title)}</h2><p>${esc(st.explain)}</p>
+    <div class="term"><div class="term-h"><span>terminal</span><span>${esc(sc.id)}</span></div>${termLines(sc, i)}
+      ${st.command ? `<button class="copy" data-copy="${esc(st.command)}">복사</button>` : ''}</div>
+    ${stepNotes(st)}${st.errors ? `<details><summary>자주 나는 에러</summary>${errorList(st)}</details>` : ''}${navBtns(sc, i)}</section>`;
+});
+</script>
+</body>
+</html>
