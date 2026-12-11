@@ -4,7 +4,7 @@ Git 초보자가 상황을 고르면 명령어를 단계별로 안내하고, 막
 자세한 내용: PRD.md (왜·무엇), SPEC.md (어떻게).
 
 ## 명령어
-- 개발: `npm run dev` (Vercel 함수까지: `vercel dev`)
+- 개발: `npm run dev` (`.env`에 키가 있으면 AI 질문 `/api/ask`도 동작)
 - 테스트: `npm test`
 - 빌드: `npm run build`
 

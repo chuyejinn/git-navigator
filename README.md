@@ -9,7 +9,8 @@ Git을 처음 쓰는 사람을 위한 길찾기 웹사이트. 하고 싶은 일�
 ## 로컬에서 실행
 ```bash
 npm install
-npm run dev      # 화면만 (AI 질문 제외)
+cp .env.example .env   # 그다음 .env 파일에 OPENAI_API_KEY 직접 입력
+npm run dev            # AI 질문까지 동작
 npm test
 ```
 
