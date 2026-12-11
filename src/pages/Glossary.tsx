@@ -2,9 +2,9 @@ import { useState } from 'react';
 import { glossary } from '../lib/data';
 
 const levels = [
-  { id: 'must', label: '🟢 필수' },
-  { id: 'work', label: '🟡 실무' },
-  { id: 'later', label: '🔵 나중에' },
+  { id: 'must', label: '필수' },
+  { id: 'work', label: '실무에서 쓰는 말' },
+  { id: 'later', label: '익숙해진 뒤에' },
 ] as const;
 
 export default function Glossary() {
@@ -13,7 +13,7 @@ export default function Glossary() {
   const list = glossary.filter((t) => !k || (t.term + t.en + t.explain).toLowerCase().includes(k));
   return (
     <>
-      <h1>📖 용어 사전</h1>
+      <h1>용어 사전</h1>
       <input className="search" placeholder="용어 찾기 (예: push, 브랜치)" value={q} onChange={(e) => setQ(e.target.value)} />
       {levels.map((l) => {
         const items = list.filter((t) => t.level === l.id);
@@ -21,17 +21,17 @@ export default function Glossary() {
         return (
           <section key={l.id}>
             <h2>{l.label}</h2>
-            <div className="grid">
+            <dl className="terms">
               {items.map((t) => (
-                <div key={t.term} className="card term">
-                  <h3>
+                <div key={t.term}>
+                  <dt>
                     {t.term} <small>{t.en}</small>
-                  </h3>
-                  <p>{t.explain}</p>
-                  <p className="analogy">📝 {t.analogy}</p>
+                  </dt>
+                  <dd>{t.explain}</dd>
+                  <dd className="analogy"><b>조별과제로 치면</b> {t.analogy}</dd>
                 </div>
               ))}
-            </div>
+            </dl>
           </section>
         );
       })}

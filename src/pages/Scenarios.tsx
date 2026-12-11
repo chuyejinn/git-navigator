@@ -8,28 +8,29 @@ export default function Scenarios({ saved }: { saved: Saved }) {
   ] as const;
   return (
     <>
-      <h1>🧭 무엇을 하고 싶나요?</h1>
+      <h1>무엇을 하고 싶나요?</h1>
       {groups.map((g) => (
         <section key={g.level}>
           <h2>{g.title}</h2>
-          <div className="grid">
+          <ul className="list">
             {scenarios
               .filter((s) => s.level === g.level)
               .map((s) => {
                 const done = saved.done.includes(s.id);
                 const at = saved.steps[s.id];
                 return (
-                  <a key={s.id} className="card scenario" href={'#/guide/' + s.id}>
-                    <span className="emoji">{s.emoji}</span>
-                    <h3>{s.title}</h3>
-                    <p>{s.summary}</p>
-                    <small>
-                      {done ? '✅ 완료' : at ? `▶ ${at + 1}단계부터 이어서` : `${s.steps.length}단계`}
-                    </small>
-                  </a>
+                  <li key={s.id}>
+                    <a href={'#/guide/' + s.id}>
+                      <strong>{s.title}</strong>
+                      <span>{s.summary}</span>
+                      <small className={done ? 'is-done' : ''}>
+                        {done ? '완료' : at ? `${at + 1}단계부터 이어서` : `${s.steps.length}단계`}
+                      </small>
+                    </a>
+                  </li>
                 );
               })}
-          </div>
+          </ul>
         </section>
       ))}
     </>

@@ -18,7 +18,6 @@ export type Step = {
 export type Scenario = {
   id: string;
   title: string;
-  emoji: string;
   level: 'solo' | 'team';
   summary: string;
   steps: Step[];

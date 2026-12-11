@@ -3,13 +3,13 @@ import { guides } from '../lib/data';
 export default function Tips() {
   return (
     <>
-      <h1>💡 실무 규칙</h1>
+      <h1>실무 규칙</h1>
       <p className="lead">10년 동안 개발하면서 매일 지키는 것들만 모았어요.</p>
 
       <h2>언제 커밋하고, 언제 푸시하나</h2>
-      <div className="grid">
+      <div className="cols">
         {guides.commitWhen.map((r) => (
-          <div key={r.title} className="card">
+          <div key={r.title} className="col">
             <h3>{r.title}</h3>
             <ul>
               {r.items.map((x) => (
@@ -44,18 +44,18 @@ export default function Tips() {
           ))}
         </tbody>
       </table>
-      <p className="warn">❌ 이런 메시지는 나중에 아무도 못 알아봐요: {guides.badMessages.map((b) => `"${b}"`).join(', ')}</p>
+      <p className="warn">이런 메시지는 나중에 아무도 못 알아봐요: {guides.badMessages.map((b) => `"${b}"`).join(', ')}</p>
 
-      <h2>⚠️ 실무에서 절대 하지 말 것</h2>
-      <div className="grid">
+      <h2>실무에서 절대 하지 말 것</h2>
+      <dl className="donts">
         {guides.donts.map((d) => (
-          <div key={d.title} className="card danger">
-            <h3>{d.title}</h3>
-            <p>{d.why}</p>
+          <div key={d.title}>
+            <dt>{d.title}</dt>
+            <dd>{d.why}</dd>
           </div>
         ))}
-      </div>
-      <p className="summary">한 줄 정리: 작게 자주 커밋, 다 되면 브랜치로 푸시, main은 PR로만.</p>
+      </dl>
+      <p className="summary">작게 자주 커밋, 다 되면 브랜치로 푸시, main은 PR로만.</p>
     </>
   );
 }

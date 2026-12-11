@@ -13,7 +13,7 @@ export default function CopyButton({ text }: { text: string }) {
   };
   return (
     <button className="copy" onClick={copy} aria-label="명령어 복사">
-      {done ? '복사됨 ✓' : '복사'}
+      {done ? '복사됨' : '복사'}
     </button>
   );
 }

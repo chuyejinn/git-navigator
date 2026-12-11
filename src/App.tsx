@@ -13,7 +13,7 @@ import { useRoute } from './lib/route';
 const nav = [
   ['', '홈'],
   ['map', '큰 그림'],
-  ['compare', '비교'],
+  ['compare', '용어 비교'],
   ['scenarios', '길찾기'],
   ['tips', '실무 규칙'],
   ['glossary', '용어'],
@@ -54,7 +54,8 @@ export default function App() {
   return (
     <>
       <header>
-        <a className="logo" href="#/">🧭 Git 네비게이터</a>
+        <div className="bar">
+        <a className="logo" href="#/">Git 네비게이터</a>
         <nav>
           {nav.map(([href, label]) => (
             <a key={href} href={'#/' + href} className={current === href ? 'on' : ''}>
@@ -62,9 +63,10 @@ export default function App() {
             </a>
           ))}
         </nav>
+        </div>
       </header>
       <main>{body}</main>
-      <footer>Git을 조별과제처럼 · 막히면 🆘 도움말</footer>
+      <footer>막히면 <a href="#/help">도움말</a>에서 AI 선배에게 질문하세요.</footer>
     </>
   );
 }

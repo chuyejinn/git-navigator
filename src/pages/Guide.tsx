@@ -30,20 +30,21 @@ export default function Guide({ id, saved, onStep, onDone }: Props) {
   if (finished)
     return (
       <div className="done">
-        <div className="big">🎉</div>
-        <h1>"{sc.title}" 완료!</h1>
-        <p>잘했어요. 다음에 해 볼 것:</p>
-        <div className="grid">
+        <h1>{sc.title} 완료</h1>
+        <p className="lead">잘했어요. 다음에 해 볼 만한 길찾기예요.</p>
+        <ul className="list">
           {scenarios
             .filter((s) => s.id !== sc.id && !saved.done.includes(s.id))
             .slice(0, 3)
             .map((s) => (
-              <a key={s.id} className="card scenario" href={'#/guide/' + s.id}>
-                <span className="emoji">{s.emoji}</span>
-                <h3>{s.title}</h3>
-              </a>
+              <li key={s.id}>
+                <a href={'#/guide/' + s.id}>
+                  <strong>{s.title}</strong>
+                  <span>{s.summary}</span>
+                </a>
+              </li>
             ))}
-        </div>
+        </ul>
         <a className="btn" href="#/scenarios">
           목록으로
         </a>
@@ -53,11 +54,9 @@ export default function Guide({ id, saved, onStep, onDone }: Props) {
   return (
     <>
       <a className="back" href="#/scenarios">
-        ← 목록
+        길찾기 목록
       </a>
-      <h1>
-        {sc.emoji} {sc.title}
-      </h1>
+      <h1>{sc.title}</h1>
       <div className="progress" aria-label={`${i + 1} / ${sc.steps.length} 단계`}>
         <div style={{ width: `${((i + 1) / sc.steps.length) * 100}%` }} />
       </div>
@@ -67,16 +66,17 @@ export default function Guide({ id, saved, onStep, onDone }: Props) {
 
       {step.place && <PlaceMap active={step.place} compact />}
 
-      <article key={i} className={'card step' + (step.danger ? ' danger' : '')}>
+      <article key={i} className={'step' + (step.danger ? ' danger' : '')}>
         <h2>
-          {step.danger && '⚠️ '}
+          <span className="step-no">{i + 1}</span>
           {step.title}
+          {step.danger && <span className="pill warn-pill">주의</span>}
         </h2>
-        {step.web && <p className="tag">🌐 GitHub 웹사이트에서 해요</p>}
+        {step.web && <p className="tag">GitHub 웹사이트에서 해요</p>}
         {step.command && <Command text={step.command} />}
         <p>{step.explain}</p>
-        {step.analogy && <p className="analogy">📝 조별과제로 치면: {step.analogy}</p>}
-        {step.danger && step.dangerNote && <p className="warn">⚠️ {step.dangerNote}</p>}
+        {step.analogy && <p className="analogy"><b>조별과제로 치면</b> {step.analogy}</p>}
+        {step.danger && step.dangerNote && <p className="warn">{step.dangerNote}</p>}
         {step.expect && (
           <div className="expect">
             <small>성공하면 이렇게 보여요</small>
@@ -85,7 +85,7 @@ export default function Guide({ id, saved, onStep, onDone }: Props) {
         )}
         {step.errors?.length ? (
           <details>
-            <summary>😵 이런 에러가 나요</summary>
+            <summary>이런 에러가 나요</summary>
             <ul>
               {step.errors.map((e) => (
                 <li key={e.message}>
@@ -101,7 +101,7 @@ export default function Guide({ id, saved, onStep, onDone }: Props) {
 
       <div className="nav-buttons">
         <button className="secondary" disabled={i === 0} onClick={() => move(i - 1)}>
-          ← 이전
+          이전
         </button>
         {last ? (
           <button
@@ -111,10 +111,10 @@ export default function Guide({ id, saved, onStep, onDone }: Props) {
               window.scrollTo(0, 0);
             }}
           >
-            다 했어요! 🎉
+            완료
           </button>
         ) : (
-          <button onClick={() => move(i + 1)}>했어요 → 다음</button>
+          <button onClick={() => move(i + 1)}>했어요, 다음 단계</button>
         )}
       </div>
     </>

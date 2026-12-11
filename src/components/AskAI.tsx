@@ -29,13 +29,13 @@ export default function AskAI({ scenarioId, stepIndex, placeholder, startOpen }:
   if (!open)
     return (
       <button className="ask-open" onClick={() => setOpen(true)}>
-        🤖 그래도 모르겠어요 → AI 선배에게 묻기
+        AI 선배에게 질문하기
       </button>
     );
 
   return (
     <form className="ask" onSubmit={submit}>
-      <label htmlFor="ask-q">🤖 AI 선배에게 묻기</label>
+      <label htmlFor="ask-q">AI 선배에게 질문하기</label>
       <textarea
         id="ask-q"
         value={q}
@@ -47,7 +47,7 @@ export default function AskAI({ scenarioId, stepIndex, placeholder, startOpen }:
       <div className="ask-row">
         <small>비밀번호나 토큰은 넣지 마세요.</small>
         <button type="submit" disabled={loading || !q.trim()}>
-          {loading ? '생각 중…' : '물어보기'}
+          {loading ? '답을 쓰는 중' : '질문하기'}
         </button>
       </div>
       {error && <p className="error">{error}</p>}

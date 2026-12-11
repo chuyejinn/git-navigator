@@ -5,7 +5,7 @@ describe('AI 질문 프롬프트', () => {
   it('시스템 프롬프트에 조별과제 비유표가 들어감', () => {
     expect(SYSTEM_PROMPT).toContain('조별과제');
     expect(SYSTEM_PROMPT).toContain('push: 조 공유 드라이브에 올리기');
-    expect(SYSTEM_PROMPT).toContain('⚠️');
+    expect(SYSTEM_PROMPT).toContain('주의:');
   });
   it('지금 보는 단계를 문맥으로 넣음', () => {
     const c = buildContext('first-push', 7);
