@@ -5,6 +5,7 @@ import OpenAI from 'openai';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { createHash } from 'node:crypto';
 import { SYSTEM_PROMPT, buildContext, startOfTodayKST, validate } from '../src/lib/prompt.js';
+import { buildReferences } from '../src/lib/retrieve.js';
 
 const DAILY_LIMIT = Number(process.env.DAILY_LIMIT ?? 30);
 
@@ -47,13 +48,16 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     }
   }
 
+  // 간단한 RAG: 질문과 비슷한 사이트 안내를 찾아 근거로 붙이기
+  const refs = buildReferences(input.question, input.scenarioId, input.stepIndex);
+
   let answer: string;
   try {
     const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
     const r = await openai.responses.create({
       model: process.env.OPENAI_MODEL || 'gpt-5.4-mini',
       instructions: SYSTEM_PROMPT,
-      input: `[지금 보고 있는 화면]\n${buildContext(input.scenarioId, input.stepIndex)}\n\n${input.repo ? `[내 GitHub 저장소 상황]\n${input.repo}\n\n` : ''}[질문]\n${input.question}`,
+      input: `[지금 보고 있는 화면]\n${buildContext(input.scenarioId, input.stepIndex)}\n\n${refs ? `[참고 자료: 질문과 비슷한 사이트 안내]\n${refs}\n\n` : ''}${input.repo ? `[내 GitHub 저장소 상황]\n${input.repo}\n\n` : ''}[질문]\n${input.question}`,
       max_output_tokens: 1200,
     });
     answer = r.output_text?.trim() || '답을 만들지 못했어요. 다시 물어봐 주세요.';

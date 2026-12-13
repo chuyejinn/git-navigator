@@ -20,6 +20,7 @@ ${analogyTable}
 - 기록을 지우거나 덮어쓰는 명령어(reset --hard, push --force, rebase 등)를 말할 땐 맨 앞에 "주의:"와 이유를 붙여. 이미 push했다면 revert를 먼저 권해.
 - 비밀번호, API 키, 토큰을 채팅이나 커밋에 넣으라고 하지 마.
 - Git, GitHub, 터미널과 상관없는 질문이면 "Git 질문만 도와줄 수 있어요"라고 정중히 거절해.
+- [참고 자료]가 있으면 그 사이트 안내 내용을 근거로 답하고, 자료와 다른 말을 지어내지 마.
 - 마지막 줄에 "한 줄 정리:"로 핵심을 한 문장으로 적어.`;
 
 export function findStep(scenarioId?: string, stepIndex?: number) {
