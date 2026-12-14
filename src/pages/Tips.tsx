@@ -44,30 +44,51 @@ export default function Tips() {
       </div>
 
       <h2>커밋 메시지 쓰는 법</h2>
-      <p>
-        형식: <code>종류: 무엇을 했는지</code>
-      </p>
-      <table>
-        <thead>
-          <tr>
-            <th>종류</th>
-            <th>뜻</th>
-            <th>예시</th>
-          </tr>
-        </thead>
-        <tbody>
-          {guides.messageTypes.map((m) => (
-            <tr key={m.type}>
-              <td>
-                <code>{m.type}</code>
-              </td>
-              <td>{m.meaning}</td>
-              <td>{m.example}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-      <p className="warn">이런 메시지는 나중에 아무도 못 알아봐요: {guides.badMessages.map((b) => `"${b}"`).join(', ')}</p>
+      <div className="msg-anatomy" aria-label="형식: 종류: 무엇을 했는지">
+        <code>
+          <span className="cmd wrap">git commit -m "</span>
+          <span className="part type">
+            feat<small>종류</small>
+          </span>
+          <span className="cmd">: </span>
+          <span className="part what">
+            회원가입 버튼 추가<small>무엇을 했는지</small>
+          </span>
+          <span className="cmd wrap">"</span>
+        </code>
+      </div>
+
+      <ul className="msg-types">
+        {guides.messageTypes.map((m) => (
+          <li key={m.type}>
+            <code className="type-chip">{m.type}</code>
+            <span className="meaning">{m.meaning}</span>
+            <code className="example">
+              <b>{m.type}</b>
+              {m.example.slice(m.type.length)}
+            </code>
+          </li>
+        ))}
+      </ul>
+
+      <div className="msg-vs">
+        <div className="msg-bad">
+          <p>이렇게 쓰면 나중에 아무도 못 알아봐요</p>
+          <div>
+            {guides.badMessages.map((b) => (
+              <s key={b}>{b}</s>
+            ))}
+          </div>
+        </div>
+        <div className="msg-good">
+          <p>이렇게 쓰면 무엇을 했는지 바로 보여요</p>
+          <div>
+            {guides.messageTypes.slice(0, 2).map((m) => (
+              <code key={m.type}>{m.example}</code>
+            ))}
+          </div>
+        </div>
+      </div>
 
       <h2>실무에서 절대 하지 말 것</h2>
       <dl className="donts">

@@ -234,6 +234,37 @@ details li { margin: 10px 0; }
 .badge { margin-left: 8px; font-size: 0.8rem; color: var(--accent); font-weight: 600; }
 
 /* 실무 규칙 */
+/* 커밋 메시지 */
+.msg-anatomy { background: var(--code-bg); border-radius: 12px; padding: 22px 24px 16px; overflow-x: auto; }
+.msg-anatomy code { background: none; padding: 0; color: #f5f5f4; font-size: 1.05rem; white-space: nowrap; display: inline-flex; align-items: flex-start; }
+.msg-anatomy .cmd { color: #8d939d; white-space: pre; }
+.msg-anatomy .part { display: inline-flex; flex-direction: column; align-items: center; padding-bottom: 2px; }
+.msg-anatomy .part small { font-family: var(--sans); font-size: 0.75rem; font-weight: 600; margin-top: 8px; padding-top: 4px; width: 100%; text-align: center; border-top: 2px solid; }
+.msg-anatomy .type { color: #5eead4; }
+.msg-anatomy .what { color: #fde68a; }
+.msg-types { list-style: none; padding: 0; margin: 16px 0; border: 1px solid var(--line); border-radius: 12px; }
+.msg-types li { display: grid; grid-template-columns: 96px 1fr 1.4fr; align-items: center; gap: 12px; padding: 12px 16px; border-top: 1px solid var(--line); }
+.msg-types li:first-child { border-top: 0; }
+.type-chip { justify-self: start; background: var(--accent-wash); color: var(--accent); font-weight: 600; }
+.msg-types .meaning { color: var(--ink-2); }
+.msg-types .example { background: none; padding: 0; color: var(--ink-2); font-size: 0.88rem; }
+.msg-types .example b { color: var(--accent); font-weight: 600; }
+.msg-vs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.msg-vs > div { border-radius: 12px; padding: 14px 16px; }
+.msg-vs p { margin: 0 0 10px; font-size: 0.9rem; font-weight: 600; }
+.msg-vs div div { display: flex; flex-wrap: wrap; gap: 6px; }
+.msg-bad { background: var(--danger-wash); border: 1px solid var(--danger-line); }
+.msg-bad p { color: var(--danger); }
+.msg-bad s { font-family: var(--mono); font-size: 0.85rem; color: var(--mute); background: var(--paper); padding: 2px 8px; border-radius: 6px; }
+.msg-good { background: var(--accent-wash); border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent); }
+.msg-good p { color: var(--accent); }
+.msg-good code { background: var(--paper); font-size: 0.85rem; }
+@media (max-width: 680px) {
+  .msg-types li { grid-template-columns: 80px 1fr; }
+  .msg-types .example { grid-column: 1 / -1; }
+  .msg-vs { grid-template-columns: 1fr; }
+  .msg-anatomy .wrap { display: none; } /* 휴대폰은 메시지 부분만 */
+}
 .tabs { display: flex; gap: 4px; padding: 4px; background: var(--wash); border-radius: 12px; width: fit-content; max-width: 100%; overflow-x: auto; }
 .tabs button { height: 38px; padding: 0 16px; background: none; color: var(--mute); font-weight: 600; font-size: 0.95rem; border-radius: 9px; white-space: nowrap; }
 .tabs button:hover { background: none; color: var(--ink); }
