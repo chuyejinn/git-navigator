@@ -1,7 +1,7 @@
 {
   "name": "git-navigator-kr",
   "displayName": "Git 네비게이터",
-  "description": "Git 초보를 위한 길찾기. 지금 폴더의 Git 상태를 읽어 할 일을 추천하고, 따라 칠 명령어를 쉬운 말로 한 단계씩 안내해요.",
+  "description": "Git 초보를 위한 길찾기. 지금 폴더의 Git 상태를 읽어 할 일을 추천하고, 따라 칠 명령어와 쉬운 말로 한 단계씩 안내해요.",
   "version": "1.0.0",
   "publisher": "chuyejinn",
   "license": "MIT",
@@ -84,12 +84,14 @@
         "gitNavigator.siteUrl": {
           "type": "string",
           "default": "https://git-navigator-hazel.vercel.app",
-          "description": "AI 질문에 쓸 Git 네비게이터 사이트 주소"
+          "scope": "application",
+          "description": "AI 질문을 처리하는 공식 Git 네비게이터 서버 주소입니다. 보안을 위해 공식 서버와 로컬 개발 주소만 허용합니다."
         },
         "gitNavigator.sendRepoState": {
           "type": "boolean",
-          "default": true,
-          "description": "AI에게 물을 때 내 폴더의 Git 상태 요약(브랜치, 고친 파일 수 등)을 함께 보내기. 파일 내용은 보내지 않아요."
+          "default": false,
+          "scope": "application",
+          "description": "AI 질문 시 현재 Git 저장소의 상태 요약을 함께 전송합니다. 브랜치명, 저장소 정보, 변경 파일 수 등이 포함될 수 있으며 파일 내용은 전송하지 않습니다. 기본적으로 비활성화되어 있습니다."
         }
       }
     }
@@ -103,8 +105,8 @@
     "@types/node": "^22.0.0",
     "@types/vscode": "^1.90.0",
     "@vscode/vsce": "^3.0.0",
-    "esbuild": "^0.25.0",
+    "esbuild": "^0.28.2",
     "typescript": "^5.8.0",
-    "vitest": "^3.0.0"
+    "vitest": "^5.1.2"
   }
 }
