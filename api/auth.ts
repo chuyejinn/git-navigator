@@ -72,10 +72,17 @@ export default async function handler(req: VercelRequest, res: VercelResponse, f
   const [want, backRaw] = (cookieOf(req.headers.cookie, STATE_COOKIE) ?? '').split(' ');
   const back = safeBack(backRaw);
   const clear = cookie(STATE_COOKIE, '', 0, secure);
-  const fail = () => go(res, `/?login=fail${back}`, [clear]);
-  if (typeof q.code !== 'string' || typeof q.state !== 'string' || !want || q.state !== want) return fail();
+  // why: 어디서 실패했는지 짧은 이름만 (비밀 값 없음). 로그와 주소창에서 원인을 찾을 수 있게
+  const fail = (why: string) => {
+    console.error('github login fail', why);
+    return go(res, `/?login=fail&why=${encodeURIComponent(why.replace(/[^\w]/g, '').slice(0, 40))}${back}`, [clear]);
+  };
+  if (typeof q.error === 'string') return fail(q.error); // 사용자가 GitHub에서 취소 등
+  if (typeof q.code !== 'string' || typeof q.state !== 'string') return fail('no_code');
+  if (!want || q.state !== want) return fail('state_mismatch');
 
   let token: string | undefined;
+  let why = 'token_exchange';
   try {
     const r = await f('https://github.com/login/oauth/access_token', {
       method: 'POST',
@@ -88,12 +95,15 @@ export default async function handler(req: VercelRequest, res: VercelResponse, f
       }),
       signal: AbortSignal.timeout(5_000),
     });
-    token = ((await r.json()) as { access_token?: string }).access_token;
+    const data = (await r.json()) as { access_token?: string; error?: string };
+    token = data.access_token;
+    if (!token) why = data.error || `token_http_${r.status}`;
   } catch (e) {
-    console.error('github token error', (e as Error).message);
+    why = (e as Error).name === 'TimeoutError' ? 'token_timeout' : 'token_network';
   }
-  const user = token ? await githubUser(token, f) : null; // 토큰은 여기서만 쓰고 버려요
-  if (!user) return fail();
+  if (!token) return fail(why);
+  const user = await githubUser(token, f); // 토큰은 여기서만 쓰고 버려요
+  if (!user) return fail('user_lookup');
 
   const session = makeSession(user, process.env.SESSION_SECRET!);
   return go(res, `/${back}`, [clear, cookie(SESSION_COOKIE, session, SESSION_DAYS * 86_400, secure)]);

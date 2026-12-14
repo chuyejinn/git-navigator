@@ -70,8 +70,15 @@ describe('/api/auth', () => {
   it('state가 다르면 로그인 실패로 돌려보냄', async () => {
     const f = vi.fn();
     const res = await call({ code: 'c', state: 'b' }, { cookie: 'gn_state=a%20%23%2F', f: f as unknown as typeof fetch });
-    expect(res.headers.location).toBe('/?login=fail#/');
+    expect(res.headers.location).toBe('/?login=fail&why=state_mismatch#/');
     expect(f).not.toHaveBeenCalled();
+  });
+
+  it('GitHub가 토큰을 안 주면 그 이유를 주소에 남김 (비밀 값 없이)', async () => {
+    const f = vi.fn(async () => new Response(JSON.stringify({ error: 'incorrect_client_credentials' })));
+    const res = await call({ code: 'c', state: 's1' }, { cookie: 'gn_state=s1%20%23%2F', f: f as unknown as typeof fetch });
+    expect(res.headers.location).toBe('/?login=fail&why=incorrect_client_credentials#/');
+    expect(res.headers.location).not.toContain('csecret');
   });
 
   it('GitHub가 돌려보내면 아이디를 확인하고 세션 쿠키를 만듦 (토큰은 쿠키에 없음)', async () => {
