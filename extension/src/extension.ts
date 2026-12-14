@@ -188,13 +188,15 @@ class Panel implements vscode.WebviewViewProvider {
         deviceId = randomUUID();
         await this.ctx.globalState.update('deviceId', deviceId);
       }
+      // 로그인했으면 계정으로 세요 (로그인 창은 띄우지 않음)
+      const session = this.user ? await vscode.authentication.getSession('github', SCOPES, { silent: true }).then(undefined, () => undefined) : undefined;
       const answer = await askSite(String(cfg.get('siteUrl') ?? ''), {
         deviceId,
         question: String(m.question ?? ''),
         scenarioId: typeof m.scenarioId === 'string' ? m.scenarioId : undefined,
         stepIndex: typeof m.stepIndex === 'number' ? m.stepIndex : undefined,
         repo: withState ? `[VS Code 확장이 읽은 내 폴더 Git 상태]\n${summarize(this.state())}` : undefined,
-      });
+      }, fetch, session?.accessToken);
       this.view?.webview.postMessage({ type: 'answer', answer });
     } catch (e) {
       this.view?.webview.postMessage({ type: 'answer', error: e instanceof Error ? e.message : T.msg.askFail });

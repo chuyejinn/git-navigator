@@ -93,6 +93,14 @@ group('AI 질문', () => {
     await expect(askSite('https://x.app', { question: 'q' }, f as unknown as typeof fetch)).resolves.toBe('좋아요');
     expect(f).toHaveBeenCalledWith('https://x.app/api/ask', expect.objectContaining({ method: 'POST' }));
   });
+  it('로그인했을 때만 GitHub 토큰을 Authorization으로 보냄', async () => {
+    const f = vi.fn(async (_u: string, _i: RequestInit) => new Response(JSON.stringify({ answer: '네' }), { status: 200 }));
+    await askSite('https://x.app', { question: 'q' }, f as unknown as typeof fetch, 'gho_abc');
+    expect((f.mock.calls[0][1].headers as Record<string, string>).Authorization).toBe('Bearer gho_abc');
+    await askSite('https://x.app', { question: 'q' }, f as unknown as typeof fetch);
+    expect(f.mock.calls[1][1].headers).not.toHaveProperty('Authorization');
+    expect(String(f.mock.calls[1][1].body)).not.toContain('gho_');
+  });
   it('서버 에러 문구를 보여 줌', async () => {
     const f = async () => new Response(JSON.stringify({ error: '오늘 질문 30번을 다 썼어요.' }), { status: 429 });
     await expect(askSite('https://x.app', { question: 'q' }, f as unknown as typeof fetch)).rejects.toThrow('30번');

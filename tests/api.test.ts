@@ -18,13 +18,14 @@ vi.mock('@supabase/supabase-js', () => ({
 }));
 
 const { default: handler } = await import('../api/ask');
+const { makeSession } = await import('../api/_session');
 
-function call(body: unknown, method = 'POST') {
+function call(body: unknown, method = 'POST', headers: Record<string, string> = {}, f?: typeof fetch) {
   const res: any = { code: 0, body: null };
   res.status = (c: number) => ((res.code = c), res);
   res.json = (b: unknown) => ((res.body = b), res);
-  const req: any = { method, body, headers: { 'x-forwarded-for': '1.2.3.4' }, socket: {} };
-  return handler(req, res).then(() => res);
+  const req: any = { method, body, headers: { 'x-forwarded-for': '1.2.3.4', ...headers }, socket: {} };
+  return handler(req, res, f).then(() => res);
 }
 
 describe('/api/ask', () => {
@@ -90,5 +91,42 @@ describe('/api/ask 하루 제한', () => {
   it('기기 번호가 없으면 예전처럼 IP당 30번', async () => {
     counts.ip_hash = 30;
     expect((await call({ question: 'q' })).code).toBe(429);
+  });
+
+  it('웹에서 GitHub 로그인(쿠키)하면 계정당 60번, 와이파이 제한은 안 받음', async () => {
+    process.env.SESSION_SECRET = 'secret-for-test';
+    const cookie = `gn_session=${makeSession({ id: 42, login: 'yejin' }, 'secret-for-test')}`;
+    counts.ip_hash = 999;
+    counts.device_hash = 30;
+    counts.user_hash = 59;
+    const ok = await call({ question: 'q', deviceId: id }, 'POST', { cookie });
+    expect(ok.code).toBe(200);
+    expect(inserts[0].user_hash).toMatch(/^[0-9a-f]{32}$/);
+    counts.user_hash = 60;
+    const res = await call({ question: 'q', deviceId: id }, 'POST', { cookie });
+    expect(res.code).toBe(429);
+    expect(res.body.error).toContain('60번');
+  });
+  it('고친 쿠키는 로그인으로 치지 않음', async () => {
+    process.env.SESSION_SECRET = 'secret-for-test';
+    const cookie = `gn_session=${makeSession({ id: 42, login: 'yejin' }, 'other-secret')}`;
+    counts.device_hash = 30;
+    const res = await call({ question: 'q', deviceId: id }, 'POST', { cookie });
+    expect(res.code).toBe(429);
+    expect(res.body.error).toContain('로그인하면 하루 60번');
+  });
+  it('확장 로그인(토큰)은 GitHub에 확인하고, 토큰은 저장하지 않음', async () => {
+    const f = vi.fn(async () => new Response(JSON.stringify({ id: 7, login: 'yejin' }), { status: 200 }));
+    counts.device_hash = 30;
+    const res = await call({ question: 'q', deviceId: id }, 'POST', { authorization: 'Bearer gho_1234567890abcdefghij' }, f as unknown as typeof fetch);
+    expect(res.code).toBe(200);
+    expect(f).toHaveBeenCalledWith('https://api.github.com/user', expect.anything());
+    expect(JSON.stringify(inserts[0])).not.toContain('gho_');
+  });
+  it('GitHub가 모르는 토큰이면 로그인 안 한 것처럼 기기로 셈', async () => {
+    const f = vi.fn(async () => new Response('{}', { status: 401 }));
+    counts.device_hash = 30;
+    const res = await call({ question: 'q', deviceId: id }, 'POST', { authorization: 'Bearer gho_1234567890abcdefghij' }, f as unknown as typeof fetch);
+    expect(res.code).toBe(429);
   });
 });

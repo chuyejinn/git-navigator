@@ -15,12 +15,13 @@ export function askUrl(siteUrl: string): string | undefined {
   }
 }
 
-export async function askSite(siteUrl: string, body: AskBody, f: typeof fetch = fetch): Promise<string> {
+// token: 로그인했을 때 VS Code가 준 GitHub 토큰. 서버는 GitHub에 "누구세요?"만 묻고 버려요 (계정별로 하루 질문 수 세기)
+export async function askSite(siteUrl: string, body: AskBody, f: typeof fetch = fetch, token?: string): Promise<string> {
   const url = askUrl(siteUrl);
   if (!url) throw new Error(T.ui.askNoSite);
   const r = await f(url, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}) },
     body: JSON.stringify(body),
     signal: AbortSignal.timeout(30_000),
   });

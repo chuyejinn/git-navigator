@@ -6,9 +6,7 @@ import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { createHash } from 'node:crypto';
 import { SYSTEM_PROMPT, buildContext, startOfTodayKST, validate } from '../src/lib/prompt.js';
 import { buildReferences } from '../src/lib/retrieve.js';
-
-const DAILY_LIMIT = Number(process.env.DAILY_LIMIT ?? 30); // 기기(또는 기기 번호가 없으면 IP)당 하루
-const IP_DAILY_LIMIT = Number(process.env.IP_DAILY_LIMIT ?? 300); // 공용 와이파이를 위한 넓은 IP 안전장치
+import { limits, whoAsks } from './_session.js';
 
 function db(): SupabaseClient | null {
   const url = process.env.SUPABASE_URL;
@@ -27,7 +25,7 @@ function ipHash(req: VercelRequest): string {
 }
 
 // 오늘(한국 시간) column 값이 같은 질문 수. 못 읽으면 null
-async function countToday(supabase: SupabaseClient, column: 'ip_hash' | 'device_hash', value: string) {
+async function countToday(supabase: SupabaseClient, column: 'ip_hash' | 'device_hash' | 'user_hash', value: string) {
   const { count, error } = await supabase
     .from('ask_logs')
     .select('id', { count: 'exact', head: true })
@@ -38,7 +36,7 @@ async function countToday(supabase: SupabaseClient, column: 'ip_hash' | 'device_
   return error ? null : (count ?? 0);
 }
 
-export default async function handler(req: VercelRequest, res: VercelResponse) {
+export default async function handler(req: VercelRequest, res: VercelResponse, f: typeof fetch = fetch) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'POST만 돼요.' });
 
   const input = validate(req.body ?? {});
@@ -52,20 +50,31 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const hash = ipHash(req);
 
   const device = input.deviceId ? hashOf('device:' + input.deviceId) : null;
+  // GitHub 로그인(웹 쿠키 또는 확장의 VS Code 로그인)이면 계정별로 세요. 확인이 안 되면 로그인 안 한 것처럼
+  const user = supabase ? await whoAsks(req, f) : null;
+  const account = user ? hashOf('user:' + user.id) : null;
 
-  // 하루 질문 수 제한: 기기 번호가 있으면 기기당 DAILY_LIMIT + IP당 IP_DAILY_LIMIT, 없으면 IP당 DAILY_LIMIT
+  // 하루 질문 수 제한 (SPEC 5)
+  // 로그인: 계정당 LOGIN_DAILY_LIMIT (와이파이와 상관없음)
+  // 로그인 안 함: 기기 번호가 있으면 기기당 DAILY_LIMIT + IP당 IP_DAILY_LIMIT, 없으면 IP당 DAILY_LIMIT
   if (supabase) {
-    const tooMany = `오늘 질문 ${DAILY_LIMIT}번을 다 썼어요. 내일 다시 물어봐 주세요!`;
-    if (device) {
+    const L = limits();
+    const tooMany = `오늘 질문 ${L.daily}번을 다 썼어요. GitHub로 로그인하면 하루 ${L.login}번까지 물어볼 수 있어요. 아니면 내일 다시 물어봐 주세요!`;
+    if (account) {
+      const mine = await countToday(supabase, 'user_hash', account);
+      if (mine !== null && mine >= L.login) {
+        return res.status(429).json({ error: `오늘 질문 ${L.login}번을 다 썼어요. 내일 다시 물어봐 주세요!` });
+      }
+    } else if (device) {
       const mine = await countToday(supabase, 'device_hash', device);
-      if (mine !== null && mine >= DAILY_LIMIT) return res.status(429).json({ error: tooMany });
+      if (mine !== null && mine >= L.daily) return res.status(429).json({ error: tooMany });
       const shared = await countToday(supabase, 'ip_hash', hash);
-      if (shared !== null && shared >= IP_DAILY_LIMIT) {
-        return res.status(429).json({ error: '같은 인터넷(와이파이)에서 오늘 질문이 너무 많았어요. 내일 다시 물어봐 주세요!' });
+      if (shared !== null && shared >= L.ip) {
+        return res.status(429).json({ error: '같은 인터넷(와이파이)에서 오늘 질문이 너무 많았어요. GitHub로 로그인하면 따로 셀 수 있어요.' });
       }
     } else {
       const shared = await countToday(supabase, 'ip_hash', hash);
-      if (shared !== null && shared >= DAILY_LIMIT) return res.status(429).json({ error: tooMany });
+      if (shared !== null && shared >= L.daily) return res.status(429).json({ error: tooMany });
     }
   }
 
@@ -92,6 +101,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     const { error } = await supabase.from('ask_logs').insert({
       ip_hash: hash,
       device_hash: device,
+      user_hash: account,
       scenario_id: input.scenarioId ?? null,
       step_index: input.stepIndex ?? null,
       question: input.question,

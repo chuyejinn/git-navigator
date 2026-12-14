@@ -63,6 +63,7 @@ flowchart LR
 
 - **내용은 한 곳에만**: 상황·단계·용어는 `src/data/*.json`. 웹사이트와 확장이 같은 파일을 읽어서, 문구 하나 고치면 둘 다 바뀌어요.
 - **키는 서버에만**: OpenAI·Supabase 키는 Vercel 환경변수에만 있고, 브라우저와 확장은 항상 `/api/ask`를 거쳐요.
+- **하루 질문 수 3단계**: 로그인하면 계정당 60번, 아니면 기기 번호당 30번 + 같은 와이파이 300번. 기록은 해시만 저장해요 (`api/ask.ts`, `api/_session.ts`).
 - **간단한 RAG**: 질문과 비슷한 사이트 안내를 단어 겹침(TF-IDF 비슷한 점수)으로 3개 찾아 근거로 붙여서, AI가 사이트 내용과 다른 말을 지어내지 않게 해요 (`src/lib/retrieve.ts`).
 - **추천 규칙**: 충돌 → 저장소 없음 → 원격 없음 → 받을 커밋 → 고친 파일·안 올린 커밋 → main에서 깨끗함 순서로 판단하는 순수 함수 (`extension/src/recommend.ts`, 테스트 포함).
 
@@ -75,7 +76,7 @@ flowchart LR
 | AI | OpenAI (`gpt-5.4-mini`, 환경변수로 변경) | 빠르고 저렴, 짧고 쉬운 답에 충분 |
 | DB | Supabase | 질문 기록과 하루 제한(기기당 30번, 공용 와이파이용 IP당 300번). 원래 값 대신 해시만 저장. 없으면 건너뛰고 질문은 동작 |
 | 확장 | VS Code Webview + 내장 Git API | git을 직접 실행하지 않고 VS Code가 이미 아는 상태만 읽음 |
-| 로그인 | VS Code 기본 GitHub 로그인 (선택) | 비밀번호·토큰을 서비스가 받지 않음 |
+| 로그인 | GitHub OAuth(웹, 서버 함수 + 서명 쿠키) / VS Code 기본 GitHub 로그인(확장), 선택 | 비밀번호를 받지 않고, 토큰은 본인 확인 뒤 바로 버림. 공용 와이파이에서도 계정별로 질문 수를 셈 |
 | 테스트 | Vitest + GitHub Actions | PR마다 웹·확장 테스트와 빌드를 자동 실행 |
 
 ## 직접 써 보며 고친 것
@@ -122,6 +123,7 @@ npm run package        # git-navigator-x.y.z.vsix 생성 → VS Code에서 "VSIX
 
 1. **Vercel**: Add New Project → 이 저장소 Import → Environment Variables에 `OPENAI_API_KEY` (선택: `OPENAI_MODEL`) → Deploy. 이후 main에 push하면 자동 배포
 2. **Supabase (선택)**: SQL Editor에 `supabase/schema.sql` 실행 → Vercel에 `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` (선택: `DAILY_LIMIT`, `IP_DAILY_LIMIT`) 추가
+3. **GitHub 로그인 (선택)**: GitHub → Settings → Developer settings → OAuth Apps → New. Homepage는 사이트 주소, Authorization callback URL은 `사이트주소/api/auth` → Vercel에 `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`, `SESSION_SECRET`(긴 무작위 글자) 추가 (선택: `LOGIN_DAILY_LIMIT`)
 
 > 비밀 키는 채팅, 코드, 커밋에 절대 넣지 마세요. Vercel 설정 화면에만 넣어요.
 
