@@ -7,7 +7,7 @@ function localApi(): Plugin {
     name: 'local-api',
     configureServer(server) {
       const env = loadEnv(server.config.mode, process.cwd(), '');
-      for (const k of ['OPENAI_API_KEY', 'OPENAI_MODEL', 'SUPABASE_URL', 'SUPABASE_SERVICE_ROLE_KEY', 'DAILY_LIMIT', 'IP_SALT']) {
+      for (const k of ['OPENAI_API_KEY', 'OPENAI_MODEL', 'SUPABASE_URL', 'SUPABASE_SERVICE_ROLE_KEY', 'DAILY_LIMIT', 'IP_DAILY_LIMIT', 'IP_SALT']) {
         if (env[k] && !process.env[k]) process.env[k] = env[k];
       }
       server.middlewares.use('/api/ask', async (req, res) => {

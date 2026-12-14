@@ -1,7 +1,7 @@
 // 확장에서 배포된 사이트의 /api/ask 부르기 (키는 서버에만, SPEC 5-3)
 import { T } from './texts';
 
-export type AskBody = { question: string; scenarioId?: string; stepIndex?: number; repo?: string };
+export type AskBody = { question: string; scenarioId?: string; stepIndex?: number; repo?: string; deviceId?: string };
 
 // https 주소만 (내 컴퓨터에서 개발할 때는 http://localhost 허용)
 export function askUrl(siteUrl: string): string | undefined {

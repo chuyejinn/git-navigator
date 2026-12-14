@@ -83,7 +83,10 @@ type CompareCard = {
   4. 모델 호출, 답 반환
 - 응답: `{ answer }` 또는 `{ error }`
 - 키는 환경변수 `OPENAI_API_KEY`에만 둔다 (코드, 깃에 절대 안 넣음)
-- 비용 보호: IP당 하루 30회. Supabase `ask_logs`에서 오늘 같은 `ip_hash` 개수를 세서 판단
+- 비용 보호: 기기당 하루 30회(`DAILY_LIMIT`) + IP당 하루 300회(`IP_DAILY_LIMIT`, 공용 와이파이 안전장치). Supabase `ask_logs`에서 오늘(한국 시간) 같은 `device_hash` / `ip_hash` 개수를 세서 판단
+  - 기기 번호: 웹은 localStorage `git-navigator:device`, 확장은 globalState에 `crypto.randomUUID()`를 한 번 만들어 `deviceId`로 보냄. 서버는 형식(영문·숫자·하이픈 8~64자)을 검사하고 IP처럼 해시만 저장
+  - 기기 번호가 없으면(예전 확장, 저장소 막힘) IP당 30회
+  - 기록을 못 읽으면 질문은 막지 않고 `console.error`로 남김
 - 답한 뒤 질문과 답을 `ask_logs`에 저장 (실패해도 답은 보여 줌)
 
 ## 5-1. Supabase
@@ -92,12 +95,16 @@ create table ask_logs (
   id bigint generated always as identity primary key,
   created_at timestamptz not null default now(),
   ip_hash text not null,          -- IP 원본 대신 해시 (개인정보 보호)
+  device_hash text,               -- 기기 번호도 해시만
   scenario_id text,
   step_index int,
   question text not null,
   answer text
 );
 create index on ask_logs (ip_hash, created_at);
+create index on ask_logs (device_hash, created_at);
+grant usage on schema public to service_role;            -- 2026-05 이후 프로젝트는 직접 열어야 함
+grant select, insert on public.ask_logs to service_role;
 alter table ask_logs enable row level security;  -- 브라우저에서 직접 접근 차단
 ```
 - 환경변수: `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` (서버 함수에서만 사용)
