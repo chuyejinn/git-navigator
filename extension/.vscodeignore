@@ -1,0 +1,7 @@
+src/**
+tests/**
+node_modules/**
+tsconfig.json
+esbuild.mjs
+*.vsix
+vitest.config.ts

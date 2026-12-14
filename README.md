@@ -5,6 +5,7 @@ Git을 처음 쓰는 사람을 위한 길찾기 웹사이트. 하고 싶은 일�
 - [PRD.md](PRD.md): 왜, 무엇을 만드는지
 - [SPEC.md](SPEC.md): 어떻게 만드는지
 - [CONTENT.md](CONTENT.md): 개념, 비교, 실무 흐름 콘텐츠
+- [extension/](extension/README.md): VS Code 확장 (내 폴더 Git 상태를 보고 안내)
 
 ## 로컬에서 실행
 ```bash
