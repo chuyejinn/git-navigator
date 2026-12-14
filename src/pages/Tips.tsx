@@ -98,14 +98,26 @@ export default function Tips() {
       </div>
 
       <h2>실무에서 절대 하지 말 것</h2>
-      <dl className="donts">
+      <ul className="donts">
         {guides.donts.map((d) => (
-          <div key={d.title}>
-            <dt>{d.title}</dt>
-            <dd>{d.why}</dd>
-          </div>
+          <li key={d.title}>
+            <div className="dont">
+              <span className="mark" aria-hidden="true">✕</span>
+              <div>
+                <p className="dont-title">{d.title}</p>
+                <p className="dont-why">{d.why}</p>
+              </div>
+            </div>
+            <p className="instead">
+              <span className="mark" aria-hidden="true">✓</span>
+              <span>
+                <span className="sr-only">대신: </span>
+                {d.instead}
+              </span>
+            </p>
+          </li>
         ))}
-      </dl>
+      </ul>
       <h2>한 줄로 정리</h2>
       <Flow label="실무 작업 순서" items={['**작게 자주** 커밋', '다 되면 **브랜치로** 푸시', '`main`에는 **PR로만** 합치기']} />
     </>

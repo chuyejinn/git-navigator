@@ -56,6 +56,6 @@ export type Guides = {
   commitWhen: Rule[];
   messageTypes: { type: string; meaning: string; example: string }[];
   badMessages: string[];
-  donts: { title: string; why: string }[];
+  donts: { title: string; why: string; instead: string }[];
   errors: { error: string; meaning: string; fix: string }[];
 };

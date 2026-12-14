@@ -33,11 +33,11 @@
   ],
   "badMessages": ["수정", "asdf", "최종", "진짜최종", "ㅇㅇ"],
   "donts": [
-    { "title": "공용 브랜치에 git push --force", "why": "팀원이 올린 작업이 사라져요." },
-    { "title": "비밀 키, .env 파일 커밋", "why": "한 번 올라가면 기록에 남아요. .gitignore에 먼저 등록하세요." },
-    { "title": "main에 직접 push", "why": "검사 없이 최종본이 바뀌어요. 항상 브랜치, PR, 머지 순서로." },
-    { "title": "이미 push한 커밋을 reset", "why": "팀원 기록과 꼬여요. revert를 쓰세요." },
-    { "title": "하루 치 작업을 커밋 하나에", "why": "문제가 생기면 어디서 망가졌는지 못 찾아요." }
+    { "title": "공용 브랜치에 git push --force", "why": "팀원이 올린 작업이 사라져요.", "instead": "git pull 하고 다시 push" },
+    { "title": "비밀 키, .env 파일 커밋", "why": "한 번 올라가면 기록에 계속 남아요.", "instead": ".gitignore에 먼저 적어 두기" },
+    { "title": "main에 직접 push", "why": "아무 검사 없이 최종본이 바뀌어요.", "instead": "브랜치에 올리고 PR로 합치기" },
+    { "title": "이미 push한 커밋을 reset", "why": "팀원 기록과 꼬여요.", "instead": "git revert로 되돌리기" },
+    { "title": "하루 치 작업을 커밋 하나에", "why": "문제가 생기면 어디서 망가졌는지 못 찾아요.", "instead": "기능 하나 끝날 때마다 커밋" }
   ],
   "errors": [
     { "error": "rejected ... fetch first", "meaning": "GitHub에 내가 안 받은 새 커밋이 있어요", "fix": "git pull 후 다시 git push" },
