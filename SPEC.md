@@ -127,7 +127,7 @@ alter table ask_logs enable row level security;  -- 브라우저에서 직접 �
 - 터미널에 넣기: `terminal.sendText(명령어, false)` (Enter 안 침). `danger` 단계는 모달로 한 번 더 확인.
 - `{아이디}`, `{저장소}`는 로그인 아이디와 origin 주소(github.com/아이디/저장소)로 채움. origin이 없으면 `{저장소}`는 열린 폴더 이름. 없으면 예시 글자 (`src/lib/github.ts`의 `fill` 재사용).
 - GitHub 로그인: `vscode.authentication.getSession('github', ['read:user'])`. 토큰은 아이디 확인에만 쓰고 저장·전송하지 않음.
-- AI 질문: 설정 `gitNavigator.siteUrl`(배포 주소) + `/api/ask`. 확장(Node)에서 호출하므로 키는 서버에만. 상태 요약을 `repo`로 보냄(설정 `gitNavigator.sendRepoState`로 끔).
+- AI 질문: 설정 `gitNavigator.siteUrl`(기본값 https://git-navigator-hazel.vercel.app) + `/api/ask`. 확장(Node)에서 호출하므로 키는 서버에만. 상태 요약을 `repo`로 보냄(설정 `gitNavigator.sendRepoState`로 끔).
 - 화면 글자(버튼, 상태 문구)는 `extension/src/texts.ts`에만.
 - 배포: `npx @vscode/vsce package`로 `.vsix` 만들기 → 직접 설치, 나중에 마켓플레이스 등록.
 
