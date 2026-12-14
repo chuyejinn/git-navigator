@@ -89,8 +89,8 @@ header nav a.on { color: var(--ink); font-weight: 600; background: var(--wash); 
 .bar-right { margin-left: auto; display: flex; align-items: center; gap: 8px; }
 .theme-btn { width: 36px; height: 36px; padding: 0; background: var(--paper); color: var(--ink-2); border: 1px solid var(--line); border-radius: var(--r); }
 .theme-btn:hover { background: var(--wash); color: var(--ink); }
-main { max-width: 1040px; margin: 0 auto; padding: 48px 24px 96px; }
-main > * { max-width: 760px; }
+main { max-width: 808px; margin: 0 auto; padding: 48px 24px 96px; } /* 읽는 칸은 가운데 */
+main:has(> .home) { max-width: 1040px; }
 ::placeholder { color: var(--mute); opacity: 1; }
 .result h2:focus { outline: none; }
 footer a { text-decoration: underline; text-underline-offset: 3px; }
@@ -200,8 +200,9 @@ details li { margin: 10px 0; }
 .nav-buttons button:last-child { flex: 1; max-width: 320px; }
 
 /* 비교 */
-.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 8px; font-size: 0.9rem; }
-.chips a { background: var(--wash); color: var(--ink-2); padding: 6px 14px; border-radius: 999px; font-weight: 600; }
+.chips { display: flex; justify-content: safe center; gap: 4px; margin: 16px 0 8px; font-size: 0.85rem; overflow-x: auto; scrollbar-width: none; } /* 한 줄로, 넘치면 옆으로 밀기 */
+.chips::-webkit-scrollbar { display: none; }
+.chips a { flex: none; white-space: nowrap; background: var(--wash); color: var(--ink-2); padding: 6px 10px; border-radius: 999px; font-weight: 600; }
 .chips a:hover { background: var(--line); text-decoration: none; }
 .compare { scroll-margin-top: 96px; border: 1px solid var(--line); border-radius: var(--r-xl); padding: 4px 24px 24px; margin-top: 24px; }
 .compare h2 { margin-top: 20px; }
