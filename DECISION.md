@@ -105,6 +105,7 @@
 ## D-9. 배포 순서
 
 - **결정**: 코드는 저장소에 먼저 올리고(PR), 배포(Vercel 재배포, 마켓플레이스 1.0.1)는 사용자가 확인한 뒤에 한다.
+- **결과 (2026-12-14)**: Vercel 재배포 후 실제 사이트에서 AI 질문 답변 확인. 마켓플레이스 1.0.1 업로드 확인.
 - **이유**: v0.9 서버는 fail closed라서, 운영 환경변수(전체 한도 2개)와 Supabase `reserve_ask`가 준비되지 않은 채 배포되면 AI 질문이 전부 503이 된다.
 - **배포 전 확인할 것**
   1. Vercel Production 환경변수: `DAILY_LIMIT`, `LOGIN_DAILY_LIMIT`, `IP_DAILY_LIMIT`, `GLOBAL_DAILY_LIMIT`, `GLOBAL_MONTHLY_LIMIT`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `OPENAI_API_KEY`
