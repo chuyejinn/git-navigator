@@ -1,4 +1,4 @@
-# SPEC: Git 네비게이터 (v0.5)
+# SPEC: Git 네비게이터 (v0.6)
 
 PRD.md를 어떻게 만들지 정한 설계도.
 
@@ -84,6 +84,7 @@ type CompareCard = {
 - 응답: `{ answer }` 또는 `{ error }`
 - 키는 환경변수 `OPENAI_API_KEY`에만 둔다 (코드, 깃에 절대 안 넣음)
 - 비용 보호: 기기당 하루 30회(`DAILY_LIMIT`) + IP당 하루 300회(`IP_DAILY_LIMIT`, 공용 와이파이 안전장치). Supabase `ask_logs`에서 오늘(한국 시간) 같은 `device_hash` / `ip_hash` 개수를 세서 판단
+  - GitHub 로그인(5-4)했으면 계정당 하루 60회(`LOGIN_DAILY_LIMIT`)만 보고, 기기·IP 제한은 보지 않음 (`user_hash`로 셈)
   - 기기 번호: 웹은 localStorage `git-navigator:device`, 확장은 globalState에 `crypto.randomUUID()`를 한 번 만들어 `deviceId`로 보냄. 서버는 형식(영문·숫자·하이픈 8~64자)을 검사하고 IP처럼 해시만 저장
   - 기기 번호가 없으면(예전 확장, 저장소 막힘) IP당 30회
   - 기록을 못 읽으면 질문은 막지 않고 `console.error`로 남김
@@ -96,6 +97,7 @@ create table ask_logs (
   created_at timestamptz not null default now(),
   ip_hash text not null,          -- IP 원본 대신 해시 (개인정보 보호)
   device_hash text,               -- 기기 번호도 해시만
+  user_hash text,                 -- GitHub 로그인했으면 GitHub 번호 해시만 (아이디·토큰 저장 안 함)
   scenario_id text,
   step_index int,
   question text not null,
@@ -103,6 +105,7 @@ create table ask_logs (
 );
 create index on ask_logs (ip_hash, created_at);
 create index on ask_logs (device_hash, created_at);
+create index on ask_logs (user_hash, created_at);
 grant usage on schema public to service_role;            -- 2026-05 이후 프로젝트는 직접 열어야 함
 grant select, insert on public.ask_logs to service_role;
 alter table ask_logs enable row level security;  -- 브라우저에서 직접 접근 차단
@@ -133,10 +136,22 @@ alter table ask_logs enable row level security;  -- 브라우저에서 직접 �
 - 화면: 왼쪽 활동 막대의 "Git 네비게이터" 패널(Webview). 위: 지금 상태 한 줄 + 추천 상황. 상황을 누르면 단계 1/N, 명령어, 설명, 예상 결과, 위험 경고, "터미널에 넣기", "했어요", "이전".
 - 터미널에 넣기: `terminal.sendText(명령어, false)` (Enter 안 침). `danger` 단계는 모달로 한 번 더 확인.
 - `{아이디}`, `{저장소}`는 로그인 아이디와 origin 주소(github.com/아이디/저장소)로 채움. origin이 없으면 `{저장소}`는 열린 폴더 이름. 없으면 예시 글자 (`src/lib/github.ts`의 `fill` 재사용).
-- GitHub 로그인: `vscode.authentication.getSession('github', ['read:user'])`. 토큰은 아이디 확인에만 쓰고 저장·전송하지 않음.
+- GitHub 로그인: `vscode.authentication.getSession('github', ['read:user'])`. 토큰은 저장하지 않음. 로그인한 상태로 AI에게 물을 때만 `Authorization: Bearer`로 `/api/ask`에 보내고, 서버는 `GET api.github.com/user`로 본인 확인만 하고 버림 (5-4).
 - AI 질문: 설정 `gitNavigator.siteUrl`(기본값 https://git-navigator-hazel.vercel.app) + `/api/ask`. 확장(Node)에서 호출하므로 키는 서버에만. 상태 요약을 `repo`로 보냄(설정 `gitNavigator.sendRepoState`로 끔).
 - 화면 글자(버튼, 상태 문구)는 `extension/src/texts.ts`에만.
 - 배포: `npx @vscode/vsce package`로 `.vsix` 만들기 → 직접 설치, 나중에 마켓플레이스 등록.
+
+## 5-4. GitHub 로그인 (선택, FR-022·FR-024)
+- 목적: 공용 와이파이에서도 사람마다 하루 질문 수를 따로, 더 많이 세기. 로그인 안 해도 모든 기능 동작.
+- 웹: GitHub OAuth App. 서버 함수 `api/auth.ts` 하나가 처리 (브라우저는 Supabase·GitHub 토큰을 만지지 않음)
+  - `GET /api/auth?step=login&back=#/...` → 무작위 `state`를 HttpOnly 쿠키(`gn_state`, 10분)에 두고 GitHub 로그인 화면으로. scope는 비워서 공개 프로필만
+  - `GET /api/auth?code&state` (callback) → state가 쿠키와 같은지 확인 → 서버에서 code를 토큰으로 바꿈 → `GET api.github.com/user`로 번호·아이디 확인 → 토큰은 버리고 `gn_session` 쿠키(HttpOnly, SameSite=Lax, https면 Secure, 30일)에 `{id, login, exp}` + HMAC 서명(`SESSION_SECRET`) → `back` 화면으로. 실패하면 `/?login=fail#/...`
+  - `GET /api/auth?step=me` → `{ enabled, login, limit, loginLimit }`, `POST /api/auth?step=logout` → 쿠키 지우기
+  - `back`은 `#/영문·숫자·-/`만 허용 (다른 사이트로 보내지 못하게)
+- 확장: VS Code 로그인 토큰을 `Authorization: Bearer`로 보냄 → 서버가 GitHub에 확인 (5-3)
+- `/api/ask`는 Bearer → 쿠키 순으로 확인하고, 안 되면 로그인 안 한 것처럼 처리 (`api/_session.ts`)
+- 환경변수: `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`, `SESSION_SECRET` (셋 다 있어야 로그인 켜짐), 선택 `LOGIN_DAILY_LIMIT`(60), `SITE_URL`(callback 주소 고정)
+- GitHub OAuth App의 callback 주소: `https://사이트주소/api/auth` (미리보기 주소에서는 로그인 안 됨)
 
 ## 6. 화면 흐름
 Home(검색창 + 상황 버튼 + 터미널 미리보기, `src/data/home.json`) → 큰 그림 / 헷갈리는 쌍 / 상황 카드 → Guide(단계 1/N, 복사, "했어요", 이전, 에러 펼치기, AI에게 묻기) → 완료 화면
