@@ -73,7 +73,7 @@ flowchart LR
 | 화면 | React 19 + Vite + TypeScript | 진행률 같은 상태 관리가 쉽고 빌드가 빠름. 라우터 없이 해시 라우팅으로 단순하게 |
 | 서버 | Vercel 서버리스 함수 | API 키를 숨길 작은 서버 하나만 필요. 화면과 함께 배포 |
 | AI | OpenAI (`gpt-5.4-mini`, 환경변수로 변경) | 빠르고 저렴, 짧고 쉬운 답에 충분 |
-| DB | Supabase | 질문 기록과 IP 해시별 하루 제한. 없으면 건너뛰고 질문은 동작 |
+| DB | Supabase | 질문 기록과 하루 제한(기기당 30번, 공용 와이파이용 IP당 300번). 원래 값 대신 해시만 저장. 없으면 건너뛰고 질문은 동작 |
 | 확장 | VS Code Webview + 내장 Git API | git을 직접 실행하지 않고 VS Code가 이미 아는 상태만 읽음 |
 | 로그인 | VS Code 기본 GitHub 로그인 (선택) | 비밀번호·토큰을 서비스가 받지 않음 |
 | 테스트 | Vitest + GitHub Actions | PR마다 웹·확장 테스트와 빌드를 자동 실행 |
@@ -86,6 +86,19 @@ flowchart LR
 - 예시 커밋 번호(`a1b2c3d`)를 그대로 쳐서 에러 → `커밋번호` 자리로 바꾸고 찾는 법 안내
 - `--amend`를 push 뒤에 실행해 내 것과 GitHub 것이 달라진 상태 → 확장이 "서로 달라요"를 따로 알려 주도록 추가
 - vim 편집 화면에서 나오는 법을 몰라 멈춤 → `~` 표시로 알아보는 법과 `:wq` 안내
+
+## AI와 협업한 방식
+
+이 프로젝트는 **Claude(AI)와 페어 프로그래밍**으로 만들었어요. 커밋의 `Co-Authored-By: Claude`가 그 기록이에요. 역할은 이렇게 나눴어요.
+
+| 내가 한 일 | AI가 한 일 |
+|---|---|
+| 문제 정의, PRD·SPEC 작성, 기능 우선순위 결정 | PRD·SPEC에 맞춘 코드 작성과 테스트 |
+| 선택지 중 결정 (예: 브라우저 확장 대신 VS Code 확장, 로그인 대신 기기 번호 먼저) | 선택지와 장단점 정리, 추천 |
+| 연습 폴더에서 처음부터 끝까지 직접 써 보며 문제 찾기 | 찾은 문제의 원인 분석과 수정 |
+| Vercel·Supabase 계정, 비밀 키 관리 | 키를 코드에 넣지 않는 구조 설계 |
+
+AI가 짠 코드도 테스트와 CI를 통과해야 합쳤고, 화면은 직접 확인했어요. 예를 들어 "공용 와이파이에서 여러 명이 하루 제한을 나눠 쓴다"는 문제는 제가 질문하다가 발견했고, 기기 번호 방식으로 고쳤어요.
 
 ## 실행
 
@@ -108,7 +121,7 @@ npm run package        # git-navigator-x.y.z.vsix 생성 → VS Code에서 "VSIX
 ## 배포
 
 1. **Vercel**: Add New Project → 이 저장소 Import → Environment Variables에 `OPENAI_API_KEY` (선택: `OPENAI_MODEL`) → Deploy. 이후 main에 push하면 자동 배포
-2. **Supabase (선택)**: SQL Editor에 `supabase/schema.sql` 실행 → Vercel에 `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `DAILY_LIMIT` 추가
+2. **Supabase (선택)**: SQL Editor에 `supabase/schema.sql` 실행 → Vercel에 `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` (선택: `DAILY_LIMIT`, `IP_DAILY_LIMIT`) 추가
 
 > 비밀 키는 채팅, 코드, 커밋에 절대 넣지 마세요. Vercel 설정 화면에만 넣어요.
 

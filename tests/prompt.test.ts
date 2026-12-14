@@ -20,6 +20,13 @@ describe('AI 질문 프롬프트', () => {
     expect(validate({ question: 'a'.repeat(1001) }).ok).toBe(false);
     expect(validate({ question: '왜 rejected?', stepIndex: -1 })).toEqual({ ok: true, question: '왜 rejected?', scenarioId: undefined, stepIndex: undefined });
   });
+  it('기기 번호는 형식이 맞을 때만', () => {
+    const id = '3f2b8c1e-1234-4abc-9def-0123456789ab';
+    expect(validate({ question: 'q', deviceId: id })).toMatchObject({ deviceId: id });
+    expect(validate({ question: 'q', deviceId: 'short' })).not.toHaveProperty('deviceId');
+    expect(validate({ question: 'q', deviceId: "x'; drop table" })).not.toHaveProperty('deviceId');
+    expect(validate({ question: 'q', deviceId: 42 })).not.toHaveProperty('deviceId');
+  });
   it('저장소 요약은 문자열만, 길면 자름', () => {
     expect(validate({ question: 'q', repo: 123 })).not.toHaveProperty('repo');
     const v = validate({ question: 'q', repo: 'x'.repeat(5000) });

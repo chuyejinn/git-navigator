@@ -1,4 +1,5 @@
 // Git 네비게이터 VS Code 확장 (SPEC 5-3)
+import { randomUUID } from 'node:crypto';
 import * as vscode from 'vscode';
 import { validRepo } from '../../src/lib/github';
 import { askSite } from './ask';
@@ -181,7 +182,14 @@ class Panel implements vscode.WebviewViewProvider {
     const withState = m.sendState !== false;
     if (cfg.get('sendRepoState', true) !== withState) await cfg.update('sendRepoState', withState, vscode.ConfigurationTarget.Global);
     try {
+      // 이 VS Code의 무작위 기기 번호 (하루 질문 수를 사람마다 따로 세는 데만 씀)
+      let deviceId = this.ctx.globalState.get<string>('deviceId');
+      if (!deviceId) {
+        deviceId = randomUUID();
+        await this.ctx.globalState.update('deviceId', deviceId);
+      }
       const answer = await askSite(String(cfg.get('siteUrl') ?? ''), {
+        deviceId,
         question: String(m.question ?? ''),
         scenarioId: typeof m.scenarioId === 'string' ? m.scenarioId : undefined,
         stepIndex: typeof m.stepIndex === 'number' ? m.stepIndex : undefined,

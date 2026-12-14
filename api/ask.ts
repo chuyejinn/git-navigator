@@ -7,7 +7,8 @@ import { createHash } from 'node:crypto';
 import { SYSTEM_PROMPT, buildContext, startOfTodayKST, validate } from '../src/lib/prompt.js';
 import { buildReferences } from '../src/lib/retrieve.js';
 
-const DAILY_LIMIT = Number(process.env.DAILY_LIMIT ?? 30);
+const DAILY_LIMIT = Number(process.env.DAILY_LIMIT ?? 30); // 기기(또는 기기 번호가 없으면 IP)당 하루
+const IP_DAILY_LIMIT = Number(process.env.IP_DAILY_LIMIT ?? 300); // 공용 와이파이를 위한 넓은 IP 안전장치
 
 function db(): SupabaseClient | null {
   const url = process.env.SUPABASE_URL;
@@ -16,11 +17,25 @@ function db(): SupabaseClient | null {
   return createClient(url, key, { auth: { persistSession: false } });
 }
 
+const hashOf = (v: string) =>
+  createHash('sha256').update((process.env.IP_SALT ?? 'git-navigator') + v).digest('hex').slice(0, 32);
+
 function ipHash(req: VercelRequest): string {
   const fwd = req.headers['x-forwarded-for'];
   const ip = (Array.isArray(fwd) ? fwd[0] : fwd)?.split(',')[0].trim() || req.socket?.remoteAddress || 'unknown';
-  const salt = process.env.IP_SALT ?? 'git-navigator';
-  return createHash('sha256').update(salt + ip).digest('hex').slice(0, 32);
+  return hashOf(ip);
+}
+
+// 오늘(한국 시간) column 값이 같은 질문 수. 못 읽으면 null
+async function countToday(supabase: SupabaseClient, column: 'ip_hash' | 'device_hash', value: string) {
+  const { count, error } = await supabase
+    .from('ask_logs')
+    .select('id', { count: 'exact', head: true })
+    .eq(column, value)
+    .gte('created_at', startOfTodayKST().toISOString());
+  // 기록을 못 읽으면 질문은 막지 않고(서비스 유지) 로그에 남겨서 알아챌 수 있게 함
+  if (error) console.error(`supabase count error (${column} 제한이 꺼진 상태)`, error.message);
+  return error ? null : (count ?? 0);
 }
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
@@ -36,17 +51,21 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const supabase = db();
   const hash = ipHash(req);
 
-  // 하루 질문 수 제한
+  const device = input.deviceId ? hashOf('device:' + input.deviceId) : null;
+
+  // 하루 질문 수 제한: 기기 번호가 있으면 기기당 DAILY_LIMIT + IP당 IP_DAILY_LIMIT, 없으면 IP당 DAILY_LIMIT
   if (supabase) {
-    const { count, error } = await supabase
-      .from('ask_logs')
-      .select('id', { count: 'exact', head: true })
-      .eq('ip_hash', hash)
-      .gte('created_at', startOfTodayKST().toISOString());
-    // 기록을 못 읽으면 질문은 막지 않고(서비스 유지) 로그에 남겨서 알아챌 수 있게 함
-    if (error) console.error('supabase count error (하루 제한이 꺼진 상태)', error.message);
-    if (!error && (count ?? 0) >= DAILY_LIMIT) {
-      return res.status(429).json({ error: `오늘 질문 ${DAILY_LIMIT}번을 다 썼어요. 내일 다시 물어봐 주세요!` });
+    const tooMany = `오늘 질문 ${DAILY_LIMIT}번을 다 썼어요. 내일 다시 물어봐 주세요!`;
+    if (device) {
+      const mine = await countToday(supabase, 'device_hash', device);
+      if (mine !== null && mine >= DAILY_LIMIT) return res.status(429).json({ error: tooMany });
+      const shared = await countToday(supabase, 'ip_hash', hash);
+      if (shared !== null && shared >= IP_DAILY_LIMIT) {
+        return res.status(429).json({ error: '같은 인터넷(와이파이)에서 오늘 질문이 너무 많았어요. 내일 다시 물어봐 주세요!' });
+      }
+    } else {
+      const shared = await countToday(supabase, 'ip_hash', hash);
+      if (shared !== null && shared >= DAILY_LIMIT) return res.status(429).json({ error: tooMany });
     }
   }
 
@@ -72,6 +91,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (supabase) {
     const { error } = await supabase.from('ask_logs').insert({
       ip_hash: hash,
+      device_hash: device,
       scenario_id: input.scenarioId ?? null,
       step_index: input.stepIndex ?? null,
       question: input.question,
