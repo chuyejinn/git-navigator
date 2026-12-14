@@ -139,7 +139,7 @@ alter table ask_logs enable row level security;  -- 브라우저에서 직접 �
 - GitHub 로그인: `vscode.authentication.getSession('github', ['read:user'])`. 토큰은 저장하지 않음. 로그인한 상태로 AI에게 물을 때만 `Authorization: Bearer`로 `/api/ask`에 보내고, 서버는 `GET api.github.com/user`로 본인 확인만 하고 버림 (5-4).
 - AI 질문: 설정 `gitNavigator.siteUrl`(기본값 https://git-navigator-hazel.vercel.app) + `/api/ask`. 확장(Node)에서 호출하므로 키는 서버에만. 상태 요약을 `repo`로 보냄(설정 `gitNavigator.sendRepoState`로 끔).
 - 화면 글자(버튼, 상태 문구)는 `extension/src/texts.ts`에만.
-- 배포: `npm run package`로 `.vsix` 만들기 → VS Code 마켓플레이스 관리 페이지(marketplace.visualstudio.com/manage)에 publisher `chuyejinn`으로 직접 업로드 (토큰 없이 웹 업로드). 마켓용 `extension/README.md`(이미지는 GitHub raw https 주소), `CHANGELOG.md`, `LICENSE`(MIT), 아이콘은 PNG 128px. 새 버전은 `version`을 올리고 같은 화면에서 Update.
+- 배포: `npm run package`로 `.vsix` 만들기 → VS Code 마켓플레이스 관리 페이지(marketplace.visualstudio.com/manage)에 publisher `chuyejinn`, 이름 `git-navigator-kr`(마켓 확장 ID `chuyejinn.git-navigator-kr`, `git-navigator`는 이미 다른 사람이 써서)로 직접 업로드 (토큰 없이 웹 업로드). 마켓용 `extension/README.md`(이미지는 GitHub raw https 주소), `CHANGELOG.md`, `LICENSE`(MIT), 아이콘은 PNG 128px. 새 버전은 `version`을 올리고 같은 화면에서 Update.
 
 ## 5-4. GitHub 로그인 (선택, FR-022·FR-024)
 - 목적: 공용 와이파이에서도 사람마다 하루 질문 수를 따로, 더 많이 세기. 로그인 안 해도 모든 기능 동작.
