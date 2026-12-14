@@ -52,6 +52,7 @@ export type Rule = { title: string; items: string[] };
 
 export type Guides = {
   places: PlaceInfo[];
+  pullBack: string; // 큰 그림 아래 ← pull 화살표 옆 말
   commitWhen: Rule[];
   messageTypes: { type: string; meaning: string; example: string }[];
   badMessages: string[];

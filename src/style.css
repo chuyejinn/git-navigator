@@ -124,6 +124,21 @@ footer { background: var(--wash-2); border-top: 2px solid var(--accent); color: 
 .placemap.compact .active strong { color: var(--accent); font-weight: 600; }
 .placemap.compact .hop { padding: 3px 0 3px 12px; font-size: 1.15rem; }
 .placemap.compact .hop code { font-size: 0.74rem; padding: 0.05em 0.35em; }
+.hop span { display: inline-block; }
+.pull-back { display: none; }
+/* 컴퓨터: 4개 장소를 가로로, 화살표는 → */
+@media (min-width: 681px) {
+  .placemap, .placemap.compact { max-width: none; }
+  .route { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr; align-items: stretch; }
+  .stop { display: contents; } /* 상자와 화살표가 같은 줄의 칸이 되어 상자 4개 너비가 같아요 */
+  .hop { flex-direction: column; justify-content: center; gap: 2px; padding: 0 10px; }
+  .hop span { transform: rotate(-90deg); }
+  .placemap.compact .hop { padding: 0 8px; }
+  .stop.active strong::after { display: table; margin: 4px 0 0; }
+  .placemap.compact .stop.active strong::after { display: none; }
+  .pull-back { display: flex; align-items: center; gap: 8px; margin: 10px 0 0; padding: 8px 14px; border: 1px dashed var(--line); border-radius: var(--r); color: var(--mute); font-size: 0.88rem; }
+  .pull-back span { color: var(--accent); font-size: 1.2rem; font-weight: 600; line-height: 1; }
+}
 
 /* 표 */
 table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.95rem; }

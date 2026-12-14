@@ -5,6 +5,7 @@
     { "id": "local", "name": "내 버전 폴더", "en": "Local Repository", "analogy": "내 컴퓨터에 v1, v2 이름 붙여 저장", "command": "git commit" },
     { "id": "remote", "name": "조 공유 드라이브", "en": "Remote (GitHub)", "analogy": "조원 모두가 보는 공유 폴더", "command": "git push" }
   ],
+  "pullBack": "공유 드라이브의 최신본을 내 작업 폴더로 받아 오기",
   "commitWhen": [
     { "title": "커밋할 때", "items": [
       "기능 하나, 버그 하나가 작게라도 완성됐을 때 (예: 로그인 버튼 추가)",
