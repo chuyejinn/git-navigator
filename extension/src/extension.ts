@@ -1,5 +1,6 @@
 // Git 네비게이터 VS Code 확장 (SPEC 5-3)
 import * as vscode from 'vscode';
+import { validRepo } from '../../src/lib/github';
 import { askSite } from './ask';
 import { recommend } from './recommend';
 import { filled, findStep } from './scenarios';
@@ -123,7 +124,9 @@ class Panel implements vscode.WebviewViewProvider {
     const st = this.state();
     const gh = parseGitHub(st.remoteUrl);
     const cfg = vscode.workspace.getConfiguration('gitNavigator');
-    const vars = { 아이디: this.user ?? gh?.owner ?? '', 저장소: gh?.repo ?? '' };
+    // 원격이 아직 없으면 열린 폴더 이름을 저장소 이름으로 (GitHub 저장소를 폴더와 같은 이름으로 만들도록 안내)
+    const folderName = vscode.workspace.workspaceFolders?.[0]?.name ?? '';
+    const vars = { 아이디: this.user ?? gh?.owner ?? '', 저장소: gh?.repo ?? (validRepo(folderName) ? folderName : '') };
     this.view.webview.postMessage({
       type: 'state',
       status: describe(st),
