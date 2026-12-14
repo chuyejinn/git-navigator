@@ -34,6 +34,7 @@ export const T = {
     copy: '복사',
     copied: '복사했어요',
     openGitHub: 'GitHub에서 하기',
+    cdHere: 'VS Code 터미널은 이미 지금 열린 폴더에 있어요. 터미널 맨 앞 주소가 내 폴더 이름으로 끝나면 이 단계는 건너뛰고 "했어요"를 눌러요.',
     web: '이 단계는 터미널이 아니라 GitHub 웹사이트에서 해요.',
     expect: '이렇게 나오면 성공',
     verify: '제대로 됐는지 확인하려면',
