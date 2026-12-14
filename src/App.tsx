@@ -62,7 +62,20 @@ export default function App() {
     <>
       <header>
         <div className="bar">
-        <a className="logo" href="#/"><i aria-hidden="true" />Git 네비게이터</a>
+        <a className="logo" href="#/">
+          <svg viewBox="0 0 128 128" aria-hidden="true">
+            <rect width="128" height="128" rx="30" className="logo-bg" />
+            <path d="M64 108s-32-30-32-56a32 32 0 0 1 64 0c0 26-32 56-32 56z" className="logo-pin" />
+            <g className="logo-line">
+              <path d="M54 38v30" />
+              <path d="M76 46c0 12-10 12-22 20" />
+            </g>
+            <circle cx="54" cy="36" r="7" className="logo-dot" />
+            <circle cx="54" cy="70" r="7" className="logo-bg" />
+            <circle cx="76" cy="44" r="7" className="logo-bg" />
+          </svg>
+          Git 네비게이터
+        </a>
         <nav>
           {nav.map(([href, label]) => (
             <a key={href} href={'#/' + href} className={current === href ? 'on' : ''}>

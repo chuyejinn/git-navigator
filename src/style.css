@@ -80,8 +80,11 @@ header { background: var(--paper); border-bottom: 1px solid var(--line); positio
 .bar { max-width: 1040px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; gap: 28px; min-height: 68px; }
 .logo { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 1.125rem; letter-spacing: -0.03em; color: var(--ink); white-space: nowrap; }
 .logo:hover { text-decoration: none; }
-.logo i { width: 24px; height: 24px; border-radius: 7px; background: var(--accent); position: relative; flex: none; }
-.logo i::after { content: ''; position: absolute; inset: 6px 9px 6px 7px; border-left: 2px solid var(--on-accent); border-bottom: 2px solid var(--on-accent); border-radius: 0 0 0 4px; }
+.logo svg { width: 26px; height: 26px; flex: none; }
+.logo-bg { fill: var(--accent); }
+.logo-pin { fill: var(--on-accent); }
+.logo-line { stroke: var(--accent); stroke-width: 6; stroke-linecap: round; fill: none; }
+.logo-dot { fill: #f5b83d; }
 header nav { display: flex; flex-wrap: wrap; gap: 2px; }
 header nav a { display: flex; align-items: center; height: 36px; padding: 0 12px; border-radius: 8px; color: var(--ink-2); font-size: 0.97rem; font-weight: 500; white-space: nowrap; transition: color 0.2s var(--ease), background 0.2s var(--ease); }
 header nav a:hover { color: var(--ink); background: var(--wash); text-decoration: none; }
