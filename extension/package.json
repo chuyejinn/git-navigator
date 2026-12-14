@@ -1,32 +1,82 @@
 {
   "name": "git-navigator",
   "displayName": "Git 네비게이터",
-  "description": "지금 내 폴더의 Git 상태를 보고, 따라 칠 명령어를 한 단계씩 쉬운 말로 안내해요.",
-  "version": "0.2.2",
+  "description": "Git 초보를 위한 길찾기. 지금 폴더의 Git 상태를 읽어 할 일을 추천하고, 따라 칠 명령어를 쉬운 말로 한 단계씩 안내해요.",
+  "version": "1.0.0",
   "publisher": "chuyejinn",
-  "repository": { "type": "git", "url": "https://github.com/chuyejinn/git-navigator" },
-  "engines": { "vscode": "^1.90.0" },
-  "categories": ["Education", "SCM Providers"],
-  "keywords": ["git", "github", "초보", "beginner", "korean"],
+  "license": "MIT",
+  "pricing": "Free",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/chuyejinn/git-navigator"
+  },
+  "homepage": "https://git-navigator-hazel.vercel.app",
+  "bugs": {
+    "url": "https://github.com/chuyejinn/git-navigator/issues"
+  },
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Education",
+    "SCM Providers"
+  ],
+  "keywords": [
+    "git",
+    "github",
+    "beginner",
+    "초보",
+    "한국어",
+    "korean",
+    "tutorial",
+    "push",
+    "commit",
+    "conflict"
+  ],
   "icon": "media/icon.png",
+  "galleryBanner": {
+    "color": "#0F766E",
+    "theme": "dark"
+  },
   "main": "./dist/extension.js",
-  "activationEvents": ["onStartupFinished"],
-  "extensionDependencies": ["vscode.git"],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "extensionDependencies": [
+    "vscode.git"
+  ],
   "contributes": {
     "viewsContainers": {
       "activitybar": [
-        { "id": "gitNavigator", "title": "Git 네비게이터", "icon": "media/icon.svg" }
+        {
+          "id": "gitNavigator",
+          "title": "Git 네비게이터",
+          "icon": "media/icon.svg"
+        }
       ]
     },
     "views": {
       "gitNavigator": [
-        { "type": "webview", "id": "gitNavigator.panel", "name": "길찾기" }
+        {
+          "type": "webview",
+          "id": "gitNavigator.panel",
+          "name": "길찾기"
+        }
       ]
     },
     "commands": [
-      { "command": "gitNavigator.refresh", "title": "Git 네비게이터: 상태 다시 보기" },
-      { "command": "gitNavigator.signIn", "title": "Git 네비게이터: GitHub 로그인" },
-      { "command": "gitNavigator.signOut", "title": "Git 네비게이터: GitHub 로그아웃" }
+      {
+        "command": "gitNavigator.refresh",
+        "title": "Git 네비게이터: 상태 다시 보기"
+      },
+      {
+        "command": "gitNavigator.signIn",
+        "title": "Git 네비게이터: GitHub 로그인"
+      },
+      {
+        "command": "gitNavigator.signOut",
+        "title": "Git 네비게이터: GitHub 로그아웃"
+      }
     ],
     "configuration": {
       "title": "Git 네비게이터",
@@ -47,7 +97,7 @@
   "scripts": {
     "build": "tsc -p . && node esbuild.mjs",
     "test": "vitest run",
-    "package": "npm run build && vsce package --no-dependencies --skip-license"
+    "package": "npm run build && vsce package --no-dependencies"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",

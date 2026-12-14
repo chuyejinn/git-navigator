@@ -1,25 +1,46 @@
-# Git 네비게이터 (VS Code 확장)
+# Git 네비게이터
 
-Git을 처음 쓰는 사람을 위한 길찾기. 지금 열린 폴더의 Git 상태를 보고 할 일을 추천하고, 따라 칠 명령어를 한 단계씩 쉬운 말로 안내해요.
+**Git을 처음 쓰는 사람을 위한 길찾기.** 지금 열린 폴더의 Git 상태를 읽어서 "다음에 뭘 해야 하는지" 추천하고, 따라 칠 명령어를 쉬운 말로 한 단계씩 알려 줘요.
+
+> A beginner-friendly Git guide (Korean). It reads your folder's Git state, recommends what to do next, and walks you through each command step by step.
+
+![추천 화면과 단계 안내](https://raw.githubusercontent.com/chuyejinn/git-navigator/main/docs/images/extension-demo.gif)
+
+## 이런 분께 좋아요
+- `git push` 했더니 rejected가 떠서 뭘 해야 할지 모를 때
+- 명령어는 외웠는데 "지금 내 상황"에 뭘 쳐야 할지 헷갈릴 때
+- 조별과제에서 브랜치, PR, 충돌이 처음일 때
 
 ## 할 수 있는 것
-- **지금 상태 보기**: 브랜치, 고친 파일, 안 올린 커밋, 받을 커밋, 충돌을 한 줄로
-- **할 일 추천**: 상태에 맞는 상황(처음 올리기, 다시 올리기, 받기, 충돌 해결 등)을 맨 위에
-- **단계 안내**: 명령어, 쉬운 설명, 예상 결과, 자주 나는 에러
-- **터미널에 넣기**: 명령어를 터미널에 넣어 줘요. **Enter는 직접** 눌러야 실행돼요. 위험한 명령어는 한 번 더 물어봐요.
-- **GitHub 로그인 (선택)**: VS Code 기본 로그인 창을 써요. 비밀번호·토큰을 이 확장에 입력하지 않아요. 로그인하면 AI 질문을 계정별로 하루 60번까지 셀 수 있어요 (서버는 GitHub에 본인 확인만 하고 토큰을 저장하지 않아요).
-- **AI에게 묻기**: 기본으로 https://git-navigator-hazel.vercel.app 에 물어봐요 (설정 `gitNavigator.siteUrl`로 바꿀 수 있어요). 내 폴더 상태 요약(숫자만, 파일 내용 없음)을 함께 보낼지 고를 수 있어요.
+| 기능 | 설명 |
+|---|---|
+| 지금 상태 한 줄 | 브랜치, 고친 파일 수, 올릴 커밋, 받을 커밋, 충돌 |
+| 할 일 추천 | 충돌 → 저장소 없음 → GitHub 연결 없음 → 받을 커밋 → 고친 파일 순서로 판단해서 맞는 상황을 맨 위에 |
+| 단계 안내 | 명령어, 10살도 이해할 설명, 성공하면 보이는 화면, 자주 나는 에러 |
+| 터미널에 넣기 | 명령어를 터미널에 넣기만 해요. **Enter는 직접** 눌러야 실행돼요. 기록을 지우는 명령어는 한 번 더 물어봐요 |
+| GitHub 로그인 (선택) | VS Code 기본 로그인 창을 써요. 명령어의 `{아이디}` 자리를 채우고, AI 질문을 계정별로 하루 60번까지 |
+| AI 선배에게 묻기 | 막힌 단계와 폴더 상태 요약(숫자만, 파일 내용 없음)을 함께 보내서 쉬운 말로 답을 받아요 |
 
-## 설치 (직접)
-1. `git-navigator-0.1.0.vsix` 파일 받기
-2. VS Code 왼쪽 확장(네모 4개) 버튼 → 오른쪽 위 `...` → **VSIX에서 설치...** → 파일 고르기
-3. 왼쪽 막대의 Git 네비게이터 아이콘 누르기
+![상황 추천](https://raw.githubusercontent.com/chuyejinn/git-navigator/main/docs/images/extension-recommend.png)
+![단계 안내](https://raw.githubusercontent.com/chuyejinn/git-navigator/main/docs/images/extension-step.png)
 
-## 개발
-```bash
-cd extension
-npm install
-npm test
-npm run package   # git-navigator-0.1.0.vsix 생성
-```
-상황·단계 내용은 `../src/data/scenarios.json` 하나만 고치면 웹사이트와 확장에 함께 반영돼요.
+## 시작하기
+1. 설치 후 왼쪽 막대의 **Git 네비게이터** 아이콘을 눌러요.
+2. 프로젝트 폴더를 열면 지금 상태와 추천 상황이 보여요.
+3. 상황을 누르고 단계를 따라가요. 명령어는 **터미널에 넣기** → 터미널에서 Enter.
+
+## 안전하게 만들었어요
+- 비밀번호나 토큰을 입력받지 않아요. 로그인은 VS Code 기본 창만 써요.
+- 명령어를 대신 실행하지 않아요. 항상 내가 Enter를 눌러요.
+- AI에 보내는 건 질문, 지금 단계, 폴더 상태 숫자 요약뿐이에요. 설정 `gitNavigator.sendRepoState`로 끌 수 있어요.
+- 로그인했을 때 서버는 GitHub에 "누구세요?"만 확인하고 토큰을 저장하지 않아요.
+
+## 설정
+| 설정 | 기본값 | 설명 |
+|---|---|---|
+| `gitNavigator.siteUrl` | `https://git-navigator-hazel.vercel.app` | AI 질문을 보낼 사이트 |
+| `gitNavigator.sendRepoState` | `true` | AI 질문에 폴더 상태 요약 함께 보내기 |
+
+## 더 보기
+- 웹사이트: https://git-navigator-hazel.vercel.app (같은 안내를 브라우저에서)
+- 소스 코드, 문제 신고: https://github.com/chuyejinn/git-navigator
