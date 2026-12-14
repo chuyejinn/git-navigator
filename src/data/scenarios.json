@@ -440,7 +440,7 @@
         "title": "기록 보기",
         "command": "git log --oneline",
         "explain": "저장한 버전 목록이 **최신순**으로 나와요.\n앞의 **7자리**가 버전 번호예요. `q`로 나가요.",
-        "expect": "a1b2c3d feat: 로그인 버튼 추가",
+        "expect": "줄마다 \"숫자·영어 7글자 + 커밋 메시지\"가 나오면 성공이에요. 글자는 사람마다 달라요.\n예: ce1c060 (HEAD -> main, origin/main) first commit\n맨 위 줄이 가장 최근 버전이에요. 괄호 안에 main과 origin/main이 같이 있으면 GitHub에도 올라간 버전이에요.",
         "errors": [
           {
             "message": "화면이 안 끝나요",
