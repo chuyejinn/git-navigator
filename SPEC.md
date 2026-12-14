@@ -122,7 +122,7 @@ alter table ask_logs enable row level security;  -- 브라우저에서 직접 �
 - Git 상태: VS Code 내장 Git 확장 API(`vscode.git`, `getAPI(1)`)로 읽기. 직접 git을 실행하지 않음.
   - 읽는 것: 저장소 있음, 브랜치, 커밋 있음, 원격(origin) 주소, 고친 파일 수, 올릴 커밋(ahead), 받을 커밋(behind), 충돌 파일 수
 - 추천 규칙 (`extension/src/recommend.ts`, 순수 함수 + 테스트):
-  1. 충돌 → `conflict` / 2. 저장소 없음 → `first-push` / 3. 원격 없음 → `first-push` / 4. 받을 커밋 → `get-code` / 5. 고친 파일·올릴 커밋 → `save-again` / 6. 기본 브랜치에서 깨끗함 → `branch` / 그 외 → `team-flow`. `undo`, `setup`은 항상 목록 아래에.
+  1. 충돌 → `conflict` / 2. 저장소 없음 → `first-push` / 3. 원격 없음 → `first-push` / 4. 받을 커밋 → `get-code` (올릴 커밋도 함께 있으면 "서로 달라짐" 안내)  / 5. 고친 파일·올릴 커밋 → `save-again` / 6. 기본 브랜치에서 깨끗함 → `branch` / 그 외 → `team-flow`. `undo`, `setup`은 항상 목록 아래에.
 - 화면: 왼쪽 활동 막대의 "Git 네비게이터" 패널(Webview). 위: 지금 상태 한 줄 + 추천 상황. 상황을 누르면 단계 1/N, 명령어, 설명, 예상 결과, 위험 경고, "터미널에 넣기", "했어요", "이전".
 - 터미널에 넣기: `terminal.sendText(명령어, false)` (Enter 안 침). `danger` 단계는 모달로 한 번 더 확인.
 - `{아이디}`, `{저장소}`는 로그인 아이디와 origin 주소(github.com/아이디/저장소)로 채움. origin이 없으면 `{저장소}`는 열린 폴더 이름. 없으면 예시 글자 (`src/lib/github.ts`의 `fill` 재사용).

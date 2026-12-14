@@ -9,6 +9,7 @@ export const T = {
     ahead: (n: number) => `안 올린 커밋 ${n}개`,
     behind: (n: number) => `받을 커밋 ${n}개`,
     noRemote: 'GitHub 연결 안 됨',
+    diverged: '내 것과 GitHub 것이 서로 달라요',
     clean: '모두 올라가 있어요',
   },
   why: {
@@ -16,6 +17,7 @@ export const T = {
     noRepo: '아직 Git을 시작하지 않은 폴더예요.',
     noRemote: 'GitHub 저장소와 아직 연결되지 않았어요.',
     behind: (n: number) => `GitHub에 내가 아직 안 받은 버전이 ${n}개 있어요. 먼저 받아요.`,
+    diverged: '내 노트북과 GitHub에 서로 다른 버전이 있어요. 받아서 합친 뒤 올려요. 이미 올린 커밋을 --amend나 reset으로 바꿨다면, 받기 전에 AI에게 먼저 물어보세요.',
     changes: (n: number) => `고친 파일이 ${n}개 있어요. 저장하고 올릴 차례예요.`,
     ahead: '저장(commit)은 했는데 아직 GitHub에 안 올렸어요.',
     onMain: '모두 올라가 있어요. 새 작업은 브랜치를 만들어서 해 봐요.',

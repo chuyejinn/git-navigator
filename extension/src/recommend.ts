@@ -12,6 +12,7 @@ function top(s: GitState): Pick | undefined {
   if (s.conflicts) return { id: 'conflict', reason: T.why.conflict(s.conflicts) };
   if (!s.repo) return { id: 'first-push', reason: T.why.noRepo };
   if (!s.remoteUrl) return { id: 'first-push', reason: T.why.noRemote };
+  if (s.behind && s.ahead) return { id: 'get-code', reason: T.why.diverged };
   if (s.behind) return { id: 'get-code', reason: T.why.behind(s.behind) };
   if (s.changes) return { id: 'save-again', reason: T.why.changes(s.changes) };
   if (s.ahead || (s.hasCommits && !s.upstream)) return { id: 'save-again', reason: T.why.ahead };

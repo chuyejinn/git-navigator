@@ -31,6 +31,7 @@ export function describe(s: GitState): string {
   if (s.changes) parts.push(T.state.changes(s.changes));
   if (s.ahead) parts.push(T.state.ahead(s.ahead));
   if (s.behind) parts.push(T.state.behind(s.behind));
+  if (s.ahead && s.behind) parts.push(T.state.diverged);
   if (!s.remoteUrl) parts.push(T.state.noRemote);
   else if (!s.changes && !s.ahead && !s.behind && !s.conflicts) parts.push(T.state.clean);
   return parts.join(' · ');

@@ -26,6 +26,12 @@ group('추천 규칙 (SPEC 5-3)', () => {
   it('원격이 없으면 처음 올리기', () => expect(first(repo({ remoteUrl: undefined })).id).toBe('first-push'));
   it('충돌이 가장 먼저', () => expect(first(repo({ conflicts: 2, changes: 3, behind: 1 })).id).toBe('conflict'));
   it('받을 커밋이 있으면 받기', () => expect(first(repo({ behind: 2, changes: 1 })).id).toBe('get-code'));
+  it('서로 달라졌으면 받기 + 따로 안내', () => {
+    const p = first(repo({ ahead: 1, behind: 1 }));
+    expect(p.id).toBe('get-code');
+    expect(p.reason).toContain('서로 다른');
+    expect(describe(repo({ ahead: 1, behind: 1 }))).toContain('서로 달라요');
+  });
   it('고친 파일이 있으면 다시 올리기', () => expect(first(repo({ changes: 3 })).id).toBe('save-again'));
   it('안 올린 커밋이 있으면 다시 올리기', () => expect(first(repo({ ahead: 1 })).id).toBe('save-again'));
   it('upstream 없이 커밋만 있으면 다시 올리기', () => expect(first(repo({ upstream: false })).id).toBe('save-again'));
