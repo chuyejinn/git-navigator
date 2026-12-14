@@ -62,7 +62,7 @@
       ${st.danger ? `<div class="danger"><strong>${esc(T.danger)}</strong>${st.dangerNote ? rich(st.dangerNote) : ''}</div>` : ''}
       ${st.command ? `<pre class="cmd">${esc(st.command)}</pre>
         <div class="row"><button data-act="terminal">${esc(T.toTerminal)}</button><button class="secondary" data-act="copy">${esc(T.copy)}</button></div>` : ''}
-      ${st.command && /^cd\s/.test(st.command) ? `<div class="note">${esc(T.cdHere)}</div>` : ''}
+      ${st.command === 'cd 프로젝트폴더' ? `<div class="note">${esc(T.cdHere)}</div>` : ''}
       ${st.web ? `<div class="note">${esc(T.web)}</div><div class="row"><button data-act="open" data-url="${esc(ghUrl)}">${esc(T.openGitHub)}</button></div>` : ''}
       <div class="explain">${rich(st.explain)}</div>
       ${st.analogy ? `<div class="analogy">${inline(st.analogy)}</div>` : ''}
