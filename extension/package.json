@@ -1,8 +1,8 @@
 {
   "name": "git-navigator-kr",
   "displayName": "Git 네비게이터",
-  "description": "Git 초보를 위한 길찾기. 지금 폴더의 Git 상태를 읽어 할 일을 추천하고, 따라 칠 명령어와 쉬운 말로 한 단계씩 안내해요.",
-  "version": "1.0.0",
+  "description": "Git 초보를 위한 길찾기. 지금 폴더의 Git 상태를 읽어 할 일을 추천하고, 따라 칠 명령어를 쉬운 말로 한 단계씩 안내해요.",
+  "version": "1.0.1",
   "publisher": "chuyejinn",
   "license": "MIT",
   "pricing": "Free",

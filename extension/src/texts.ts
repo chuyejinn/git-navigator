@@ -58,6 +58,9 @@ export const T = {
     refresh: '새로 보기',
   },
   msg: {
+    untrustedWorkspace: '신뢰하지 않는 작업 공간에서는 터미널 명령어를 전달할 수 없어요.',
+    commandNotAllowed: '허용되지 않은 명령어는 터미널로 전달할 수 없어요.',
+    askLength: '질문은 1자 이상 1,000자 이하로 입력해 주세요.',
     dangerConfirm: '이 명령어는 기록을 지우거나 덮어쓸 수 있어요. 그래도 터미널에 넣을까요? (Enter는 직접 눌러야 실행돼요)',
     dangerYes: '넣기',
     terminalName: 'Git 네비게이터',

@@ -486,7 +486,7 @@ window.T=${ui}
     // 신뢰하지 않는 작업 공간에서는 차단
     if (!vscode.workspace.isTrusted) {
       vscode.window.showWarningMessage(
-        '신뢰하지 않는 작업 공간에서는 터미널 명령어를 전달할 수 없어요.'
+        T.msg.untrustedWorkspace
       );
 
       return;
@@ -500,7 +500,7 @@ window.T=${ui}
 
     if (!safeCommand) {
       vscode.window.showWarningMessage(
-        '허용되지 않은 명령어는 터미널로 전달할 수 없어요.'
+        T.msg.commandNotAllowed
       );
 
       return;
@@ -563,7 +563,7 @@ window.T=${ui}
         m.question.length > 1000
       ) {
         throw new Error(
-          '질문은 1자 이상 1,000자 이하로 입력해 주세요.'
+          T.msg.askLength
         );
       }
 
