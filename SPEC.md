@@ -174,7 +174,7 @@ grant execute on function public.reserve_ask(...) to service_role;
   - 허용 주소 (v0.9): 공식 주소, 또는 개발용 `http://localhost`, `http://127.0.0.1`(토큰 안 보냄)만. 다른 https 주소, 주소 속 아이디/비밀번호, 공식 주소를 흉내 낸 주소는 막음. `fetch`는 `redirect: 'error'`(다른 곳으로 넘기면 실패), 30초 시간 제한.
   - 질문은 1~1000자. Git 상태 요약은 `gitNavigator.sendRepoState`가 켜져 있을 때만 `repo`로 보냄. **기본값 꺼짐(v0.9, 전에는 켜짐)**. 두 설정 모두 `scope: application`(작업 공간 설정 파일로 못 바꾸게).
   - 주의: 패널의 체크박스를 누르면 확장이 `sendRepoState` 설정을 바꿈. 이것이 동의 흐름으로 충분한지, 작업 공간 설정 제한이 실제로 되는지는 아직 확인 안 함.
-- 화면 글자(버튼, 상태 문구)는 `extension/src/texts.ts`에만. (v0.9 보안 경고 문구 3개가 지금 `extension.ts`에 직접 들어가 있음. 옮기기 필요)
+- 화면 글자(버튼, 상태 문구)는 `extension/src/texts.ts`에만. 
 - 배포: `npm run package`로 `.vsix` 만들기 → VS Code 마켓플레이스 관리 페이지(marketplace.visualstudio.com/manage)에 publisher `chuyejinn`, 이름 `git-navigator-kr`(마켓 확장 ID `chuyejinn.git-navigator-kr`, `git-navigator`는 이미 다른 사람이 써서)로 직접 업로드 (토큰 없이 웹 업로드). 마켓용 `extension/README.md`(이미지는 GitHub raw https 주소), `CHANGELOG.md`, `LICENSE`(MIT), 아이콘은 PNG 128px. 새 버전은 `version`을 올리고 같은 화면에서 Update.
 
 ## 5-4. GitHub 로그인 (선택, FR-022·FR-024)
@@ -238,6 +238,7 @@ Home(인사 + 한 줄 비유 + 검색창 + 자주 막히는 곳 버튼 4개(`hom
 - [ ] 위험 확인 창, 신뢰하지 않는 작업 공간 차단을 실제 VS Code에서 확인
 - [ ] PowerShell 5.1에서 `&&` 명령어를 단계로 나누기
 - [ ] 개인정보 안내 문구 (FR-029)
-- [ ] 보안 경고 문구를 `extension/src/texts.ts`로 옮기기
-- [ ] `.vsix` 다시 만들고 내용 확인 → 마켓플레이스 1.0.1
+- [x] 보안 경고 문구를 `extension/src/texts.ts`로 옮기기
+- [x] `git-navigator-kr-1.0.1.vsix` 만들고 내용 확인 (11개 파일, 키 없음, 공식 주소·리다이렉트 차단·작업 공간 신뢰 검사 포함, 상태 보내기 기본 false)
+- [ ] 마켓플레이스에 1.0.1 업로드
 - [ ] 이 코드로 Vercel 재배포 (사용자 승인 후)
