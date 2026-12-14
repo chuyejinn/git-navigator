@@ -16,7 +16,7 @@ export default function Tips() {
   return (
     <>
       <h1>실무 규칙</h1>
-      <p className="lead">10년 동안 개발하면서 매일 지키는 것들만 모았어요.</p>
+      <p className="lead">실제로 개발할 때 꼭 알아야 할 규칙만 모았어요.</p>
 
       <h2>언제 커밋하고, 언제 푸시하나</h2>
       <div className="tabs" role="tablist" aria-label="언제 커밋하고, 언제 푸시하나" onKeyDown={onKey}>
