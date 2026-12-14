@@ -79,7 +79,7 @@
     "analogy": "\"v4: v3 내용 취소\" 새 버전 저장",
     "lines": [
       { "cmd": "git log --oneline", "note": "되돌릴 버전 번호 찾기" },
-      { "cmd": "git revert a1b2c3d", "note": "취소하는 새 커밋 만들기" }
+      { "cmd": "git revert 커밋번호", "note": "취소하는 새 커밋 만들기" }
     ]
   },
   {

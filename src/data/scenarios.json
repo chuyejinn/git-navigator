@@ -457,10 +457,10 @@
       },
       {
         "title": "이미 push 했을 때: 안전하게 되돌리기",
-        "command": "git revert a1b2c3d",
-        "explain": "그 버전을 지우는 게 아니라 \"그거 취소함\"이라는 **새 버전을 저장**해요.\n기록이 남아서 **안전해요**.",
+        "command": "git revert 커밋번호",
+        "explain": "그 버전을 지우는 게 아니라 \"그거 취소함\"이라는 **새 버전을 저장**해요.\n기록이 남아서 **안전해요**.\n`커밋번호` 자리에 1단계 `git log --oneline`에서 본 **취소할 버전의 앞 7글자**(예: `ce1c060`)를 넣어요.",
         "analogy": "\"v4: v3 내용 취소\" 새 버전 저장",
-        "expect": "편집 화면이 뜨면 :wq 를 치고 Enter (메시지 그대로 저장)",
+        "expect": "편집 화면이 뜨면 메시지를 그대로 두고 저장하고 닫아요.\n검은 화면(vim)이면 :wq 를 치고 Enter, 메모장이면 저장(Ctrl+S) 후 창 닫기.\n[main 1234abc] Revert \"...\" 처럼 나오면 성공이에요.",
         "errors": [
           {
             "message": "bad revision / unknown revision",
