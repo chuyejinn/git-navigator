@@ -148,6 +148,7 @@ alter table ask_logs enable row level security;  -- 브라우저에서 직접 �
   - `GET /api/auth?code&state` (callback) → state가 쿠키와 같은지 확인 → 서버에서 code를 토큰으로 바꿈 → `GET api.github.com/user`로 번호·아이디 확인 → 토큰은 버리고 `gn_session` 쿠키(HttpOnly, SameSite=Lax, https면 Secure, 30일)에 `{id, login, exp}` + HMAC 서명(`SESSION_SECRET`) → `back` 화면으로. 실패하면 `/?login=fail#/...`
   - `GET /api/auth?step=me` → `{ enabled, login, limit, loginLimit }`, `POST /api/auth?step=logout` → 쿠키 지우기
   - `back`은 `#/영문·숫자·-/`만 허용 (다른 사이트로 보내지 못하게)
+- 웹 화면: 위쪽 막대 오른쪽에 "GitHub 로그인" 버튼(`src/components/LoginButton.tsx`). 로그인하면 내 GitHub 사진 + 아이디, 누르면 하루 질문 수와 로그아웃. AI 질문 칸에는 하루 몇 번까지인지만 글로 보여 줌
 - 확장: VS Code 로그인 토큰을 `Authorization: Bearer`로 보냄 → 서버가 GitHub에 확인 (5-3)
 - `/api/ask`는 Bearer → 쿠키 순으로 확인하고, 안 되면 로그인 안 한 것처럼 처리 (`api/_session.ts`)
 - 환경변수: `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`, `SESSION_SECRET` (셋 다 있어야 로그인 켜짐), 선택 `LOGIN_DAILY_LIMIT`(60), `SITE_URL`(callback 주소 고정)

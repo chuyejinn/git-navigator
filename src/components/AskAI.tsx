@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { ask } from '../lib/ask';
-import { loginFailed, loginUrl, logout, me, type Me } from '../lib/auth';
+import { useMe } from './useMe';
 import { repoSummary, validRepo, validUser, type Vars } from '../lib/github';
 import Answer from './Answer';
 
@@ -16,16 +16,7 @@ export default function AskAI({ scenarioId, stepIndex, placeholder, startOpen, i
   const [answer, setAnswer] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
-  const [who, setWho] = useState<Me | null>(null);
-
-  useEffect(() => {
-    if (open) me().then(setWho);
-  }, [open]);
-
-  const signOut = async () => {
-    await logout();
-    setWho(await me());
-  };
+  const [who] = useMe();
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -63,20 +54,9 @@ export default function AskAI({ scenarioId, stepIndex, placeholder, startOpen, i
       />
       {who?.enabled && (
         <p className="ask-login">
-          {who.login ? (
-            <>
-              {who.login}님으로 로그인됨 · 하루 {who.loginLimit}번{' '}
-              <button type="button" className="link" onClick={signOut}>
-                로그아웃
-              </button>
-            </>
-          ) : (
-            <>
-              하루 {who.limit}번까지 물어볼 수 있어요.{' '}
-              <a href={loginUrl(location.hash)}>GitHub로 로그인하면 {who.loginLimit}번</a>
-              {loginFailed(location.search) && <span className="error"> 로그인하지 못했어요. 다시 눌러 주세요.</span>}
-            </>
-          )}
+          {who.login
+            ? `${who.login}님으로 로그인됨 · 하루 ${who.loginLimit}번까지 물어볼 수 있어요.`
+            : `하루 ${who.limit}번까지 물어볼 수 있어요. 오른쪽 위 "GitHub 로그인"을 하면 ${who.loginLimit}번까지 돼요.`}
         </p>
       )}
       {canShare && (
