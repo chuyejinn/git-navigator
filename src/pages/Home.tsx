@@ -37,7 +37,7 @@ export default function Home({ saved }: { saved: Saved }) {
     if (!picked || !h) return;
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
     h.focus({ preventScroll: true });
-    h.scrollIntoView({ block: 'start', behavior: calm ? 'auto' : 'smooth' });
+    h.closest('section')?.scrollIntoView({ block: 'start', behavior: calm ? 'auto' : 'smooth' });
   }, [picked]);
 
   const search = (e: React.FormEvent) => {
@@ -171,7 +171,7 @@ export default function Home({ saved }: { saved: Saved }) {
             </>
           ) : (
             <>
-              <p className="result-lead">찾은 길</p>
+              <p className="result-lead">AI 선배에게 물어봐요</p>
               <h2 ref={resultRef} tabIndex={-1}>맞는 길찾기를 못 찾았어요</h2>
               <p className="muted-text">적은 내용 그대로 AI 선배에게 물어볼 수 있어요.</p>
               <AskAI key={picked.query} startOpen initial={picked.query} />

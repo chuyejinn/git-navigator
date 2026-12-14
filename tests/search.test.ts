@@ -5,6 +5,7 @@ import { scenarios } from '../src/lib/data';
 describe('홈 검색', () => {
   it('rejected 에러는 push가 안 돼요로', () => {
     expect(findGoal('push 했더니 rejected 라고 떠요')?.id).toBe('push-rejected');
+    expect(findGoal('error: failed to push some refs to github')?.id).toBe('push-rejected');
   });
   it('충돌, 되돌리기, 설정', () => {
     expect(findGoal('CONFLICT 났어요')?.id).toBe('conflict');

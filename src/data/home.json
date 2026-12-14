@@ -34,7 +34,7 @@
     "id": "push-rejected",
     "chip": "올리기(push)가 안 돼요",
     "label": "push가 안 돼요",
-    "keywords": ["rejected", "fetch first", "non-fast-forward", "push 안", "push가 안", "푸시 안", "푸시가 안", "no upstream", "tracking information"],
+    "keywords": ["rejected", "failed to push", "some refs", "fetch first", "non-fast-forward", "push 안", "push가 안", "푸시 안", "푸시가 안", "no upstream", "tracking information"],
     "scenarioId": "save-again",
     "stepIndex": 4,
     "title": "고친 코드 다시 올리기, 5단계",
