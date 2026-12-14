@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>시안 C · 따뜻한 학습 지도</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--bg:#faf6ef;--card:#fff;--ink:#1f1b16;--ink2:#5a5148;--mute:#948a7e;--line:#ece4d8;--acc:#e8590c;--acc2:#c2470a;--accw:#fdebdc;--ok:#2f9e6b;--okw:#e4f4ec}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 'Pretendard Variable',Pretendard,sans-serif;color:var(--ink);background:var(--bg);letter-spacing:-.01em}
+a{color:inherit;text-decoration:none}h1,h2,h3,p{margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding:0 32px}
+.bar{display:flex;align-items:center;gap:28px;height:68px}
+.logo{font-weight:800;font-size:19px;display:flex;align-items:center;gap:8px}.logo i{width:28px;height:28px;border-radius:50%;background:var(--acc);display:grid;place-items:center;color:#fff;font-style:normal;font-size:15px}
+nav{display:flex;gap:6px}nav a{padding:8px 14px;border-radius:999px;color:var(--ink2);font-weight:500;font-size:15px}nav a.on{background:var(--ink);color:#fff}
+.me{margin-left:auto;display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 14px 4px 4px;font-size:14px;font-weight:600}.me i{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#ffb37a,#e8590c)}
+.top{display:grid;grid-template-columns:1.25fr .75fr;gap:20px;padding:36px 0 20px}
+.hello{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:36px}
+.hello .hi{font-size:15px;color:var(--mute);font-weight:600}
+h1{font-size:38px;line-height:1.25;letter-spacing:-.035em;margin:8px 0 22px}
+.search{display:flex;gap:8px;background:var(--bg);border-radius:16px;padding:6px}.search input{flex:1;border:0;background:none;font:inherit;padding:0 14px;outline:none;font-size:16px}
+.search button{height:48px;padding:0 22px;border:0;border-radius:12px;background:var(--acc);color:#fff;font:inherit;font-weight:700}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.chips span{font-size:14px;background:var(--accw);color:var(--acc2);padding:5px 12px;border-radius:999px;font-weight:600}
+.cont{background:var(--ink);color:#fff;border-radius:24px;padding:28px;display:grid;align-content:space-between;gap:18px}
+.cont .k{font-size:13px;opacity:.6;font-weight:600}.cont h3{font-size:22px;line-height:1.35;margin-top:6px}
+.ring{display:flex;align-items:center;gap:14px}.ring svg{width:64px;height:64px}.ring b{font-size:15px}.ring span{display:block;font-size:13px;opacity:.6}
+.cont a{display:flex;justify-content:center;align-items:center;height:48px;border-radius:14px;background:var(--acc);font-weight:700}
+.path{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:32px 36px;margin:0 0 20px}
+.path-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:26px}.path-h h2{font-size:22px;letter-spacing:-.03em}.path-h span{color:var(--mute);font-size:14px}
+.road{display:grid;grid-template-columns:repeat(8,1fr);position:relative}
+.road:before{content:'';position:absolute;left:6%;right:6%;top:22px;height:4px;border-radius:4px;background:repeating-linear-gradient(90deg,var(--line) 0 10px,transparent 10px 16px)}
+.road:after{content:'';position:absolute;left:6%;width:31%;top:22px;height:4px;border-radius:4px;background:var(--ok)}
+.st{position:relative;z-index:1;display:grid;justify-items:center;text-align:center;gap:10px;padding:0 4px}
+.dot{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:#fff;border:3px solid var(--line);color:var(--mute)}
+.st.done .dot{background:var(--ok);border-color:var(--ok);color:#fff}.st.now .dot{background:var(--acc);border-color:var(--acc);color:#fff;box-shadow:0 0 0 6px var(--accw)}
+.st h3{font-size:14px;line-height:1.35}.st p{font-size:12px;color:var(--mute)}.st.now h3{color:var(--acc2)}
+.st.warn .dot{border-color:#f5c9a8}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:56px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px}
+.box h2{font-size:20px;margin-bottom:6px}.box p{color:var(--ink2);font-size:15px;margin-bottom:18px}
+.ask{background:var(--bg);border-radius:14px;padding:14px 16px;color:var(--mute);font-size:15px;min-height:70px}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:13px;color:var(--mute)}.row b{background:var(--ink);color:#fff;border-radius:10px;padding:8px 16px;font-size:14px}
+.vs{display:flex;gap:14px;align-items:center}.vs i{width:52px;height:52px;border-radius:14px;background:#1e3a8a;flex:none;display:grid;place-items:center;color:#fff;font-style:normal;font-weight:800}
+.inst{display:inline-block;margin-top:18px;background:var(--acc);color:#fff;padding:10px 16px;border-radius:12px;font-weight:700;font-size:14px}
+@media(max-width:720px){.wrap{padding:0 16px}nav{display:none}.top,.duo{grid-template-columns:1fr}h1{font-size:28px}.hello,.path,.box{padding:22px;border-radius:20px}
+.road{grid-template-columns:1fr;gap:14px}.road:before,.road:after{display:none}.st{grid-template-columns:40px 1fr;justify-items:start;text-align:left;align-items:center;gap:12px}.dot{width:40px;height:40px}.st p{grid-column:2}}
+.hero>*,.top>*,.duo>*,.demo>*{min-width:0}input{min-width:0;width:100%}
+</style></head><body>
+<div class="wrap bar"><a class="logo"><i>G</i>Git 네비게이터</a><nav><a class="on">홈</a><a>길찾기</a><a>큰 그림</a><a>용어</a><a>AI 질문</a></nav><a class="me"><i></i>chuyejinn</a></div>
+<main class="wrap">
+<section class="top">
+<div class="hello"><p class="hi">안녕하세요, chuyejinn님 👋</p><h1>오늘은 어디서<br>막혔나요?</h1>
+<div class="search"><input placeholder="에러를 붙여넣거나, 하고 싶은 일을 적어요"><button>길 찾기</button></div>
+<div class="chips"><span>push가 안 돼요</span><span>충돌이 났어요</span><span>실수 되돌리기</span><span>브랜치 만들기</span></div></div>
+<div class="cont"><div><p class="k">이어서 하기</p><h3>고친 코드 다시 올리기<br>4단계: 공유 드라이브에 올리기</h3></div>
+<div class="ring"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="none" stroke="#3a332c" stroke-width="4"/><circle cx="18" cy="18" r="15" fill="none" stroke="#e8590c" stroke-width="4" stroke-dasharray="35 95" stroke-linecap="round" transform="rotate(-90 18 18)"/></svg><div><b>8개 중 2개 완료</b><span>하나 더 하면 기본기 끝!</span></div></div>
+<a>이어서 하기 →</a></div>
+</section>
+<section class="path"><div class="path-h"><h2>나의 Git 지도</h2><span>왼쪽부터 차례로 가면 좋아요</span></div>
+<div class="road">
+<a class="st done"><span class="dot">✓</span><h3>처음 설정</h3><p>5단계</p></a>
+<a class="st done"><span class="dot">✓</span><h3>처음 올리기</h3><p>8단계</p></a>
+<a class="st now"><span class="dot">3</span><h3>다시 올리기</h3><p>3/5 진행 중</p></a>
+<a class="st"><span class="dot">4</span><h3>코드 받기</h3><p>3단계</p></a>
+<a class="st"><span class="dot">5</span><h3>브랜치</h3><p>7단계</p></a>
+<a class="st"><span class="dot">6</span><h3>충돌 해결</h3><p>6단계</p></a>
+<a class="st warn"><span class="dot">7</span><h3>되돌리기</h3><p>주의 필요</p></a>
+<a class="st"><span class="dot">8</span><h3>실무 흐름</h3><p>9단계</p></a>
+</div></section>
+<section class="duo">
+<div class="box"><h2>AI 선배에게 물어보기</h2><p>막힌 단계와 함께 보내면 쉬운 말로 답해 줘요.</p><div class="ask">예: git push 했더니 rejected 라고 떠요. 어떻게 해요?</div><div class="row"><span>오늘 60번 중 3번 사용</span><b>질문하기</b></div></div>
+<div class="box"><h2>VS Code에서도 써요</h2><p>폴더 상태를 읽고 지금 할 일을 추천해요. 명령어는 터미널에 넣기만, Enter는 내가.</p><div class="vs"><i>VS</i><div><b>Git 네비게이터</b><br><span style="color:var(--mute);font-size:14px">마켓에서 무료 설치</span></div></div><a class="inst">VS Code에서 설치</a></div>
+</section>
+</main></body></html>

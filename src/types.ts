@@ -21,6 +21,7 @@ export type Step = {
 export type Scenario = {
   id: string;
   title: string;
+  short: string; // 홈 '나의 Git 지도'에 쓰는 짧은 이름
   level: 'solo' | 'team';
   summary: string;
   steps: Step[];
@@ -51,9 +52,10 @@ export type Rule = { title: string; items: string[] };
 
 export type Guides = {
   places: PlaceInfo[];
+  pullBack: string; // 큰 그림 아래 ← pull 화살표 옆 말
   commitWhen: Rule[];
   messageTypes: { type: string; meaning: string; example: string }[];
   badMessages: string[];
-  donts: { title: string; why: string }[];
+  donts: { title: string; why: string; instead: string }[];
   errors: { error: string; meaning: string; fix: string }[];
 };

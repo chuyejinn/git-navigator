@@ -10,9 +10,6 @@ export default function BigPicture() {
         Git이 헷갈리는 이유는 대부분 "지금 내 코드가 어디 있는지" 모르기 때문이에요. 조별과제 보고서로 생각해 봐요.
       </p>
       <PlaceMap />
-      <p className="note">
-        반대로 공유 드라이브의 최신본을 받아 올 땐 <code>git pull</code>을 써요.
-      </p>
       <table>
         <thead>
           <tr>

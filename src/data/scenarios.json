@@ -2,6 +2,7 @@
   {
     "id": "setup",
     "title": "Git 처음 설정하기",
+    "short": "처음 설정",
     "level": "solo",
     "summary": "컴퓨터에 내 이름표를 붙여요. 딱 한 번만 하면 돼요.",
     "steps": [
@@ -62,6 +63,7 @@
   {
     "id": "first-push",
     "title": "내 코드를 GitHub에 처음 올리기",
+    "short": "처음 올리기",
     "level": "solo",
     "summary": "내 노트북에만 있던 프로젝트를 공유 드라이브(GitHub)에 처음 올려요.",
     "steps": [
@@ -206,6 +208,7 @@
   {
     "id": "save-again",
     "title": "고친 코드 다시 올리기",
+    "short": "다시 올리기",
     "level": "solo",
     "summary": "가장 많이 하는 일! 고치고, 고르고, 저장하고, 올리기.",
     "steps": [
@@ -284,6 +287,7 @@
   {
     "id": "get-code",
     "title": "GitHub 코드 내 컴퓨터로 받기",
+    "short": "코드 받기",
     "level": "solo",
     "summary": "처음엔 clone으로 통째로, 그다음부턴 pull로 새로 바뀐 것만 받아요.",
     "steps": [
@@ -341,6 +345,7 @@
   {
     "id": "branch",
     "title": "브랜치 만들어서 따로 작업하기",
+    "short": "따로 작업",
     "level": "team",
     "summary": "최종본(main)을 건드리지 않고 내 파트만 따로 작업해요.",
     "steps": [
@@ -433,6 +438,7 @@
   {
     "id": "undo",
     "title": "실수한 커밋 되돌리기",
+    "short": "되돌리기",
     "level": "solo",
     "summary": "이미 올렸는지, 아직 안 올렸는지에 따라 방법이 달라요.",
     "steps": [
@@ -485,6 +491,7 @@
   {
     "id": "conflict",
     "title": "충돌(conflict) 해결하기",
+    "short": "충돌 해결",
     "level": "team",
     "summary": "둘이 같은 줄을 다르게 고쳤을 때, 어떤 걸 남길지 내가 정해요.",
     "steps": [
@@ -537,6 +544,7 @@
   {
     "id": "team-flow",
     "title": "실무 하루 흐름 따라 하기",
+    "short": "실무 흐름",
     "level": "team",
     "summary": "회사에서 제일 많이 쓰는 방식(GitHub Flow). main에는 절대 직접 올리지 않아요.",
     "steps": [
