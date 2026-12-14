@@ -2,7 +2,7 @@
   "name": "git-navigator",
   "displayName": "Git 네비게이터",
   "description": "지금 내 폴더의 Git 상태를 보고, 따라 칠 명령어를 한 단계씩 쉬운 말로 안내해요.",
-  "version": "0.1.13",
+  "version": "0.2.0",
   "publisher": "chuyejinn",
   "repository": { "type": "git", "url": "https://github.com/chuyejinn/git-navigator" },
   "engines": { "vscode": "^1.90.0" },
@@ -33,8 +33,8 @@
       "properties": {
         "gitNavigator.siteUrl": {
           "type": "string",
-          "default": "",
-          "description": "AI 질문에 쓸 Git 네비게이터 사이트 주소 (예: https://git-navigator.vercel.app)"
+          "default": "https://git-navigator-hazel.vercel.app",
+          "description": "AI 질문에 쓸 Git 네비게이터 사이트 주소"
         },
         "gitNavigator.sendRepoState": {
           "type": "boolean",
