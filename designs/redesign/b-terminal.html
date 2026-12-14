@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>시안 B · 다크 터미널</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0e1116;--bg2:#151a21;--bg3:#1c222b;--line:#262d38;--ink:#e9edf3;--ink2:#aab3c0;--mute:#6d7685;--acc:#7ee2b8;--acc2:#4fd1a0;--warn:#ffb86b;--mono:'JetBrains Mono',ui-monospace,monospace}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 'Pretendard Variable',Pretendard,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:inherit;text-decoration:none}h1,h2,h3,p{margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding:0 32px}
+header{border-bottom:1px solid var(--line)}.bar{display:flex;align-items:center;gap:28px;height:60px}
+.logo{font:700 16px var(--mono);color:var(--acc)}.logo span{color:var(--ink)}
+nav{display:flex;gap:22px;font-size:14px;color:var(--ink2)}nav a.on{color:var(--ink)}
+.login{margin-left:auto;font:500 13px var(--mono);border:1px solid var(--line);padding:7px 12px;border-radius:8px;color:var(--ink)}
+.hero{padding:80px 0 56px;display:grid;gap:22px;justify-items:start}
+.badge{font:12px var(--mono);color:var(--acc);border:1px solid #2c4a3f;background:#11221c;padding:4px 10px;border-radius:6px}
+h1{font-size:52px;line-height:1.15;letter-spacing:-.04em;font-weight:700;max-width:820px}h1 span{color:var(--acc)}
+.lead{font-size:18px;color:var(--ink2);max-width:640px}
+.prompt{width:100%;max-width:820px;display:flex;align-items:center;gap:12px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:0 8px 0 18px;height:60px;font:16px var(--mono)}
+.prompt b{color:var(--acc)}.prompt input{flex:1;background:none;border:0;color:var(--ink);font:inherit;outline:none}.prompt input::placeholder{color:var(--mute)}
+.prompt button{height:44px;padding:0 18px;border:0;border-radius:8px;background:var(--acc);color:#0b1a14;font:700 14px var(--mono)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chips span{font:13px var(--mono);color:var(--ink2);border:1px solid var(--line);border-radius:6px;padding:4px 10px}
+.demo{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:16px 0 64px}
+.demo>div{padding:24px}.demo .l{background:var(--bg2);border-right:1px solid var(--line)}
+.lbl{font:12px var(--mono);color:var(--mute);margin-bottom:12px}
+.err{font:14px/1.8 var(--mono);color:#ff8b8b}.err i{color:var(--mute);font-style:normal}
+.fix{font:14px/2 var(--mono)}.fix .c{color:var(--mute)}.fix b{color:var(--acc);font-weight:500}
+.say{margin-top:14px;font-size:14px;color:var(--ink2);border-left:2px solid var(--acc);padding-left:12px}
+h2{font-size:22px;letter-spacing:-.02em;margin-bottom:16px}h2 small{font:13px var(--mono);color:var(--mute);margin-left:8px}
+.list{border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.item{display:grid;grid-template-columns:44px 1fr 220px 90px;align-items:center;gap:16px;padding:16px 22px;border-top:1px solid var(--line)}.item:first-child{border-top:0}.item:hover{background:var(--bg2)}
+.item .no{font:13px var(--mono);color:var(--mute)}.item h3{font-size:16px;font-weight:600}.item p{font-size:13px;color:var(--mute)}
+.item code{font:13px var(--mono);color:var(--acc)}.item .st{font:12px var(--mono);color:var(--ink2);text-align:right}
+.item.d code{color:var(--warn)}.item .ok{color:var(--acc)}
+.ext{margin:64px 0;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;background:linear-gradient(135deg,#132820,#0f1a17);border:1px solid #234236;border-radius:18px;padding:40px}
+.ext h2{font-size:28px;margin:0 0 10px}.ext p{color:var(--ink2);margin-bottom:22px}
+.btn{display:inline-flex;align-items:center;height:44px;padding:0 18px;border-radius:8px;background:var(--acc);color:#0b1a14;font-weight:700}
+.vs{background:#181a1f;border:1px solid #2b2f37;border-radius:10px;padding:14px;font-size:13px}
+.vs .t{font:11px var(--mono);color:var(--mute);margin-bottom:8px}.vs .r{padding:9px 11px;border-radius:7px;background:#20232a;margin-top:6px;color:var(--ink2)}.vs .r.on{border:1px solid var(--acc);color:var(--ink)}
+footer{border-top:1px solid var(--line);padding:24px 0;font:13px var(--mono);color:var(--mute)}
+@media(max-width:720px){.wrap{padding:0 18px}nav{display:none}h1{font-size:32px}.hero{padding:40px 0 28px}.demo,.ext{grid-template-columns:1fr}.demo .l{border-right:0;border-bottom:1px solid var(--line)}.item{grid-template-columns:28px 1fr 60px}.item code{display:none}.ext{padding:24px}.vs{display:none}.prompt{height:54px;padding-left:12px}.prompt button{padding:0 12px}}
+.hero>*,.top>*,.duo>*,.demo>*{min-width:0}input{min-width:0;width:100%}
+</style></head><body>
+<header><div class="wrap bar"><a class="logo">~/git-<span>navigator</span></a><nav><a class="on">홈</a><a>길찾기</a><a>큰 그림</a><a>용어</a><a>실무 규칙</a><a>AI 질문</a></nav><a class="login">⌥ GitHub 로그인</a></div></header>
+<main class="wrap">
+<section class="hero"><span class="badge">$ git help --쉬운말</span>
+<h1>터미널이 무섭다면,<br><span>한 줄씩</span> 같이 쳐요.</h1>
+<p class="lead">에러를 그대로 붙여넣으면 무슨 뜻인지, 다음에 뭘 쳐야 하는지 알려 줘요.</p>
+<div class="prompt"><b>$</b><input placeholder="에러 메시지나 하고 싶은 일을 적어요"><button>길 찾기 ↵</button></div>
+<div class="chips"><span>rejected</span><span>CONFLICT</span><span>not a git repository</span><span>처음 올리기</span></div>
+</section>
+<section class="demo"><div class="l"><div class="lbl">// 내 터미널</div><div class="err"><i>$ git push</i><br>! [rejected] main -> main (fetch first)<br>error: failed to push some refs</div></div>
+<div><div class="lbl">// 네비게이터</div><div class="fix"><div class="c"># GitHub에 내가 안 받은 새 버전이 있어요</div><div><b>$</b> git pull</div><div><b>$</b> git push</div></div><p class="say">조별과제로 치면, 최신본을 먼저 받고 내 버전을 올리기</p></div></section>
+<h2>길찾기<small>8 routes</small></h2>
+<div class="list">
+<a class="item"><span class="no">01</span><div><h3>Git 처음 설정하기</h3><p>딱 한 번, 내 이름표</p></div><code>git config</code><span class="st ok">완료 ✓</span></a>
+<a class="item"><span class="no">02</span><div><h3>내 코드 GitHub에 처음 올리기</h3><p>빈 저장소 만들고 연결</p></div><code>git init → push -u</code><span class="st ok">완료 ✓</span></a>
+<a class="item"><span class="no">03</span><div><h3>고친 코드 다시 올리기</h3><p>가장 많이 하는 일</p></div><code>add → commit → push</code><span class="st">3/5</span></a>
+<a class="item"><span class="no">04</span><div><h3>GitHub 코드 받기</h3><p>clone, pull</p></div><code>git clone</code><span class="st">0/3</span></a>
+<a class="item"><span class="no">05</span><div><h3>브랜치 만들어 따로 작업</h3><p>main은 그대로</p></div><code>git switch -c</code><span class="st">0/7</span></a>
+<a class="item d"><span class="no">06</span><div><h3>실수한 커밋 되돌리기</h3><p>기록이 바뀌는 명령어 주의</p></div><code>git revert</code><span class="st">0/4</span></a>
+<a class="item"><span class="no">07</span><div><h3>충돌 해결하기</h3><p>남길 내용 고르기</p></div><code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code><span class="st">0/6</span></a>
+<a class="item"><span class="no">08</span><div><h3>실무 하루 흐름</h3><p>GitHub Flow 10단계</p></div><code>branch → PR → merge</code><span class="st">0/9</span></a>
+</div>
+<section class="ext"><div><h2>VS Code에 그대로 붙여요</h2><p>폴더 상태를 읽고 지금 할 일을 맨 위에 추천. 명령어는 넣기만 하고 Enter는 내가.</p><a class="btn">VS Code에서 설치</a></div>
+<div class="vs"><div class="t">GIT 네비게이터 · main · 고친 파일 2</div><div class="r on">▶ 고친 코드 다시 올리기</div><div class="r">브랜치 만들어서 따로 작업하기</div><div class="r">충돌 해결하기</div></div></section>
+</main><footer><div class="wrap">// 막히면 AI 선배에게 · 로그인하면 하루 60번</div></footer>
+</body></html>
