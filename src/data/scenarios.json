@@ -345,7 +345,7 @@
   {
     "id": "branch",
     "title": "브랜치 만들어서 따로 작업하기",
-    "short": "브랜치",
+    "short": "따로 작업",
     "level": "team",
     "summary": "최종본(main)을 건드리지 않고 내 파트만 따로 작업해요.",
     "steps": [

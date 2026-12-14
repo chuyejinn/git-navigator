@@ -20,11 +20,17 @@ describe('나의 Git 지도', () => {
     expect(j.next?.scenario.id).toBe('save-again');
     expect(j.stops.find((s) => s.id === 'save-again')?.status).toBe('now');
   });
-  it('되돌리기(위험)는 다음 추천으로 고르지 않고 주의 표시', () => {
+  it('되돌리기(위험)는 건너뛰다가, 남은 게 그것뿐이면 마지막으로 추천', () => {
+    const j1 = journey({ ...empty, done: ['setup', 'first-push', 'save-again', 'get-code', 'branch'] }, scenarios);
+    expect(j1.next?.scenario.id).not.toBe('undo');
     const done = scenarios.map((s) => s.id).filter((id) => id !== 'undo');
     const j = journey({ ...empty, done }, scenarios);
-    expect(j.next).toBeUndefined();
+    expect(j.next).toMatchObject({ last: true, resume: false });
+    expect(j.next?.scenario.id).toBe('undo');
     expect(j.stops.find((s) => s.id === 'undo')?.danger).toBe(true);
+  });
+  it('다 끝내면 추천 없음', () => {
+    expect(journey({ ...empty, done: scenarios.map((s) => s.id) }, scenarios).next).toBeUndefined();
   });
   it('모든 상황에 짧은 이름이 있음', () => scenarios.forEach((s) => expect(s.short, s.id).toBeTruthy()));
 });

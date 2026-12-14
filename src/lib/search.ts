@@ -11,9 +11,11 @@ export type HomeGoal = {
   why: string;
   analogy: string;
   lines: HomeLine[];
+  chip?: string; // 있으면 홈의 '자주 막히는 곳' 버튼에 이 말로 보여요
 };
 
 export const goals = home as HomeGoal[];
+export const chips = goals.filter((g) => g.chip);
 
 // 검색어에 가장 많이, 가장 길게 맞는 키워드를 가진 상황을 고른다
 export function findGoal(query: string): HomeGoal | undefined {

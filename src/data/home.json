@@ -14,6 +14,7 @@
   },
   {
     "id": "first-push",
+    "chip": "처음 올리는 법을 몰라요",
     "label": "내 코드 처음 올리기",
     "keywords": ["처음 올", "init", "새 저장소", "remote add", "업로드", "not a git repository", "remote origin already exists", "repository not found", "src refspec", "authentication failed", "password authentication"],
     "scenarioId": "first-push",
@@ -21,14 +22,17 @@
     "why": "빈 저장소를 만들고 연결해서 올려요.",
     "analogy": "빈 공유 폴더를 만들고 첫 버전을 올리기",
     "lines": [
+      { "cmd": "cd 프로젝트폴더", "note": "내 프로젝트 폴더로 먼저 들어가기 (pwd로 확인)" },
       { "cmd": "git init", "note": "버전 기록 시작" },
       { "cmd": "git add .", "note": "저장할 파일 고르기" },
       { "cmd": "git commit -m \"first commit\"", "note": "내 폴더에 v1 저장" },
+      { "cmd": "git remote add origin https://github.com/내아이디/저장소이름.git", "note": "GitHub 빈 저장소 주소 연결 (처음 한 번)" },
       { "cmd": "git push -u origin main", "note": "공유 드라이브에 올리기" }
     ]
   },
   {
     "id": "push-rejected",
+    "chip": "올리기(push)가 안 돼요",
     "label": "push가 안 돼요",
     "keywords": ["rejected", "fetch first", "non-fast-forward", "push 안", "push가 안", "푸시 안", "푸시가 안", "no upstream", "tracking information"],
     "scenarioId": "save-again",
@@ -57,6 +61,7 @@
   },
   {
     "id": "conflict",
+    "chip": "충돌이 났어요",
     "label": "충돌이 났어요",
     "keywords": ["충돌", "conflict", "<<<<<<<", "both modified", "merge", "vim", ":wq"],
     "scenarioId": "conflict",
@@ -71,6 +76,7 @@
   },
   {
     "id": "undo",
+    "chip": "실수한 걸 되돌리고 싶어요",
     "label": "실수 되돌리기",
     "keywords": ["취소", "되돌", "revert", "reset", "실수", "amend", "bad revision", "unknown revision"],
     "scenarioId": "undo",
@@ -97,7 +103,7 @@
   },
   {
     "id": "branch",
-    "label": "브랜치로 따로 작업하기",
+    "label": "따로 작업하기 (브랜치)",
     "keywords": ["브랜치", "branch", "switch", "갈래", "pr", "pull request", "not fully merged", "already exists"],
     "scenarioId": "branch",
     "title": "브랜치 만들어서 따로 작업하기",
