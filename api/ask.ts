@@ -43,6 +43,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       .select('id', { count: 'exact', head: true })
       .eq('ip_hash', hash)
       .gte('created_at', startOfTodayKST().toISOString());
+    // 기록을 못 읽으면 질문은 막지 않고(서비스 유지) 로그에 남겨서 알아챌 수 있게 함
+    if (error) console.error('supabase count error (하루 제한이 꺼진 상태)', error.message);
     if (!error && (count ?? 0) >= DAILY_LIMIT) {
       return res.status(429).json({ error: `오늘 질문 ${DAILY_LIMIT}번을 다 썼어요. 내일 다시 물어봐 주세요!` });
     }
