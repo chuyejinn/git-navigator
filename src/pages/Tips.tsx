@@ -1,24 +1,46 @@
+import { useState } from 'react';
 import Flow from '../components/Flow';
 import { guides } from '../lib/data';
 
 export default function Tips() {
+  const [tab, setTab] = useState(0);
+  const rules = guides.commitWhen;
+  // 왼쪽/오른쪽 화살표 키로 탭 옮기기
+  const onKey = (e: React.KeyboardEvent) => {
+    const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+    if (!d) return;
+    const n = (tab + d + rules.length) % rules.length;
+    setTab(n);
+    document.getElementById(`when-tab-${n}`)?.focus();
+  };
   return (
     <>
       <h1>실무 규칙</h1>
       <p className="lead">10년 동안 개발하면서 매일 지키는 것들만 모았어요.</p>
 
       <h2>언제 커밋하고, 언제 푸시하나</h2>
-      <div className="cols">
-        {guides.commitWhen.map((r) => (
-          <div key={r.title} className="col">
-            <h3>{r.title}</h3>
-            <ul>
-              {r.items.map((x) => (
-                <li key={x}>{x}</li>
-              ))}
-            </ul>
-          </div>
+      <div className="tabs" role="tablist" aria-label="언제 커밋하고, 언제 푸시하나" onKeyDown={onKey}>
+        {rules.map((r, i) => (
+          <button
+            key={r.title}
+            id={`when-tab-${i}`}
+            type="button"
+            role="tab"
+            aria-selected={tab === i}
+            aria-controls="when-panel"
+            tabIndex={tab === i ? 0 : -1}
+            onClick={() => setTab(i)}
+          >
+            {r.title}
+          </button>
         ))}
+      </div>
+      <div className="tab-panel" id="when-panel" role="tabpanel" aria-labelledby={`when-tab-${tab}`}>
+        <ul>
+          {rules[tab].items.map((x) => (
+            <li key={x}>{x}</li>
+          ))}
+        </ul>
       </div>
 
       <h2>커밋 메시지 쓰는 법</h2>
