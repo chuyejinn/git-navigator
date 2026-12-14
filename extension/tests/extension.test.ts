@@ -92,3 +92,10 @@ group('AI 질문', () => {
     await expect(askSite('https://x.app', { question: 'q' }, f as unknown as typeof fetch)).rejects.toThrow('30번');
   });
 });
+
+group('화면 글자', () => {
+  it('Webview로 보내는 T.ui에는 함수가 없음 (JSON으로 넘어가지 않아서)', async () => {
+    const { T } = await import('../src/texts');
+    Object.entries(T.ui).forEach(([k, v]) => expect(typeof v, k).toBe('string'));
+  });
+});

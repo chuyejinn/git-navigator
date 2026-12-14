@@ -39,10 +39,10 @@ export const T = {
     verify: '제대로 됐는지 확인하려면',
     errors: '자주 나는 에러',
     danger: '위험: 기록을 지우거나 덮어써요',
-    step: (i: number, n: number) => `${i}/${n}단계`,
+    step: '{i}/{n}단계', // 화면(Webview)으로 보내므로 함수 대신 자리 글자
     signIn: 'GitHub 로그인 (선택)',
     signOut: '로그아웃',
-    signedIn: (u: string) => `${u}님으로 로그인됨`,
+    signedIn: '{u}님으로 로그인됨',
     signInWhy: '로그인하면 명령어의 아이디 자리를 채워 드려요. 비밀번호는 VS Code 로그인 창에만 넣어요.',
     ask: 'AI에게 묻기',
     askPlaceholder: '막힌 곳이나 에러 문구를 붙여 넣어 주세요',

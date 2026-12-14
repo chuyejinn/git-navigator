@@ -23,7 +23,7 @@
 
   function header() {
     const login = data.user
-      ? `<div class="login">${esc(T.signedIn(data.user))} <button class="link" data-act="signOut">${esc(T.signOut)}</button></div>`
+      ? `<div class="login">${esc(T.signedIn.replace('{u}', data.user))} <button class="link" data-act="signOut">${esc(T.signOut)}</button></div>`
       : `<div class="login"><button class="secondary" data-act="signIn">${esc(T.signIn)}</button><small>${esc(T.signInWhy)}</small></div>`;
     return `<div class="status"><span>${esc(data.status)}</span><button class="link" data-act="refresh">${esc(T.refresh)}</button></div>${login}`;
   }
@@ -50,7 +50,7 @@
     return `<button class="link" data-act="back">← ${esc(T.back)}</button>
       <h2>${esc(sc.title)}</h2>
       <div class="progress"><div style="width:${((i + 1) / sc.steps.length) * 100}%"></div></div>
-      <small>${esc(T.step(i + 1, sc.steps.length))}</small>
+      <small>${esc(T.step.replace('{i}', i + 1).replace('{n}', sc.steps.length))}</small>
       <h3>${esc(st.title)}</h3>
       ${st.danger ? `<div class="danger"><strong>${esc(T.danger)}</strong>${st.dangerNote ? rich(st.dangerNote) : ''}</div>` : ''}
       ${st.command ? `<pre class="cmd">${esc(st.command)}</pre>
