@@ -39,3 +39,5 @@ details { margin: 8px 0; }
 textarea { font: inherit; color: var(--vscode-input-foreground); background: var(--vscode-input-background); border: 1px solid var(--vscode-input-border, transparent); border-radius: 4px; padding: 6px; resize: vertical; }
 .answer { padding: 8px; border-radius: 4px; background: var(--vscode-editorWidget-background); }
 .answer.error { color: var(--vscode-errorForeground); }
+.login.signed { flex-direction: row; align-items: center; gap: 8px; }
+.note.done button { margin-top: 6px; }

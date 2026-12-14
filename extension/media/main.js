@@ -23,7 +23,7 @@
 
   function header() {
     const login = data.user
-      ? `<div class="login">${esc(T.signedIn.replace('{u}', data.user))} <button class="link" data-act="signOut">${esc(T.signOut)}</button></div>`
+      ? `<div class="login signed">${esc(T.signedIn.replace('{u}', data.user))} <button class="link" data-act="signOut">${esc(T.signOut)}</button></div>`
       : `<div class="login"><button class="secondary" data-act="signIn">${esc(T.signIn)}</button><small>${esc(T.signInWhy)}</small></div>`;
     return `<div class="status"><span>${esc(data.status)}</span><button class="link" data-act="refresh">${esc(T.refresh)}</button></div>${login}`;
   }
@@ -40,6 +40,13 @@
       </button>`;
     };
     return `${first && first.reason ? `<h3>${esc(T.recommended)}</h3>${card(first, true)}<h3>${esc(T.others)}</h3>${rest.map((p) => card(p)).join('')}` : `<h3>${esc(T.others)}</h3>${data.picks.map((p) => card(p)).join('')}`}`;
+  }
+
+  // 다 끝낸 뒤 지금 상태로 다시 고른 추천 (지금 상황과 다를 때만)
+  function nextPick(sc) {
+    const p = data.picks[0];
+    const next = p && p.reason && p.id !== sc.id && data.scenarios.find((s) => s.id === p.id);
+    return next ? `<p>${esc(p.reason)}</p><button class="wide" data-open="${esc(next.id)}">${esc(T.nextPick + next.title)}</button>` : '';
   }
 
   function guide(sc) {
@@ -66,7 +73,7 @@
         <button class="secondary" data-act="prev" ${i === 0 ? 'disabled' : ''}>${esc(T.prev)}</button>
         <button data-act="next">${esc(last ? T.finish : T.done)}</button>
       </div>
-      ${view.finished ? `<div class="note done">${esc(T.finished)}</div>` : ''}`;
+      ${view.finished ? `<div class="note done">${esc(T.finished)}${nextPick(sc)}</div>` : ''}`;
   }
 
   function askBox() {
