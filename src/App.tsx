@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import LoginButton from './components/LoginButton';
+import ThemeToggle from './components/ThemeToggle';
 import BigPicture from './pages/BigPicture';
 import Compare from './pages/Compare';
 import Glossary from './pages/Glossary';
@@ -53,7 +54,7 @@ export default function App() {
     case 'help': // 예전 주소(#/help)도 열리게
       body = <Help vars={saved.vars} />;
       break;
-    default: body = <Home />;
+    default: body = <Home saved={saved} />;
   }
 
   const current = page === 'guide' ? 'scenarios' : page === 'help' ? 'ask' : page ?? '';
@@ -61,7 +62,7 @@ export default function App() {
     <>
       <header>
         <div className="bar">
-        <a className="logo" href="#/">Git 네비게이터</a>
+        <a className="logo" href="#/"><i aria-hidden="true" />Git 네비게이터</a>
         <nav>
           {nav.map(([href, label]) => (
             <a key={href} href={'#/' + href} className={current === href ? 'on' : ''}>
@@ -69,7 +70,10 @@ export default function App() {
             </a>
           ))}
         </nav>
-        <LoginButton />
+        <div className="bar-right">
+          <ThemeToggle />
+          <LoginButton />
+        </div>
         </div>
       </header>
       <main>{body}</main>

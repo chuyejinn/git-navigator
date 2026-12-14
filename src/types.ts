@@ -21,6 +21,7 @@ export type Step = {
 export type Scenario = {
   id: string;
   title: string;
+  short: string; // 홈 '나의 Git 지도'에 쓰는 짧은 이름
   level: 'solo' | 'team';
   summary: string;
   steps: Step[];
