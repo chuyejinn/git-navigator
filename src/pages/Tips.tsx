@@ -4,6 +4,8 @@ import { guides } from '../lib/data';
 
 export default function Tips() {
   const [tab, setTab] = useState(0);
+  const [pick, setPick] = useState(0);
+  const shown = guides.messageTypes[pick];
   const rules = guides.commitWhen;
   // 왼쪽/오른쪽 화살표 키로 탭 옮기기
   const onKey = (e: React.KeyboardEvent) => {
@@ -44,29 +46,34 @@ export default function Tips() {
       </div>
 
       <h2>커밋 메시지 쓰는 법</h2>
-      <div className="msg-anatomy" aria-label="형식: 종류: 무엇을 했는지">
-        <code>
+      <div className="msg-anatomy" aria-live="polite" aria-label={`예시: ${shown.example}`}>
+        <code key={shown.type}>
           <span className="cmd wrap">git commit -m "</span>
           <span className="part type">
-            feat<small>종류</small>
+            {shown.type}
+            <small>종류</small>
           </span>
           <span className="cmd">: </span>
           <span className="part what">
-            회원가입 버튼 추가<small>무엇을 했는지</small>
+            {shown.example.slice(shown.type.length + 2)}
+            <small>무엇을 했는지</small>
           </span>
           <span className="cmd wrap">"</span>
         </code>
       </div>
 
+      <p className="msg-hint">종류를 누르면 위 예시가 바뀌어요.</p>
       <ul className="msg-types">
-        {guides.messageTypes.map((m) => (
+        {guides.messageTypes.map((m, i) => (
           <li key={m.type}>
-            <code className="type-chip">{m.type}</code>
-            <span className="meaning">{m.meaning}</span>
-            <code className="example">
-              <b>{m.type}</b>
-              {m.example.slice(m.type.length)}
-            </code>
+            <button type="button" aria-pressed={i === pick} onClick={() => setPick(i)}>
+              <code className="type-chip">{m.type}</code>
+              <span className="meaning">{m.meaning}</span>
+              <code className="example">
+                <b>{m.type}</b>
+                {m.example.slice(m.type.length)}
+              </code>
+            </button>
           </li>
         ))}
       </ul>
