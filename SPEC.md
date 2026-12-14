@@ -1,4 +1,4 @@
-# SPEC: Git 네비게이터 (v0.4)
+# SPEC: Git 네비게이터 (v0.5)
 
 PRD.md를 어떻게 만들지 정한 설계도.
 
@@ -117,6 +117,20 @@ alter table ask_logs enable row level security;  -- 브라우저에서 직접 �
 - 제한: 로그인 없는 GitHub API는 IP당 시간당 60회. 넘으면 "잠시 뒤 다시" 안내 (기능은 계속 동작).
 - 비공개 저장소는 확인 불가 → "비공개면 GitHub 페이지에서 직접 확인" 안내.
 
+## 5-3. VS Code 확장 (FR-021~023)
+- 폴더: `extension/` (따로 package.json). esbuild로 `extension/dist/extension.js` 하나로 묶음. 상황·단계는 `src/data/scenarios.json`을 그대로 import (내용은 한 곳에만).
+- Git 상태: VS Code 내장 Git 확장 API(`vscode.git`, `getAPI(1)`)로 읽기. 직접 git을 실행하지 않음.
+  - 읽는 것: 저장소 있음, 브랜치, 커밋 있음, 원격(origin) 주소, 고친 파일 수, 올릴 커밋(ahead), 받을 커밋(behind), 충돌 파일 수
+- 추천 규칙 (`extension/src/recommend.ts`, 순수 함수 + 테스트):
+  1. 충돌 → `conflict` / 2. 저장소 없음 → `first-push` / 3. 원격 없음 → `first-push` / 4. 받을 커밋 → `get-code` / 5. 고친 파일·올릴 커밋 → `save-again` / 6. 기본 브랜치에서 깨끗함 → `branch` / 그 외 → `team-flow`. `undo`, `setup`은 항상 목록 아래에.
+- 화면: 왼쪽 활동 막대의 "Git 네비게이터" 패널(Webview). 위: 지금 상태 한 줄 + 추천 상황. 상황을 누르면 단계 1/N, 명령어, 설명, 예상 결과, 위험 경고, "터미널에 넣기", "했어요", "이전".
+- 터미널에 넣기: `terminal.sendText(명령어, false)` (Enter 안 침). `danger` 단계는 모달로 한 번 더 확인.
+- `{아이디}`, `{저장소}`는 로그인 아이디와 origin 주소(github.com/아이디/저장소)로 채움. 없으면 예시 글자 (`src/lib/github.ts`의 `fill` 재사용).
+- GitHub 로그인: `vscode.authentication.getSession('github', ['read:user'])`. 토큰은 아이디 확인에만 쓰고 저장·전송하지 않음.
+- AI 질문: 설정 `gitNavigator.siteUrl`(배포 주소) + `/api/ask`. 확장(Node)에서 호출하므로 키는 서버에만. 상태 요약을 `repo`로 보냄(설정 `gitNavigator.sendRepoState`로 끔).
+- 화면 글자(버튼, 상태 문구)는 `extension/src/texts.ts`에만.
+- 배포: `npx @vscode/vsce package`로 `.vsix` 만들기 → 직접 설치, 나중에 마켓플레이스 등록.
+
 ## 6. 화면 흐름
 Home(검색창 + 상황 버튼 + 터미널 미리보기, `src/data/home.json`) → 큰 그림 / 헷갈리는 쌍 / 상황 카드 → Guide(단계 1/N, 복사, "했어요", 이전, 에러 펼치기, AI에게 묻기) → 완료 화면
 상단 메뉴: 홈 / 용어 사전
@@ -131,3 +145,10 @@ Home(검색창 + 상황 버튼 + 터미널 미리보기, `src/data/home.json`) �
 - [ ] Vercel 주소로 접속 가능
 - [ ] GitHub 아이디 없이도, 넣고도 첫 push 안내가 끝까지 동작
 - [ ] 친구 1명 이상 테스트
+
+## 8. 완료 기준 (v0.5, VS Code 확장)
+- [ ] `extension`에서 `npm test`, `npm run build` 통과
+- [ ] `.vsix` 설치 후 패널이 뜨고, 폴더 상태에 맞는 상황이 맨 위에 추천됨
+- [ ] 터미널에 넣기가 Enter 없이 들어가고, 위험 명령어는 확인을 받음
+- [ ] 로그인 없이도, 로그인하고도 안내가 끝까지 동작
+- [ ] `siteUrl`을 넣으면 AI 질문이 답함

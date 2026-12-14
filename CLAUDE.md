@@ -8,6 +8,7 @@ Git 초보자가 상황을 고르면 명령어를 단계별로 안내하고, 막
 - 테스트: `npm test`
 - 테스트 하나만: `npx vitest run tests/data.test.ts` (이름으로: `-t '상황 8개'`)
 - 빌드: `npm run build` (`tsc` 타입 검사 포함, 별도 lint 없음)
+- VS Code 확장: `cd extension && npm install && npm test && npm run package` (`.vsix` 생성)
 
 ## 구조
 - Vite + React 19 SPA. 라우터 라이브러리 없이 `src/lib/route.ts`의 해시 라우팅(`#/guide/first-push`), 페이지 분기는 `src/App.tsx`.
@@ -16,6 +17,7 @@ Git 초보자가 상황을 고르면 명령어를 단계별로 안내하고, 막
 - AI 질문: 브라우저 `src/lib/ask.ts` → `POST /api/ask`(`api/ask.ts`, Vercel 함수) → OpenAI. 입력 검증과 시스템 프롬프트는 `src/lib/prompt.ts`에 있고 서버와 테스트가 함께 씀.
 - Supabase(`supabase/schema.sql`)는 질문 기록과 IP 해시별 하루 제한(`DAILY_LIMIT`)용. 환경변수가 없으면 건너뛰고 질문은 그대로 동작.
 - 로컬 `npm run dev`에서는 `vite.config.ts`의 `localApi` 플러그인이 `api/ask.ts`를 직접 불러 `/api/ask`를 흉내냄. 새 환경변수를 추가하면 이 플러그인의 키 목록에도 넣기.
+- `extension/`은 VS Code 확장(SPEC 5-3). 따로 package.json. 상황·단계는 `src/data/scenarios.json`, 자리 채우기는 `src/lib/github.ts`를 그대로 import. Git 상태는 VS Code 내장 Git API로만 읽고, 명령어는 터미널에 넣기만(Enter 안 침). 확장 화면 글자는 `extension/src/texts.ts`.
 - `designs/`는 디자인 시안용 정적 HTML. 앱 빌드에 포함되지 않음.
 
 ## 규칙

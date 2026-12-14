@@ -1,0 +1,60 @@
+{
+  "name": "git-navigator",
+  "displayName": "Git 네비게이터",
+  "description": "지금 내 폴더의 Git 상태를 보고, 따라 칠 명령어를 한 단계씩 쉬운 말로 안내해요.",
+  "version": "0.1.0",
+  "publisher": "chuyejinn",
+  "repository": { "type": "git", "url": "https://github.com/chuyejinn/git-navigator" },
+  "engines": { "vscode": "^1.90.0" },
+  "categories": ["Education", "SCM Providers"],
+  "keywords": ["git", "github", "초보", "beginner", "korean"],
+  "icon": "media/icon.png",
+  "main": "./dist/extension.js",
+  "activationEvents": ["onStartupFinished"],
+  "extensionDependencies": ["vscode.git"],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        { "id": "gitNavigator", "title": "Git 네비게이터", "icon": "media/icon.svg" }
+      ]
+    },
+    "views": {
+      "gitNavigator": [
+        { "type": "webview", "id": "gitNavigator.panel", "name": "길찾기" }
+      ]
+    },
+    "commands": [
+      { "command": "gitNavigator.refresh", "title": "Git 네비게이터: 상태 다시 보기" },
+      { "command": "gitNavigator.signIn", "title": "Git 네비게이터: GitHub 로그인" },
+      { "command": "gitNavigator.signOut", "title": "Git 네비게이터: GitHub 로그아웃" }
+    ],
+    "configuration": {
+      "title": "Git 네비게이터",
+      "properties": {
+        "gitNavigator.siteUrl": {
+          "type": "string",
+          "default": "",
+          "description": "AI 질문에 쓸 Git 네비게이터 사이트 주소 (예: https://git-navigator.vercel.app)"
+        },
+        "gitNavigator.sendRepoState": {
+          "type": "boolean",
+          "default": true,
+          "description": "AI에게 물을 때 내 폴더의 Git 상태 요약(브랜치, 고친 파일 수 등)을 함께 보내기. 파일 내용은 보내지 않아요."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "tsc -p . && node esbuild.mjs",
+    "test": "vitest run",
+    "package": "npm run build && vsce package --no-dependencies --skip-license"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/vscode": "^1.90.0",
+    "@vscode/vsce": "^3.0.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.8.0",
+    "vitest": "^3.0.0"
+  }
+}
