@@ -116,7 +116,7 @@ VS Code 확장:
 cd extension
 npm install
 npm test
-npm run package        # git-navigator-x.y.z.vsix 생성 → VS Code에서 "VSIX에서 설치"
+npm run package        # git-navigator-kr-x.y.z.vsix 생성 → VS Code에서 "VSIX에서 설치"
 ```
 
 ## 배포

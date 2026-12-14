@@ -139,7 +139,7 @@ alter table ask_logs enable row level security;  -- 브라우저에서 직접 �
 - GitHub 로그인: `vscode.authentication.getSession('github', ['read:user'])`. 토큰은 저장하지 않음. 로그인한 상태로 AI에게 물을 때만 `Authorization: Bearer`로 `/api/ask`에 보내고, 서버는 `GET api.github.com/user`로 본인 확인만 하고 버림 (5-4).
 - AI 질문: 설정 `gitNavigator.siteUrl`(기본값 https://git-navigator-hazel.vercel.app) + `/api/ask`. 확장(Node)에서 호출하므로 키는 서버에만. 상태 요약을 `repo`로 보냄(설정 `gitNavigator.sendRepoState`로 끔).
 - 화면 글자(버튼, 상태 문구)는 `extension/src/texts.ts`에만.
-- 배포: `npm run package`로 `.vsix` 만들기 → VS Code 마켓플레이스 관리 페이지(marketplace.visualstudio.com/manage)에 publisher `chuyejinn`으로 직접 업로드 (토큰 없이 웹 업로드). 마켓용 `extension/README.md`(이미지는 GitHub raw https 주소), `CHANGELOG.md`, `LICENSE`(MIT), 아이콘은 PNG 128px. 새 버전은 `version`을 올리고 같은 화면에서 Update.
+- 배포: `npm run package`로 `.vsix` 만들기 → VS Code 마켓플레이스 관리 페이지(marketplace.visualstudio.com/manage)에 publisher `chuyejinn`, 이름 `git-navigator-kr`(마켓 확장 ID `chuyejinn.git-navigator-kr`, `git-navigator`는 이미 다른 사람이 써서)로 직접 업로드 (토큰 없이 웹 업로드). 마켓용 `extension/README.md`(이미지는 GitHub raw https 주소), `CHANGELOG.md`, `LICENSE`(MIT), 아이콘은 PNG 128px. 새 버전은 `version`을 올리고 같은 화면에서 Update.
 
 ## 5-4. GitHub 로그인 (선택, FR-022·FR-024)
 - 목적: 공용 와이파이에서도 사람마다 하루 질문 수를 따로, 더 많이 세기. 로그인 안 해도 모든 기능 동작.
@@ -148,6 +148,7 @@ alter table ask_logs enable row level security;  -- 브라우저에서 직접 �
   - `GET /api/auth?code&state` (callback) → state가 쿠키와 같은지 확인 → 서버에서 code를 토큰으로 바꿈 → `GET api.github.com/user`로 번호·아이디 확인 → 토큰은 버리고 `gn_session` 쿠키(HttpOnly, SameSite=Lax, https면 Secure, 30일)에 `{id, login, exp}` + HMAC 서명(`SESSION_SECRET`) → `back` 화면으로. 실패하면 `/?login=fail#/...`
   - `GET /api/auth?step=me` → `{ enabled, login, limit, loginLimit }`, `POST /api/auth?step=logout` → 쿠키 지우기
   - `back`은 `#/영문·숫자·-/`만 허용 (다른 사이트로 보내지 못하게)
+- 웹 화면: 위쪽 막대 오른쪽에 "GitHub 로그인" 버튼(`src/components/LoginButton.tsx`). 로그인하면 내 GitHub 사진 + 아이디, 누르면 하루 질문 수와 로그아웃. AI 질문 칸에는 하루 몇 번까지인지만 글로 보여 줌
 - 확장: VS Code 로그인 토큰을 `Authorization: Bearer`로 보냄 → 서버가 GitHub에 확인 (5-3)
 - `/api/ask`는 Bearer → 쿠키 순으로 확인하고, 안 되면 로그인 안 한 것처럼 처리 (`api/_session.ts`)
 - 환경변수: `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`, `SESSION_SECRET` (셋 다 있어야 로그인 켜짐), 선택 `LOGIN_DAILY_LIMIT`(60), `SITE_URL`(callback 주소 고정)

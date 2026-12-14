@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import LoginButton from './components/LoginButton';
 import BigPicture from './pages/BigPicture';
 import Compare from './pages/Compare';
 import Glossary from './pages/Glossary';
@@ -68,6 +69,7 @@ export default function App() {
             </a>
           ))}
         </nav>
+        <LoginButton />
         </div>
       </header>
       <main>{body}</main>
