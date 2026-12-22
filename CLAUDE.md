@@ -8,6 +8,7 @@ Git 초보자가 상황을 고르면 명령어를 단계별로 안내하고, 막
 - 테스트: `npm test`
 - 테스트 하나만: `npx vitest run tests/data.test.ts` (이름으로: `-t '상황 8개'`)
 - 빌드: `npm run build` (`tsc` 타입 검사 포함, 별도 lint 없음)
+- AI 답변 평가: `npm run eval` (질문 50개를 로컬 `/api/ask`로 보내고 자동 채점. 실제 사용량에 세어짐. `eval/README.md`)
 - VS Code 확장: `cd extension && npm install && npm test && npm run package` (`.vsix` 생성)
 
 ## 구조
